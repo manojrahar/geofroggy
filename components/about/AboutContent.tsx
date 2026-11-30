@@ -49,30 +49,33 @@ export default function AboutContent() {
         title="The Heart of Geofroggy"
       />
 
-      {/* 2. Explore the World Through Human Stories (5000+ People Connected collage on left) */}
-      <section ref={explore.ref} className="py-16 lg:py-20 bg-white relative overflow-hidden">
+      {/* 2. Explore the World Through Human Stories (White section -> frog accent on LEFT only) */}
+      <section
+        ref={explore.ref}
+        className="py-20 sm:py-24 lg:py-28 bg-white relative overflow-hidden"
+      >
         <ParallaxAccent
-          speed={-0.07}
-          className="hidden lg:block absolute -top-12 right-6 pointer-events-none"
+          speed={-0.06}
+          className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
         >
           <Image
             src="/website-images/abstractart2.png"
             alt=""
-            width={165}
-            height={167}
-            className="rotate-[18deg] scale-x-[-1] opacity-75"
+            width={136}
+            height={138}
+            className="rotate-[-6deg] opacity-55"
           />
         </ParallaxAccent>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Left: Puzzle Collage + 5000+ People Connected Counter */}
             <div
-              className={`relative flex justify-center lg:justify-start group transition-all duration-700 ease-out ${
+              className={`relative flex justify-center lg:justify-start group transition-all duration-700 ease-out pt-4 ${
                 explore.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <div className="relative w-full max-w-[540px]">
+              <div className="relative w-full max-w-[520px]">
                 <div className="absolute top-2 left-0 sm:top-4 sm:left-2 z-10 pointer-events-none">
                   <div className="font-display font-bold text-[34px] sm:text-[42px] text-[#8AC63C] leading-none">
                     {explorePeopleCount}+
@@ -97,7 +100,7 @@ export default function AboutContent() {
                 explore.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-2.5">
                 <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
                 <span className="font-display font-medium text-[24px] text-secondary">
                   Explore Cultures
@@ -108,7 +111,7 @@ export default function AboutContent() {
                 Explore the World Through Human Stories
               </h2>
 
-              <div className="mt-2 mb-6">
+              <div className="mt-3 mb-7">
                 <Image
                   src="/website-images/moreimages/Vector-4.png"
                   alt=""
@@ -117,10 +120,10 @@ export default function AboutContent() {
                 />
               </div>
 
-              <p className="font-prose text-[16px] text-[#4B4B4B] leading-[27px] mb-4">
+              <p className="font-prose text-[16.5px] text-[#4B4B4B] leading-[28px] mb-5">
                 Welcome to Geofroggy — where the map comes alive through the stories of real people. We believe geography isn&apos;t just about borders and cities; it&apos;s about the laughter, challenges, traditions, and triumphs of everyday life around the world. Whether you&apos;re from a bustling capital or a quiet countryside, your story helps paint the full picture of our planet.
               </p>
-              <p className="font-prose text-[16px] text-[#4B4B4B] leading-[27px] mb-8">
+              <p className="font-prose text-[16.5px] text-[#4B4B4B] leading-[28px] mb-8">
                 Join a movement where culture isn&apos;t just consumed — it&apos;s shared, celebrated, and made personal.
               </p>
 
@@ -132,8 +135,8 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 3. Our Philosophy: Geography as Story (with contributor-bgpattern.png frog pattern background) */}
-      <section ref={phil.ref} className="relative bg-white overflow-hidden py-16 lg:py-20">
+      {/* 3. Our Philosophy: Geography as Story (contributor-bgpattern.png PNG background -> NO abstractart2) */}
+      <section ref={phil.ref} className="relative bg-white overflow-hidden py-20 sm:py-24 lg:py-28">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/contributor-bgpattern.png"
@@ -143,26 +146,13 @@ export default function AboutContent() {
           />
         </div>
 
-        <ParallaxAccent
-          speed={-0.08}
-          className="absolute -top-16 left-2 pointer-events-none"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={184}
-            height={186}
-            className="rotate-[-1.39deg]"
-          />
-        </ParallaxAccent>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div
-            className={`text-center mb-12 transition-all duration-700 ease-out ${
+            className={`text-center mb-14 transition-all duration-700 ease-out ${
               phil.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="flex items-center justify-center gap-2 mb-2.5">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[28px] text-secondary">
                 Our Philosophy
@@ -173,7 +163,7 @@ export default function AboutContent() {
               Geography as Story
             </h2>
 
-            <div className="mt-2 flex justify-center">
+            <div className="mt-3 flex justify-center">
               <Image
                 src="/website-images/moreimages/Vector-4.png"
                 alt=""
@@ -182,7 +172,7 @@ export default function AboutContent() {
               />
             </div>
 
-            <div className="mt-6 font-prose text-[17px] text-[#4B4B4B] leading-8 max-w-250 mx-auto space-y-4">
+            <div className="mt-7 font-prose text-[17px] text-[#4B4B4B] leading-8 max-w-[880px] mx-auto space-y-5">
               <p>
                 We look beyond the coordinates. To us, geography is made up of the stories that unfold in each corner of the world — from sunlit markets in Morocco to snow-covered towns in Finland.
               </p>
@@ -193,7 +183,7 @@ export default function AboutContent() {
           </div>
 
           {/* 4 Circular Cultural Highlights */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10 mt-12">
             {philosophyCircles.map((c, i) => (
               <div
                 key={c.title}
@@ -218,23 +208,23 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 3b. Stats Strip right below Our Philosophy (Chamfered Opaque White-to-Green Gradient Cards) */}
-      <section ref={statsSec.ref} className="bg-white py-12 lg:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 text-center">
+      {/* 3b. Stats Strip right below Our Philosophy (White section with generous breathing room) */}
+      <section ref={statsSec.ref} className="bg-white py-16 sm:py-20 lg:py-24">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
             {stats.map((s, idx) => (
               <InteractiveTiltCard
                 key={s.label}
                 variant="green-gradient"
                 revealed={statsSec.revealed}
                 delayMs={idx * 90}
-                className="p-5 flex flex-col items-center justify-center"
+                className="p-6 sm:p-7 flex flex-col items-center justify-center"
               >
                 <div className="relative z-10 font-display font-bold text-[32px] sm:text-[38px] text-[#175883] leading-none">
                   {statCounts[idx].toLocaleString()}
                   <span className="text-[#8ac63c]">{s.suffix}</span>
                 </div>
-                <div className="relative z-10 font-prose text-[13px] text-[#4B4B4B] mt-2 font-medium">
+                <div className="relative z-10 font-prose text-[13.5px] text-[#4B4B4B] mt-2.5 font-medium">
                   {s.label}
                 </div>
               </InteractiveTiltCard>
@@ -243,16 +233,32 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 4. Our Mission: Why We Exist (Text Left, Community Photo Right) */}
-      <section ref={mission.ref} className="py-14 lg:py-20 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      {/* 4. Our Mission: Why We Exist (White section -> frog accent on LEFT only) */}
+      <section
+        ref={mission.ref}
+        className="py-20 sm:py-24 lg:py-28 bg-white relative overflow-hidden"
+      >
+        <ParallaxAccent
+          speed={-0.06}
+          className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
+        >
+          <Image
+            src="/website-images/abstractart2.png"
+            alt=""
+            width={136}
+            height={138}
+            className="rotate-[-6deg] opacity-55"
+          />
+        </ParallaxAccent>
+
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div
               className={`transition-all duration-700 ease-out ${
                 mission.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-2.5">
                 <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
                 <span className="font-display font-medium text-[24px] text-secondary">
                   Our Mission
@@ -263,7 +269,7 @@ export default function AboutContent() {
                 Why We Exist
               </h2>
 
-              <div className="mt-2 mb-6">
+              <div className="mt-3 mb-7">
                 <Image
                   src="/website-images/moreimages/Vector-4.png"
                   alt=""
@@ -272,10 +278,10 @@ export default function AboutContent() {
                 />
               </div>
 
-              <p className="font-prose text-[16px] text-[#4B4B4B] leading-[27px] mb-4">
+              <p className="font-prose text-[16.5px] text-[#4B4B4B] leading-[28px] mb-5">
                 <strong className="font-semibold text-[#1F1F1F]">Geofroggy</strong> was created to bridge the distance between cultures by empowering people to tell their stories. Our goal is to cultivate empathy, curiosity, and shared humanity — one voice at a time. Through the lens of storytelling, we foster respect for diversity, challenge cultural stereotypes, and amplify the perspectives that make the world richer and more connected.
               </p>
-              <p className="font-prose text-[16px] text-[#4B4B4B] leading-[27px]">
+              <p className="font-prose text-[16.5px] text-[#4B4B4B] leading-[28px]">
                 This isn&apos;t just a platform — it&apos;s a global movement for cultural literacy and human connection.
               </p>
             </div>
@@ -300,8 +306,8 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 5. Our Vision: A Connected World, One Story at a Time (with contributor-bgpattern.png frog pattern) */}
-      <section ref={vision.ref} className="relative py-16 lg:py-20 bg-white overflow-hidden">
+      {/* 5. Our Vision: A Connected World, One Story at a Time (contributor-bgpattern.png PNG background -> NO abstractart2) */}
+      <section ref={vision.ref} className="relative py-20 sm:py-24 lg:py-28 bg-white overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/contributor-bgpattern.png"
@@ -311,26 +317,13 @@ export default function AboutContent() {
           />
         </div>
 
-        <ParallaxAccent
-          speed={-0.07}
-          className="hidden lg:block absolute -top-12 right-6 pointer-events-none"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={175}
-            height={177}
-            className="rotate-[18deg] scale-x-[-1] opacity-80"
-          />
-        </ParallaxAccent>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div
-            className={`text-center mb-10 transition-all duration-700 ease-out ${
+            className={`text-center mb-12 transition-all duration-700 ease-out ${
               vision.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="flex items-center justify-center gap-2 mb-2.5">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[28px] text-secondary">
                 Our Vision
@@ -341,7 +334,7 @@ export default function AboutContent() {
               A Connected World, One Story at a Time
             </h2>
 
-            <div className="mt-2 flex justify-center">
+            <div className="mt-3 flex justify-center">
               <Image
                 src="/website-images/moreimages/Vector-4.png"
                 alt=""
@@ -350,7 +343,7 @@ export default function AboutContent() {
               />
             </div>
 
-            <div className="mt-6 font-prose text-[17px] text-[#4B4B4B] leading-8 max-w-250 mx-auto space-y-4">
+            <div className="mt-7 font-prose text-[17px] text-[#4B4B4B] leading-8 max-w-[880px] mx-auto space-y-5">
               <p>
                 We dream of a world where borders don&apos;t divide — they inspire conversation. Where learning about another culture is just a scroll away. Our vision is a global tapestry stitched together with authentic voices from all walks of life — people sharing festivals, family meals, traditions, migrations, milestones, and everything in between.
               </p>
@@ -362,7 +355,7 @@ export default function AboutContent() {
 
           {/* Featured Quote Card with Prominent Dark Border & Black Shadow */}
           <div
-            className={`max-w-250 mx-auto mt-10 bg-white/95 p-8 sm:p-10 rounded-tl-[28px] rounded-br-[28px] rounded-tr-[10px] rounded-bl-[10px] card-hover-effect flex items-start gap-4 transition-all duration-700 delay-150 ${
+            className={`max-w-[920px] mx-auto mt-14 bg-white/95 p-8 sm:p-12 rounded-tl-[28px] rounded-br-[28px] rounded-tr-[10px] rounded-bl-[10px] card-hover-effect flex items-start gap-5 transition-all duration-700 delay-150 ${
               vision.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -376,7 +369,7 @@ export default function AboutContent() {
               <p className="font-prose font-medium italic text-[18px] text-[#383838] leading-8">
                 “Geofroggy helped me rediscover the stories of my hometown — and connect with people who&apos;ve never even heard of it. It reminded me that every place has a voice, and every voice deserves to be heard.”
               </p>
-              <p className="font-script text-[28px] text-primary mt-4">
+              <p className="font-script text-[28px] text-primary mt-5">
                 A Geofroggy Contributor from Kenya
               </p>
             </div>
@@ -384,8 +377,8 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 6. Join Our Global Movement Banner (Blue Rounded Card with bg_global_movement.png) */}
-      <section ref={banner.ref} className="bg-white py-14 px-4 sm:px-6 lg:px-8">
+      {/* 6. Join Our Global Movement Banner (bg_global_movement.png background -> NO abstractart2) */}
+      <section ref={banner.ref} className="bg-white py-20 lg:py-24 px-6 sm:px-10 lg:px-12">
         <div
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
@@ -396,7 +389,7 @@ export default function AboutContent() {
             });
           }}
           onMouseLeave={() => setBannerGlow((g) => ({ ...g, active: false }))}
-          className="max-w-7xl mx-auto rounded-tl-[32px] rounded-br-[32px] rounded-tr-[14px] rounded-bl-[14px] bg-[#175883] border-2 border-[#175883]/40 shadow-[0_18px_42px_-8px_rgba(23,88,131,0.38)] py-16 sm:py-20 px-6 text-center text-white relative overflow-hidden group"
+          className="max-w-6xl mx-auto rounded-tl-[32px] rounded-br-[32px] rounded-tr-[14px] rounded-bl-[14px] bg-[#175883] border-2 border-[#175883]/40 shadow-[0_18px_42px_-8px_rgba(23,88,131,0.38)] py-20 sm:py-24 px-8 sm:px-14 text-center text-white relative overflow-hidden group"
         >
           <Image
             src="/website-images/bg_global_movement.png"
@@ -425,10 +418,10 @@ export default function AboutContent() {
               banner.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <h2 className="font-display font-semibold text-[34px] sm:text-[42px] mb-4 leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+            <h2 className="font-display font-semibold text-[34px] sm:text-[42px] mb-5 leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
               Join Our Global Movement
             </h2>
-            <p className="font-prose text-[16px] sm:text-[17px] text-white/95 mb-8 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
+            <p className="font-prose text-[16.5px] sm:text-[17.5px] text-white/95 mb-9 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
               Whether it&apos;s a childhood tradition, a local custom, or a moment that changed your view of the world — every story helps build a more connected and compassionate planet. Join thousands of voices shaping a global archive that educates, inspires, and brings us all closer together.
             </p>
             <Link href="/submit-story" className="btn-theme animate-btn-shake active:scale-95">

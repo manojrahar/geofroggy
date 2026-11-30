@@ -126,9 +126,22 @@ export default function ContactPage() {
         description="Questions, story ideas, media requests, or regional ambassador inquiries — our global team reads every message."
       />
 
-      {/* 2. Quick Contact Channels (Chamfered Opaque White-to-Green Cards) */}
-      <section ref={cardsSec.ref} className="relative overflow-hidden bg-white pt-14 pb-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* 2. Quick Contact Channels (Plain white section -> frog accent on TOP-LEFT only) */}
+      <section ref={cardsSec.ref} className="relative overflow-hidden bg-white pt-20 pb-12 sm:pt-24 sm:pb-14">
+        <ParallaxAccent
+          speed={-0.06}
+          className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
+        >
+          <Image
+            src="/website-images/abstractart2.png"
+            alt=""
+            width={136}
+            height={138}
+            className="rotate-[-6deg] opacity-55"
+          />
+        </ParallaxAccent>
+
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {contactChannels.map((item, idx) => (
               <InteractiveTiltCard
@@ -174,8 +187,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 3. Contact Form Card on Frog Pattern Backdrop */}
-      <section ref={formSec.ref} className="relative overflow-hidden bg-white py-12 lg:py-20">
+      {/* 3. Contact Form Card on Rectangle-19 backdrop (NO abstractart2) */}
+      <section ref={formSec.ref} className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -185,20 +198,7 @@ export default function ContactPage() {
           />
         </div>
 
-        <ParallaxAccent
-          speed={-0.08}
-          className="hidden lg:block absolute -top-12 left-4 pointer-events-none"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={175}
-            height={177}
-            className="rotate-[-6deg] opacity-80"
-          />
-        </ParallaxAccent>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
           <div
             className={`mx-auto grid max-w-[1140px] grid-cols-1 overflow-hidden rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] bg-white lg:grid-cols-2 card-hover-effect transition-all duration-700 ${
               formSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"

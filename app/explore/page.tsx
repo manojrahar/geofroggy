@@ -257,22 +257,22 @@ export default function ExplorePage() {
         description="Every country has its own heartbeat — a blend of people, culture, landscapes, and traditions."
       />
 
-      {/* 2. Geofroggy Brand Header & Count-Up Explorer Stats */}
-      <section ref={statsSec.ref} className="pt-12 pb-8 bg-white relative overflow-hidden">
+      {/* 2. Geofroggy Brand Header & Count-Up Explorer Stats (White section -> frog accent on TOP-LEFT only) */}
+      <section ref={statsSec.ref} className="pt-20 pb-12 sm:pt-24 sm:pb-14 bg-white relative overflow-hidden">
         <ParallaxAccent
-          speed={-0.08}
-          className="absolute -top-16 left-2 pointer-events-none"
+          speed={-0.06}
+          className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
         >
           <Image
             src="/website-images/abstractart2.png"
             alt=""
-            width={184}
-            height={186}
-            className="rotate-[-1.39deg]"
+            width={136}
+            height={138}
+            className="rotate-[-6deg] opacity-55"
           />
         </ParallaxAccent>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10 text-center">
           <div className="relative inline-block mb-1">
             <Image
               src="/website-images/froggy-icon.png"
@@ -318,8 +318,8 @@ export default function ExplorePage() {
       </section>
 
       {/* 3. Search & Filter Bar */}
-      <section className="py-7 bg-white border-y border-[#175883]/15 shadow-2xs relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-8 bg-white border-y border-[#175883]/15 shadow-2xs relative z-10">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             {/* Search Input */}
             <div className="relative w-full md:w-96">
@@ -432,8 +432,8 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* 4. Country Cards Grid with Rectangle-19 backdrop & 3D Chamfered Tilt Cards */}
-      <section ref={gridSec.ref} className="py-14 lg:py-16 bg-white relative overflow-hidden">
+      {/* 4. Country Cards Grid with Rectangle-19 backdrop (NO abstractart2) */}
+      <section ref={gridSec.ref} className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -443,20 +443,7 @@ export default function ExplorePage() {
           />
         </div>
 
-        <ParallaxAccent
-          speed={0.07}
-          className="hidden lg:block absolute -bottom-12 right-6 pointer-events-none"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={170}
-            height={172}
-            className="rotate-[165deg] opacity-75"
-          />
-        </ParallaxAccent>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           {displayed.length === 0 ? (
             <div className="text-center py-16 text-gray-500 font-prose">
               No countries match your filters.

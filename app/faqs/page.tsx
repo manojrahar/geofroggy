@@ -170,22 +170,15 @@ export default function FAQsPage() {
     .filter((cat) => cat.items.length > 0);
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-white py-20 lg:py-24">
       <Image
         src="/website-images/abstractart2.png"
         alt=""
-        width={184}
-        height={186}
-        className="pointer-events-none absolute -top-16 left-2 rotate-[-1.39deg]"
+        width={145}
+        height={147}
+        className="pointer-events-none absolute -top-12 left-2 rotate-[-1.39deg] opacity-60"
       />
-      <Image
-        src="/website-images/abstractart1.png"
-        alt=""
-        width={320}
-        height={320}
-        className="pointer-events-none absolute right-0 top-[30%] hidden lg:block"
-      />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:gap-12">
           <div className="min-w-0">
             <h2 className="font-display text-[20px] font-semibold text-[#383838]">

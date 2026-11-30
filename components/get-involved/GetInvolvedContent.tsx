@@ -96,8 +96,8 @@ export default function GetInvolvedContent() {
         description="Become a contributor, ambassador, partner, or supporter — and help connect cultures across borders."
       />
 
-      {/* 2. Quick-Jump Interactive Gradient Cards (Matching Homepage GetInvolvedSection) */}
-      <section ref={quickNav.ref} className="relative overflow-hidden bg-white py-14 lg:py-16">
+      {/* 2. Quick-Jump Interactive Gradient Cards (Rectangle-19.png backdrop -> NO abstractart2) */}
+      <section ref={quickNav.ref} className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -107,20 +107,7 @@ export default function GetInvolvedContent() {
           />
         </div>
 
-        <ParallaxAccent
-          speed={-0.08}
-          className="pointer-events-none absolute -top-16 left-2"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={184}
-            height={186}
-            className="rotate-[-1.39deg]"
-          />
-        </ParallaxAccent>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
           <div className="text-center mb-10">
             <h2 className="font-display text-[32px] sm:text-[38px] font-semibold text-[#383838] leading-tight">
               Choose How You Want to Shape the Movement
@@ -175,26 +162,26 @@ export default function GetInvolvedContent() {
         <section
           key={sec.id}
           id={sec.id}
-          className={`relative overflow-hidden py-14 lg:py-16 scroll-mt-20 ${
+          className={`relative overflow-hidden py-20 sm:py-24 lg:py-28 scroll-mt-20 ${
             idx % 2 === 0 ? "bg-[#f8fbff]" : "bg-white"
           }`}
         >
           {idx % 2 === 1 && (
             <ParallaxAccent
-              speed={0.07}
-              className="hidden lg:block absolute -top-10 right-6 pointer-events-none"
+              speed={-0.06}
+              className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
             >
               <Image
                 src="/website-images/abstractart2.png"
                 alt=""
-                width={165}
-                height={167}
-                className="rotate-[18deg] scale-x-[-1] opacity-75"
+                width={136}
+                height={138}
+                className="rotate-[-6deg] opacity-55"
               />
             </ParallaxAccent>
           )}
 
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
               {/* Content Column */}
               <div className={sec.contentOrder}>
@@ -266,7 +253,7 @@ export default function GetInvolvedContent() {
           });
         }}
         onMouseLeave={() => setBannerGlow((g) => ({ ...g, active: false }))}
-        className="bg-[#8AC63C] py-16 px-4 text-center text-white relative overflow-hidden group"
+        className="bg-[#8AC63C] py-20 lg:py-24 px-6 sm:px-10 text-center text-white relative overflow-hidden group"
       >
         <Image
           src="/website-images/bg_global_movement.png"

@@ -100,8 +100,8 @@ export default function MediaContent() {
         </div>
       )}
 
-      {/* 2. Official Brand Assets (Split with Laptop Mockup & Chamfered 3D Gradient Cards) */}
-      <section ref={assetsSec.ref} className="py-16 lg:py-20 bg-white relative overflow-hidden">
+      {/* 2. Official Brand Assets (Rectangle-19.png backdrop -> NO abstractart2) */}
+      <section ref={assetsSec.ref} className="py-20 sm:py-24 lg:py-28 bg-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -111,20 +111,7 @@ export default function MediaContent() {
           />
         </div>
 
-        <ParallaxAccent
-          speed={-0.08}
-          className="pointer-events-none absolute -top-16 left-2"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={220}
-            height={220}
-            className="rotate-[-1.39deg] opacity-80"
-          />
-        </ParallaxAccent>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div
             className={`text-center mb-12 transition-all duration-700 ease-out ${
               assetsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -208,21 +195,8 @@ export default function MediaContent() {
       </section>
 
       {/* 3. Press Kit Showcase & Inquiries */}
-      <section ref={pressKitSec.ref} className="py-16 lg:py-20 bg-[#f8fbff] relative overflow-hidden">
-        <ParallaxAccent
-          speed={-0.07}
-          className="hidden lg:block absolute -top-12 right-6 pointer-events-none"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={175}
-            height={177}
-            className="rotate-[18deg] scale-x-[-1] opacity-80"
-          />
-        </ParallaxAccent>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section ref={pressKitSec.ref} className="py-20 sm:py-24 lg:py-28 bg-[#f8fbff] relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div
               className={`transition-all duration-700 ease-out ${
@@ -296,9 +270,22 @@ export default function MediaContent() {
         </div>
       </section>
 
-      {/* 4. Recent Media Mentions */}
-      <section ref={mentionsSec.ref} className="py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 4. Recent Media Mentions (White section -> frog accent on TOP-LEFT only) */}
+      <section ref={mentionsSec.ref} className="py-20 sm:py-24 lg:py-28 bg-white relative overflow-hidden">
+        <ParallaxAccent
+          speed={-0.06}
+          className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
+        >
+          <Image
+            src="/website-images/abstractart2.png"
+            alt=""
+            width={136}
+            height={138}
+            className="rotate-[-6deg] opacity-55"
+          />
+        </ParallaxAccent>
+
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div
             className={`text-center mb-12 transition-all duration-700 ease-out ${
               mentionsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -345,8 +332,8 @@ export default function MediaContent() {
       </section>
 
       {/* 5. Approved Photography Gallery */}
-      <section ref={gallerySec.ref} className="py-16 lg:py-20 green-patch-bg border-t border-secondary/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section ref={gallerySec.ref} className="py-20 sm:py-24 lg:py-28 green-patch-bg border-t border-secondary/15">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
           <div
             className={`text-center mb-10 transition-all duration-700 ease-out ${
               gallerySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"

@@ -115,18 +115,6 @@ export default function ContributorsShowcase() {
               }`}
               style={{ transitionDelay: `${i * 110}ms` }}
             >
-              {/* Minimal half-peeking frog silhouette shadow (no features) */}
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 opacity-[0.12] group-hover:opacity-[0.22] group-hover:scale-110 transition-all duration-300 pointer-events-none">
-                <svg width="56" height="32" viewBox="0 0 80 46" fill="none" className="text-[#175883]">
-                  <path
-                    d="M40 12C49 12 56 17 59 24C67 27 72 35 70 46H10C8 35 13 27 21 24C24 17 31 12 40 12Z"
-                    fill="currentColor"
-                  />
-                  <circle cx="26" cy="14" r="9" fill="currentColor" />
-                  <circle cx="54" cy="14" r="9" fill="currentColor" />
-                </svg>
-              </div>
-
               <div className="p-2.5 pt-2.5">
                 <div className="relative aspect-[4/3] rounded-tl-[22px] rounded-br-[18px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden">
                   <Image

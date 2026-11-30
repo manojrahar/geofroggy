@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Calendar } from "lucide-react";
-import ParallaxAccent from "@/components/ParallaxAccent";
 
 const events = [
   {
@@ -108,22 +107,9 @@ export default function AroundTheWorldSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-16 lg:py-20 bg-[#f8fbff] relative overflow-hidden"
+      className="py-20 lg:py-24 bg-[#f8fbff] relative overflow-hidden"
     >
-      {/* Parallax peeking frog legs in top right */}
-      <ParallaxAccent
-        speed={-0.07}
-        className="hidden lg:block absolute -top-12 right-6 pointer-events-none"
-      >
-        <Image
-          src="/website-images/abstractart2.png"
-          alt=""
-          width={175}
-          height={177}
-          className="rotate-[18deg] scale-x-[-1] opacity-80"
-        />
-      </ParallaxAccent>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative">
         <div
           className={`mb-10 transition-all duration-700 ease-out ${
             revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"

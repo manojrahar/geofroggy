@@ -24,10 +24,8 @@ export default function CommunityGuidelinesPage() {
           </div>
         </div>
       </section>
-      <section className="relative overflow-hidden green-patch-bg py-16 lg:py-20">
-        <Image src="/website-images/abstractart2.png" alt="" width={184} height={186} className="pointer-events-none absolute -top-16 left-2 rotate-[-1.39deg]" />
-        <Image src="/website-images/abstractart1.png" alt="" width={320} height={320} className="pointer-events-none absolute right-0 top-[38%] hidden lg:block" />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden green-patch-bg py-20 lg:py-24">
+        <div className="relative mx-auto max-w-4xl px-6 sm:px-10">
           <div className="bg-white rounded-3xl p-8 sm:p-12 card-hover-effect">
           <p className="font-display text-[18px] font-semibold text-[#383838]">
 Welcome to Geofroggy, a platform by

@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import ParallaxAccent from "@/components/ParallaxAccent";
 
 const offers = [
   {
@@ -49,28 +48,15 @@ export default function WhatWeOffer() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-white pb-16 lg:pb-20 pt-12 relative overflow-hidden">
+    <section ref={sectionRef} className="bg-white pb-20 lg:pb-24 pt-16 relative overflow-hidden">
       {/* Geometric star art in top left */}
       <Image
         src="/website-images/abstractart1.png"
         alt=""
-        width={194}
-        height={182}
-        className="absolute -top-6 left-10 pointer-events-none rotate-[-55.39deg]"
+        width={170}
+        height={160}
+        className="absolute -top-6 left-4 pointer-events-none rotate-[-55.39deg] opacity-75"
       />
-      {/* Parallax peeking frog legs in bottom right */}
-      <ParallaxAccent
-        speed={0.07}
-        className="hidden lg:block absolute -bottom-12 right-4 pointer-events-none"
-      >
-        <Image
-          src="/website-images/abstractart2.png"
-          alt=""
-          width={165}
-          height={167}
-          className="rotate-[165deg] opacity-75"
-        />
-      </ParallaxAccent>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div

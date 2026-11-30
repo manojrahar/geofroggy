@@ -109,35 +109,23 @@ export default function DonatePage() {
         description="Your generosity funds community storytellers, multilingual translations, and open cultural preservation worldwide."
       />
 
-      {/* 2. Why Your Support Matters */}
-      <section ref={whySec.ref} className="relative overflow-hidden bg-white py-16 lg:py-20">
+      {/* 2. Why Your Support Matters (White section -> frog accent on TOP-LEFT only) */}
+      <section ref={whySec.ref} className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
         <ParallaxAccent
-          speed={-0.08}
-          className="pointer-events-none absolute -top-16 left-2"
+          speed={-0.06}
+          className="hidden lg:block pointer-events-none absolute -top-10 -left-4"
         >
           <Image
             src="/website-images/abstractart2.png"
             alt=""
-            width={184}
-            height={186}
-            className="rotate-[-1.39deg]"
-          />
-        </ParallaxAccent>
-        <ParallaxAccent
-          speed={0.07}
-          className="hidden lg:block pointer-events-none absolute right-2 bottom-8"
-        >
-          <Image
-            src="/website-images/Group-11.png"
-            alt=""
-            width={175}
-            height={165}
-            className="opacity-45"
+            width={136}
+            height={138}
+            className="rotate-[-6deg] opacity-55"
           />
         </ParallaxAccent>
 
         <div
-          className={`relative z-10 mx-auto max-w-250 px-4 text-center sm:px-6 lg:px-8 transition-all duration-700 ease-out ${
+          className={`relative z-10 mx-auto max-w-250 px-6 text-center sm:px-10 lg:px-12 transition-all duration-700 ease-out ${
             whySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -198,9 +186,9 @@ export default function DonatePage() {
       {/* 3. Radical Financial Transparency & How Would You Like to Give */}
       <section
         ref={giveSec.ref}
-        className="relative overflow-hidden py-16 lg:py-20 green-patch-bg border-y border-secondary/15"
+        className="relative overflow-hidden py-20 sm:py-24 lg:py-28 green-patch-bg border-y border-secondary/15"
       >
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
           {/* Transparency Visual Row */}
           <div
             className={`mb-14 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-white rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] p-8 sm:p-10 card-hover-effect transition-all duration-700 ${
@@ -319,8 +307,8 @@ export default function DonatePage() {
         </div>
       </section>
 
-      {/* 4. Interactive "Make Your Gift" Form with Frog Pattern Backdrop */}
-      <section id="donate-form" ref={formSec.ref} className="relative overflow-hidden py-16 lg:py-20 bg-white">
+      {/* 4. Interactive "Make Your Gift" Form with Rectangle-19 backdrop (NO abstractart2) */}
+      <section id="donate-form" ref={formSec.ref} className="relative overflow-hidden py-20 sm:py-24 lg:py-28 bg-white">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -330,20 +318,7 @@ export default function DonatePage() {
           />
         </div>
 
-        <ParallaxAccent
-          speed={-0.07}
-          className="hidden lg:block absolute -top-12 right-6 pointer-events-none"
-        >
-          <Image
-            src="/website-images/abstractart2.png"
-            alt=""
-            width={175}
-            height={177}
-            className="rotate-[18deg] scale-x-[-1] opacity-80"
-          />
-        </ParallaxAccent>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
           <div
             className={`mb-10 text-center transition-all duration-700 ${
               formSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
