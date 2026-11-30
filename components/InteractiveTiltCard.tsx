@@ -7,6 +7,7 @@ interface InteractiveTiltCardProps {
   className?: string;
   style?: React.CSSProperties;
   variant?: "white" | "green-gradient";
+  allowOverflow?: boolean;
   onClick?: () => void;
   revealed?: boolean;
   delayMs?: number;
@@ -21,6 +22,7 @@ export default function InteractiveTiltCard({
   className = "",
   style,
   variant = "white",
+  allowOverflow = false,
   onClick,
   revealed = true,
   delayMs = 0,
@@ -60,7 +62,9 @@ export default function InteractiveTiltCard({
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={onClick}
-        className={`group relative h-full overflow-hidden rounded-tl-[28px] rounded-br-[28px] rounded-tr-[10px] rounded-bl-[10px] transition-all duration-200 ease-out ${className}`}
+        className={`group relative h-full ${
+          allowOverflow ? "overflow-visible" : "overflow-hidden"
+        } rounded-tl-[28px] rounded-br-[28px] rounded-tr-[10px] rounded-bl-[10px] transition-all duration-200 ease-out ${className}`}
         style={{
           backgroundColor: "#ffffff",
           borderWidth: "2px",
