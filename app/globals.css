@@ -16,6 +16,11 @@
     --brand-bg: #f9fafb;
     --color-primary: #175883;
     --color-secondary: #8ac63c;
+    --app-surface: #ffffff;
+    --app-fg: #1f1f1f;
+    --app-fg-muted: #6a6a6a;
+    --app-border-strong: #d1d5db;
+    --app-hover: #f9fafb;
   }
 
   html,
@@ -375,5 +380,30 @@
 
 .animate-pulse-subtle {
   animation: pulse-subtle 2.5s infinite ease-in-out;
+}
+
+/* Auth & subtle surface tokens (replacing removed live_tailwind.css conflict) */
+.bg-surface {
+  background-color: var(--app-surface);
+}
+
+.hover\:bg-hover:hover {
+  background-color: var(--app-hover);
+}
+
+.text-fg {
+  color: var(--app-fg);
+}
+
+.text-fg-muted {
+  color: var(--app-fg-muted);
+}
+
+.border-divider-strong {
+  border-color: var(--app-border-strong);
+}
+
+.shadow-2xs {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 

@@ -3,26 +3,57 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Triggers a one-shot scroll reveal state when the section enters the viewport.
+ * Triggers a one-shot scroll reveal state when the section enters the viewport,
+ * with viewport-bounds, scroll, and fallback safety so sections never remain hidden.
  */
-export function useSectionReveal(threshold = 0.14) {
+export function useSectionReveal(threshold = 0.04) {
   const ref = useRef<HTMLElement | null>(null);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const effectiveThreshold = Math.min(threshold, 0.05);
+    const reveal = () => setRevealed(true);
+
+    const checkVisible = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 120) {
+        reveal();
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisible()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setRevealed(true);
+        if (entries[0]?.isIntersecting || checkVisible()) {
+          reveal();
           observer.disconnect();
         }
       },
-      { threshold }
+      { threshold: effectiveThreshold, rootMargin: "120px 0px" }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (checkVisible()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const safetyTimer = window.setTimeout(reveal, 1500);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(safetyTimer);
+    };
   }, [threshold]);
 
   return { ref, revealed };

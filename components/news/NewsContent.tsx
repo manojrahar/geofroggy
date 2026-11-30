@@ -18,7 +18,6 @@ import PageHeroBanner from "@/components/PageHeroBanner";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import CornerSpiralRing from "@/components/CornerSpiralRing";
 import SoftboardPin, { type PinColor } from "@/components/SoftboardPin";
-import { useSectionReveal } from "@/lib/useSectionReveal";
 
 const platformNews = [
   {
@@ -174,11 +173,6 @@ const ambassadorMetrics = [
 
 export default function NewsContent() {
   const [expandedStories, setExpandedStories] = useState<Record<string, boolean>>({});
-  const updates = useSectionReveal(0.12);
-  const buzzing = useSectionReveal(0.12);
-  const deepDives = useSectionReveal(0.12);
-  const ambassadors = useSectionReveal(0.14);
-  const storyBelongs = useSectionReveal(0.15);
 
   return (
     <div className="min-h-screen bg-white">
@@ -192,13 +186,9 @@ export default function NewsContent() {
       />
 
       {/* 2. Platform News & Updates (Plain White Background) */}
-      <section ref={updates.ref} className="relative bg-white py-20 sm:py-24 lg:py-28">
+      <section className="relative bg-white py-20 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-          <div
-            className={`mb-12 text-center transition-all duration-700 ease-out ${
-              updates.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
+          <div className="mb-12 text-center">
             <div className="flex items-center justify-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display text-[26px] font-medium text-secondary">
@@ -222,12 +212,10 @@ export default function NewsContent() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {platformNews.map((news, i) => (
+            {platformNews.map((news) => (
               <InteractiveTiltCard
                 key={news.title}
                 variant="green-gradient"
-                revealed={updates.revealed}
-                delayMs={i * 100}
               >
                 <Link href={news.href} className="flex h-full flex-col">
                   <div className="px-3 pt-3">
@@ -266,7 +254,7 @@ export default function NewsContent() {
       </section>
 
       {/* 3. Inside Geofroggy: What's Buzzing on Geofroggy (Green Frog Pattern PNG Background) */}
-      <section ref={buzzing.ref} className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
+      <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/contributor-bgpattern.png"
@@ -277,11 +265,7 @@ export default function NewsContent() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-          <div
-            className={`mb-12 text-center transition-all duration-700 ease-out ${
-              buzzing.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
+          <div className="mb-12 text-center">
             <div className="inline-flex items-center gap-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display text-[28px] font-medium text-secondary">
@@ -305,7 +289,7 @@ export default function NewsContent() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 pt-2">
-            {buzzingStories.map((story, idx) => {
+            {buzzingStories.map((story) => {
               const isExpanded = Boolean(expandedStories[story.title]);
               const maxChars = 104;
               const isLong = story.description.length > maxChars;
@@ -317,8 +301,6 @@ export default function NewsContent() {
                 <InteractiveTiltCard
                   key={story.title}
                   allowOverflow
-                  revealed={buzzing.revealed}
-                  delayMs={idx * 140}
                 >
                   {/* Punches cleanly through top-left corner of both card border & photo */}
                   <CornerSpiralRing className="left-4" />
@@ -379,14 +361,12 @@ export default function NewsContent() {
 
           {/* 3 Community Buzz Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-7">
-            {communityHighlights.map((item, idx) => {
+            {communityHighlights.map((item) => {
               const IconComp = item.Icon;
               return (
                 <InteractiveTiltCard
                   key={item.eyebrow}
                   allowOverflow
-                  revealed={buzzing.revealed}
-                  delayMs={240 + idx * 100}
                 >
                   <CornerSpiralRing />
                   <div className="pt-8 px-5 pb-5 flex flex-col h-full">
@@ -428,13 +408,9 @@ export default function NewsContent() {
       </section>
 
       {/* 4. Culture: Cultural Spotlights & Deep Dives (Softwood Softboard Bento Grid on Clean White Background) */}
-      <section ref={deepDives.ref} className="bg-white py-20 sm:py-24 lg:py-28">
+      <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div
-            className={`text-left mb-10 transition-all duration-700 ease-out ${
-              deepDives.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
+          <div className="text-left mb-10">
             <div className="flex items-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">
@@ -463,8 +439,6 @@ export default function NewsContent() {
               >
                 <InteractiveTiltCard
                   allowOverflow
-                  revealed={deepDives.revealed}
-                  delayMs={80}
                 >
                   <SoftboardPin
                     color={featuredSpotlight.pinColor}
@@ -498,15 +472,13 @@ export default function NewsContent() {
 
               {/* Right Column: Two Stacked Horizontal Pinned Bento Cards */}
               <div className="flex flex-col gap-7 h-full">
-                {rightSpotlights.map((spot, idx) => (
+                {rightSpotlights.map((spot) => (
                   <div
                     key={spot.title}
                     className={`flex-1 grid transition-transform duration-300 ease-out ${spot.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(74,48,16,0.18)]`}
                   >
                     <InteractiveTiltCard
                       allowOverflow
-                      revealed={deepDives.revealed}
-                      delayMs={180 + idx * 120}
                     >
                       <SoftboardPin
                         color={spot.pinColor}
@@ -547,7 +519,7 @@ export default function NewsContent() {
       </section>
 
       {/* 5. Global Voices in Action: Ambassador Highlights (Green Frog Pattern PNG Background) */}
-      <section ref={ambassadors.ref} className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
+      <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/contributor-bgpattern.png"
@@ -559,11 +531,7 @@ export default function NewsContent() {
 
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div
-              className={`transition-all duration-700 ease-out ${
-                ambassadors.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-              }`}
-            >
+            <div>
               <div className="flex items-center gap-2 mb-2">
                 <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
                 <span className="text-secondary font-display font-medium text-[24px]">
@@ -618,11 +586,7 @@ export default function NewsContent() {
             </div>
 
             {/* Ambassador bento-grid cards */}
-            <div
-              className={`transition-all duration-700 delay-150 ease-out ${
-                ambassadors.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-            >
+            <div>
               <div className="grid grid-cols-2 gap-3.5">
                 {/* Card 1 */}
                 <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
@@ -686,7 +650,7 @@ export default function NewsContent() {
       </section>
 
       {/* 6. Your Story Belongs Here CTA Section */}
-      <section ref={storyBelongs.ref} className="bg-white py-20 lg:py-24 px-6 sm:px-10 lg:px-12">
+      <section className="bg-white py-20 lg:py-24 px-6 sm:px-10 lg:px-12">
         <div className="max-w-6xl mx-auto rounded-tl-[32px] rounded-br-[32px] rounded-tr-[14px] rounded-bl-[14px] bg-[#8dc640] border-2 border-[#6fa523]/55 shadow-[0_18px_42px_-8px_rgba(91,142,20,0.34)] py-14 sm:py-16 lg:py-20 px-8 sm:px-14 relative overflow-hidden">
           <Image
             src="/website-images/story_belong_background.png"
@@ -703,11 +667,7 @@ export default function NewsContent() {
             }}
           />
 
-          <div
-            className={`relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-700 ease-out ${
-              storyBelongs.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 text-center lg:text-left text-white">
               <span className="inline-block font-display font-medium text-[18px] text-[#f0fbe0] tracking-wide mb-2">
                 Share Your Voice
