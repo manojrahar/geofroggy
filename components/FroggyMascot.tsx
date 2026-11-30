@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import Image from "next/image";
 import {
   playFrogRibbit,
@@ -41,15 +41,18 @@ export default function FroggyMascot({
   tongueProgress = 0,
   externalSpeech = null,
 }: FroggyMascotProps) {
+  const uid = useId().replace(/:/g, "");
   const [hopping, setHopping] = useState(false);
   const [rollingPhase, setRollingPhase] = useState(0);
+  const [blinkPhase, setBlinkPhase] = useState(0);
+  const [idleMouthPhase, setIdleMouthPhase] = useState(0);
   const [speechText, setSpeechText] = useState<string | null>(null);
   const px = sizeMap[size];
 
   // Smooth unroll & snap-back tongue animation on tap
   useEffect(() => {
     if (!hopping) return;
-    let frame: number;
+    let frame = 0;
     const start = performance.now();
     const duration = 560;
 
@@ -73,9 +76,85 @@ export default function FroggyMascot({
     return () => cancelAnimationFrame(frame);
   }, [hopping]);
 
+  // Natural periodic eye blink animation (~every 3.2s)
+  useEffect(() => {
+    let raf = 0;
+    let timeoutId: ReturnType<typeof setTimeout>;
+    let cancelled = false;
+
+    const runBlink = (isDouble = false) => {
+      if (cancelled) return;
+      const start = performance.now();
+      const duration = 220;
+
+      const step = (now: number) => {
+        if (cancelled) return;
+        const t = Math.min(1, (now - start) / duration);
+        // Quick close and slightly gentler open
+        const phase = t < 0.45 ? t / 0.45 : Math.max(0, 1 - (t - 0.45) / 0.55);
+        setBlinkPhase(phase);
+        if (t < 1) {
+          raf = requestAnimationFrame(step);
+        } else {
+          setBlinkPhase(0);
+          if (isDouble) {
+            timeoutId = setTimeout(() => runBlink(false), 110);
+          } else {
+            timeoutId = setTimeout(() => runBlink(Math.random() < 0.35), 2900);
+          }
+        }
+      };
+
+      raf = requestAnimationFrame(step);
+    };
+
+    timeoutId = setTimeout(() => runBlink(true), 1200);
+    return () => {
+      cancelled = true;
+      clearTimeout(timeoutId);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // Periodic cheerful mouth-open animation while resting (~every 4.2s)
+  useEffect(() => {
+    let raf = 0;
+    let timeoutId: ReturnType<typeof setTimeout>;
+    let cancelled = false;
+
+    const runCroak = () => {
+      if (cancelled) return;
+      const start = performance.now();
+      const duration = 680;
+
+      const step = (now: number) => {
+        if (cancelled) return;
+        const t = Math.min(1, (now - start) / duration);
+        const phase = Math.sin(t * Math.PI);
+        setIdleMouthPhase(phase * 0.72);
+        if (t < 1) {
+          raf = requestAnimationFrame(step);
+        } else {
+          setIdleMouthPhase(0);
+          timeoutId = setTimeout(runCroak, 3600);
+        }
+      };
+
+      raf = requestAnimationFrame(step);
+    };
+
+    timeoutId = setTimeout(runCroak, 2000);
+    return () => {
+      cancelled = true;
+      clearTimeout(timeoutId);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   const handleTap = () => {
     unlockAudio();
     setHopping(true);
+    setBlinkPhase(0.9);
     setSpeechText(catchInsect ? "Gulp! Ribbit!" : "Ribbit!");
 
     if (catchInsect) {
@@ -86,6 +165,7 @@ export default function FroggyMascot({
       setTimeout(() => playFrogRibbit(), 150);
     }
 
+    setTimeout(() => setBlinkPhase(0), 180);
     setTimeout(() => setHopping(false), 620);
     setTimeout(() => setSpeechText(null), 1200);
 
@@ -97,15 +177,32 @@ export default function FroggyMascot({
     Math.min(1, Math.max(0, tongueProgress))
   );
 
-  // Exact mouth & bee target coordinates on the LEFT in 180x180 viewBox (frog flipped left)
-  const mouthX = 58;
-  const mouthY = 78;
-  const beeX = 14;
-  const beeY = 50;
+  // Mouth opens wide during tongue extension or gentle periodic croak
+  const mouthOpen = Math.min(1, Math.max(idleMouthPhase, activeProgress * 3.2));
+  const jawDrop = 17.5 * mouthOpen;
+
+  // Coordinates calibrated to unflipped cute-frog.png (facing TOP-RIGHT) in 180x180 viewBox
+  const mouthX = 113;
+  const mouthY = 76.5 + jawDrop * 0.42;
+  const beeX = 166;
+  const beeY = 44;
   const tipX = mouthX + (beeX - mouthX) * activeProgress;
   const tipY = mouthY + (beeY - mouthY) * activeProgress;
-  const ctrlX = mouthX + (beeX - mouthX) * activeProgress * 0.52;
-  const ctrlY = mouthY + 8 * Math.sin(activeProgress * Math.PI);
+  const ctrlX = mouthX + (beeX - mouthX) * activeProgress * 0.5;
+  const ctrlY = mouthY - 10 * Math.sin(activeProgress * Math.PI);
+
+  // Calibrated left & right eye ellipses on unflipped cute-frog.png
+  const leftEye = { cx: 80, cy: 50.2, rx: 12.2, ry: 11.8 };
+  const rightEye = { cx: 128.5, cy: 48.2, rx: 6.9, ry: 10.2 };
+
+  const leftLidClipId = `${uid}-left-eye`;
+  const rightLidClipId = `${uid}-right-eye`;
+  const mouthClipId = `${uid}-mouth-cavity`;
+  const lidGradId = `${uid}-lid-grad`;
+  const cavityGradId = `${uid}-cavity-grad`;
+
+  const mouthPath = `M 81.5 72.2 Q 108 79.8 134.8 70.6 Q 108 ${(79.8 + jawDrop).toFixed(1)} 81.5 72.2 Z`;
+  const lowerLipPath = `M 82 72.8 Q 108 ${(80.5 + jawDrop).toFixed(1)} 134.5 71`;
 
   return (
     <button
@@ -129,7 +226,7 @@ export default function FroggyMascot({
       )}
 
       <div
-        className="relative transition-transform duration-300 group-hover:scale-105"
+        className="relative transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2"
         style={{ width: px, height: px }}
       >
         <Image
@@ -137,36 +234,138 @@ export default function FroggyMascot({
           alt="Cute green tree frog"
           width={px}
           height={px}
-          className="w-full h-full object-contain scale-x-[-1] drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]"
+          className="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]"
           priority
         />
 
-        {/* Overlay SVG for Smooth Tongue Landing Dead-Center on the Bee */}
+        {/* Animated Eyes Blink + Open Mouth + Tongue + Top-Right Bee SVG Overlay */}
         <svg
           viewBox="0 0 180 180"
           className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Smooth Elastic Pink Tongue */}
+          <defs>
+            <clipPath id={leftLidClipId}>
+              <ellipse cx={leftEye.cx} cy={leftEye.cy} rx={leftEye.rx} ry={leftEye.ry} />
+            </clipPath>
+            <clipPath id={rightLidClipId}>
+              <ellipse cx={rightEye.cx} cy={rightEye.cy} rx={rightEye.rx} ry={rightEye.ry} />
+            </clipPath>
+            <clipPath id={mouthClipId}>
+              <path d={mouthPath} />
+            </clipPath>
+            <linearGradient id={lidGradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#9CD04A" />
+              <stop offset="65%" stopColor="#85BD3B" />
+              <stop offset="100%" stopColor="#659922" />
+            </linearGradient>
+            <linearGradient id={cavityGradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#3B0A1D" />
+              <stop offset="100%" stopColor="#6E1839" />
+            </linearGradient>
+          </defs>
+
+          {/* Animated Blinking Upper Eyelids (matching green skin over eye sockets) */}
+          {blinkPhase > 0.02 && (
+            <g>
+              {/* Left Eye Blink */}
+              <g clipPath={`url(#${leftLidClipId})`}>
+                <rect
+                  x={leftEye.cx - leftEye.rx - 1}
+                  y={leftEye.cy - leftEye.ry - 1}
+                  width={leftEye.rx * 2 + 2}
+                  height={(leftEye.ry * 2 + 2) * blinkPhase}
+                  fill={`url(#${lidGradId})`}
+                />
+                <path
+                  d={`M ${leftEye.cx - leftEye.rx - 1} ${(
+                    leftEye.cy - leftEye.ry + (leftEye.ry * 2) * blinkPhase
+                  ).toFixed(1)} Q ${leftEye.cx} ${(
+                    leftEye.cy - leftEye.ry + (leftEye.ry * 2) * blinkPhase + 2.6 * blinkPhase
+                  ).toFixed(1)} ${leftEye.cx + leftEye.rx + 1} ${(
+                    leftEye.cy - leftEye.ry + (leftEye.ry * 2) * blinkPhase
+                  ).toFixed(1)}`}
+                  stroke="#3B6210"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </g>
+
+              {/* Right Eye Blink */}
+              <g clipPath={`url(#${rightLidClipId})`}>
+                <rect
+                  x={rightEye.cx - rightEye.rx - 1}
+                  y={rightEye.cy - rightEye.ry - 1}
+                  width={rightEye.rx * 2 + 2}
+                  height={(rightEye.ry * 2 + 2) * blinkPhase}
+                  fill={`url(#${lidGradId})`}
+                />
+                <path
+                  d={`M ${rightEye.cx - rightEye.rx - 1} ${(
+                    rightEye.cy - rightEye.ry + (rightEye.ry * 2) * blinkPhase
+                  ).toFixed(1)} Q ${rightEye.cx} ${(
+                    rightEye.cy - rightEye.ry + (rightEye.ry * 2) * blinkPhase + 2.2 * blinkPhase
+                  ).toFixed(1)} ${rightEye.cx + rightEye.rx + 1} ${(
+                    rightEye.cy - rightEye.ry + (rightEye.ry * 2) * blinkPhase
+                  ).toFixed(1)}`}
+                  stroke="#3B6210"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </g>
+            </g>
+          )}
+
+          {/* Animated Open Mouth Cavity + Inner Pink Tongue */}
+          {mouthOpen > 0.04 && (
+            <g>
+              <path d={mouthPath} fill={`url(#${cavityGradId})`} />
+              <g clipPath={`url(#${mouthClipId})`}>
+                <ellipse
+                  cx={110}
+                  cy={77.5 + jawDrop * 0.65}
+                  rx={12.5}
+                  ry={2.2 + 4.4 * mouthOpen}
+                  fill="#F472B6"
+                />
+                <ellipse
+                  cx={109}
+                  cy={76.8 + jawDrop * 0.6}
+                  rx={7.5}
+                  ry={1 + 2.1 * mouthOpen}
+                  fill="#FBCFE8"
+                  fillOpacity="0.65"
+                />
+              </g>
+              <path
+                d={lowerLipPath}
+                stroke="#F2E4C4"
+                strokeWidth="2"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </g>
+          )}
+
+          {/* Smooth Elastic Pink Tongue Shooting Up-Right to the Bee */}
           {activeProgress > 0.03 && (
             <g>
-              {/* Soft outer tongue */}
               <path
-                d={`M${mouthX} ${mouthY}Q${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`}
+                d={`M${mouthX} ${mouthY.toFixed(1)}Q${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`}
                 stroke="#F472B6"
                 strokeWidth="6.5"
                 strokeLinecap="round"
               />
-              {/* Inner glossy highlight */}
               <path
-                d={`M${mouthX} ${mouthY}Q${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`}
+                d={`M${mouthX} ${mouthY.toFixed(1)}Q${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`}
                 stroke="#FBCFE8"
                 strokeWidth="2"
                 strokeLinecap="round"
-                strokeOpacity="0.7"
+                strokeOpacity="0.75"
               />
-              {/* Sticky rounded tongue tip landing on the bee */}
               <circle
                 cx={tipX}
                 cy={tipY}
@@ -178,37 +377,45 @@ export default function FroggyMascot({
             </g>
           )}
 
-          {/* Cute Striped Bee (outer g locks position on left; inner g buzzes without overriding translate) */}
+          {/* Cute Striped Bee Buzzing in Top-Right Gaze */}
           {catchInsect && activeProgress < 0.94 && (
             <g transform={`translate(${beeX}, ${beeY})`}>
               <g className={activeProgress <= 0.05 ? "animate-fly-buzz" : ""}>
-              {/* Translucent wings */}
-              <ellipse
-                cx="-2.5"
-                cy="-6"
-                rx="4.8"
-                ry="2.6"
-                transform="rotate(-25 -2.5 -6)"
-                fill="#E0F2FE"
-                stroke="#38BDF8"
-                strokeWidth="0.9"
-              />
-              <ellipse
-                cx="3.5"
-                cy="-6"
-                rx="4.8"
-                ry="2.6"
-                transform="rotate(25 3.5 -6)"
-                fill="#E0F2FE"
-                stroke="#38BDF8"
-                strokeWidth="0.9"
-              />
-              {/* Yellow bee body */}
-              <ellipse cx="0" cy="0" rx="6.5" ry="4.5" fill="#FACC15" stroke="#854D0E" strokeWidth="1" />
-              {/* Black bee stripes */}
-              <path d="M-2 -4.2V4.2M2 -4.2V4.2" stroke="#1E293B" strokeWidth="1.8" />
-              {/* Cute eye */}
-              <circle cx="3.8" cy="-1" r="0.9" fill="#0F172A" />
+                {/* Translucent wings */}
+                <ellipse
+                  cx="-2.5"
+                  cy="-6"
+                  rx="4.8"
+                  ry="2.6"
+                  transform="rotate(-25 -2.5 -6)"
+                  fill="#E0F2FE"
+                  stroke="#38BDF8"
+                  strokeWidth="0.9"
+                />
+                <ellipse
+                  cx="3.5"
+                  cy="-6"
+                  rx="4.8"
+                  ry="2.6"
+                  transform="rotate(25 3.5 -6)"
+                  fill="#E0F2FE"
+                  stroke="#38BDF8"
+                  strokeWidth="0.9"
+                />
+                {/* Yellow bee body */}
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="6.5"
+                  ry="4.5"
+                  fill="#FACC15"
+                  stroke="#854D0E"
+                  strokeWidth="1"
+                />
+                {/* Black bee stripes */}
+                <path d="M-2 -4.2V4.2M2 -4.2V4.2" stroke="#1E293B" strokeWidth="1.8" />
+                {/* Cute eye */}
+                <circle cx="-3.8" cy="-1" r="0.9" fill="#0F172A" />
               </g>
             </g>
           )}
