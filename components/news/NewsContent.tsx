@@ -315,7 +315,7 @@ export default function NewsContent() {
                     </div>
                     <div className="relative z-10 flex flex-1 flex-col py-1.5 pr-2">
                       <div className="mb-2">
-                        <span className="inline-block w-fit font-display text-[13px] xl:text-[13.5px] font-bold text-secondary bg-secondary/10 px-3 py-0.5 rounded-full whitespace-nowrap">
+                        <span className="inline-block w-fit font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-primary px-3 py-1 rounded-full whitespace-nowrap shadow-sm">
                           {story.badge}
                         </span>
                       </div>
@@ -454,7 +454,7 @@ export default function NewsContent() {
                   </div>
                   <div className="p-6 flex flex-col flex-1 relative z-10">
                     <div className="flex items-center justify-between text-xs font-semibold text-secondary mb-2.5">
-                      <span className="bg-secondary/10 px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                      <span className="bg-primary text-white px-2.5 py-1 rounded-full uppercase tracking-wide shadow-sm">
                         {spot.region}
                       </span>
                       <span className="text-[#6E6E6E] font-prose font-normal">
@@ -555,12 +555,12 @@ export default function NewsContent() {
                 ambassadors.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <div className="group relative aspect-[4/3] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] overflow-hidden border-2 border-[#175883]/45 hover:border-[#8ac63c] shadow-[0_14px_34px_-4px_rgba(0,0,0,0.20)] transition-all duration-300">
+              <div className="group relative aspect-[4/3]">
                 <Image
                   src="/website-images/group-business-people-1.png"
                   alt="Ambassadors in action"
                   fill
-                  className="object-cover"
+                  className="object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
                 />
               </div>
             </div>
