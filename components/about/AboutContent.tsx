@@ -3,17 +3,48 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Globe2, BookOpen, Tags, Languages, Users } from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import { useCountUp, useSectionReveal } from "@/lib/useSectionReveal";
 
 const stats = [
-  { target: 74, suffix: "+", label: "Active Countries" },
-  { target: 12000, suffix: "+", label: "Stories Shared Worldwide" },
-  { target: 250, suffix: "+", label: "Cultural Tags" },
-  { target: 30, suffix: "+", label: "Languages Represented" },
-  { target: 400, suffix: "+", label: "Community Collaborations" },
+  {
+    target: 74,
+    suffix: "+",
+    label: "Active Countries",
+    subtitle: "Across six continents",
+    Icon: Globe2,
+  },
+  {
+    target: 12000,
+    suffix: "+",
+    label: "Stories Shared Worldwide",
+    subtitle: "First-hand lived voices",
+    Icon: BookOpen,
+  },
+  {
+    target: 250,
+    suffix: "+",
+    label: "Cultural Tags",
+    subtitle: "Traditions & heritage",
+    Icon: Tags,
+  },
+  {
+    target: 30,
+    suffix: "+",
+    label: "Languages Represented",
+    subtitle: "Original & translated",
+    Icon: Languages,
+  },
+  {
+    target: 400,
+    suffix: "+",
+    label: "Community Collaborations",
+    subtitle: "Local ambassador circles",
+    Icon: Users,
+  },
 ];
 
 const philosophyCircles = [
@@ -208,27 +239,36 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 3b. Stats Strip right below Our Philosophy (White section with generous breathing room) */}
+      {/* 3b. Stats Cards Section right below Our Philosophy (Rich Icon + Gradient Cards) */}
       <section ref={statsSec.ref} className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
-            {stats.map((s, idx) => (
-              <InteractiveTiltCard
-                key={s.label}
-                variant="green-gradient"
-                revealed={statsSec.revealed}
-                delayMs={idx * 90}
-                className="p-6 sm:p-7 flex flex-col items-center justify-center"
-              >
-                <div className="relative z-10 font-display font-bold text-[32px] sm:text-[38px] text-[#175883] leading-none">
-                  {statCounts[idx].toLocaleString()}
-                  <span className="text-[#8ac63c]">{s.suffix}</span>
-                </div>
-                <div className="relative z-10 font-prose text-[13.5px] text-[#4B4B4B] mt-2.5 font-medium">
-                  {s.label}
-                </div>
-              </InteractiveTiltCard>
-            ))}
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 text-center">
+            {stats.map((s, idx) => {
+              const IconComp = s.Icon;
+              return (
+                <InteractiveTiltCard
+                  key={s.label}
+                  variant="green-gradient"
+                  revealed={statsSec.revealed}
+                  delayMs={idx * 90}
+                  className="px-4 py-7 flex flex-col items-center justify-center"
+                >
+                  <div className="relative z-10 w-12 h-12 rounded-2xl bg-[#8AC63C]/20 text-[#175883] group-hover:bg-[#8AC63C] group-hover:text-white flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 shadow-2xs">
+                    <IconComp className="w-6 h-6 stroke-[2]" />
+                  </div>
+                  <div className="relative z-10 font-display font-bold text-[34px] sm:text-[38px] text-[#175883] leading-none">
+                    {statCounts[idx].toLocaleString()}
+                    <span className="text-[#8ac63c]">{s.suffix}</span>
+                  </div>
+                  <h3 className="relative z-10 font-display font-semibold text-[15px] text-[#1F1F1F] group-hover:text-primary transition-colors mt-3 leading-snug">
+                    {s.label}
+                  </h3>
+                  <p className="relative z-10 font-prose text-[12.5px] text-[#5E5E5E] mt-1">
+                    {s.subtitle}
+                  </p>
+                </InteractiveTiltCard>
+              );
+            })}
           </div>
         </div>
       </section>

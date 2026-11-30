@@ -62,9 +62,15 @@ export default function InteractiveTiltCard({
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={onClick}
-        className={`group relative h-full overflow-hidden rounded-tl-[28px] rounded-br-[28px] rounded-tr-[10px] rounded-bl-[10px] border-2 border-[#175883]/45 hover:border-[#8ac63c] shadow-[0_10px_26px_-4px_rgba(0,0,0,0.16)] hover:shadow-[0_24px_42px_-8px_rgba(0,0,0,0.28)] transition-all duration-200 ease-out ${className}`}
+        className={`group relative h-full overflow-hidden rounded-tl-[28px] rounded-br-[28px] rounded-tr-[10px] rounded-bl-[10px] transition-all duration-200 ease-out ${className}`}
         style={{
           backgroundColor: "#ffffff",
+          borderWidth: "2px",
+          borderStyle: "solid",
+          borderColor: tilt.active ? "rgba(138, 198, 60, 0.95)" : "rgba(23, 88, 131, 0.4)",
+          boxShadow: tilt.active
+            ? "0 24px 44px -8px rgba(0, 0, 0, 0.28), 0 10px 20px -6px rgba(0, 0, 0, 0.16)"
+            : "0 10px 26px -4px rgba(0, 0, 0, 0.15), 0 4px 10px -2px rgba(0, 0, 0, 0.08)",
           ...(gradientBg ? { backgroundImage: gradientBg } : {}),
           transform: tilt.active
             ? `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateY(-6px)`
