@@ -2,6 +2,12 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import PageHeroBanner from "@/components/PageHeroBanner";
+import ParallaxAccent from "@/components/ParallaxAccent";
+import InteractiveTiltCard from "@/components/InteractiveTiltCard";
+import { useSectionReveal } from "@/lib/useSectionReveal";
+import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
 
 interface InputFieldProps {
   label: string;
@@ -26,7 +32,7 @@ function FormInput({
     <div>
       <label
         htmlFor={name}
-        className="block font-display text-[14px] font-semibold text-gray-800"
+        className="block font-display text-[14px] font-semibold text-[#1F1F1F]"
       >
         {label}
       </label>
@@ -38,7 +44,7 @@ function FormInput({
         value={value}
         required={required}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1.5 w-full rounded-xl border border-gray-200 px-4 py-3 font-prose text-[15px] text-gray-900 bg-gray-50/50 outline-none transition-all placeholder:text-gray-400 focus:bg-white focus:border-secondary focus:ring-4 focus:ring-secondary/15 shadow-2xs"
+        className="mt-1.5 w-full rounded-xl border-2 border-[#175883]/20 px-4 py-3 font-prose text-[15px] text-gray-900 bg-white outline-none transition-all placeholder:text-gray-400 focus:border-secondary focus:ring-4 focus:ring-secondary/15"
       />
     </div>
   );
@@ -51,11 +57,38 @@ const initialForm = {
   message: "",
 };
 
+const contactChannels = [
+  {
+    title: "General Inquiries",
+    detail: "hello@geofroggy.com",
+    desc: "Questions about our global storytelling platform or contributor guidelines.",
+    icon: "/website-images/Chat.png",
+    href: "mailto:hello@geofroggy.com",
+  },
+  {
+    title: "Press & Partnerships",
+    detail: "press@geofroggy.com",
+    desc: "Media interviews, cultural collaborations, and institutional partnerships.",
+    icon: "/website-images/phone_icon.png",
+    href: "mailto:press@geofroggy.com",
+  },
+  {
+    title: "Share Your Experience",
+    detail: "Submit a Cultural Story",
+    desc: "Ready to spotlight your hometown, festival, or local heritage?",
+    icon: "/website-images/green_globe.png",
+    href: "/submit-story",
+  },
+];
+
 export default function ContactPage() {
   const [formData, setFormData] = useState(initialForm);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const cardsSec = useSectionReveal(0.12);
+  const formSec = useSectionReveal(0.12);
 
   const updateField = (field: string, val: string) => {
     setFormData((prev) => ({ ...prev, [field]: val }));
@@ -67,8 +100,9 @@ export default function ContactPage() {
     setError(null);
 
     try {
-      // Simulate submission or Supabase call
       await new Promise((r) => setTimeout(r, 600));
+      unlockAudio();
+      playSuccessChime();
       setSuccess(true);
       setFormData(initialForm);
       setTimeout(() => setSuccess(false), 6000);
@@ -83,26 +117,110 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <section className="relative overflow-hidden bg-white py-16 lg:py-24">
-        {/* Background art */}
-        <div className="absolute inset-0 z-0">
+      {/* 1. Hero Banner with dark vignette & Ken Burns zoom */}
+      <PageHeroBanner
+        image="/website-images/contact-hero-bg.png"
+        imageAlt="Contact Geofroggy"
+        badge="Get in Touch"
+        title="We’d Love to Hear From You"
+        description="Questions, story ideas, media requests, or regional ambassador inquiries — our global team reads every message."
+      />
+
+      {/* 2. Quick Contact Channels (Chamfered Opaque White-to-Green Cards) */}
+      <section ref={cardsSec.ref} className="relative overflow-hidden bg-white pt-14 pb-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {contactChannels.map((item, idx) => (
+              <InteractiveTiltCard
+                key={item.title}
+                variant="green-gradient"
+                revealed={cardsSec.revealed}
+                delayMs={idx * 110}
+              >
+                {item.href.startsWith("/") ? (
+                  <Link href={item.href} className="p-6 flex flex-col items-center text-center h-full relative z-10">
+                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                      <Image src={item.icon} alt="" width={24} height={24} className="object-contain" />
+                    </div>
+                    <h3 className="font-display font-semibold text-[18px] text-[#383838] group-hover:text-primary transition-colors">
+                      {item.title}
+                    </h3>
+                    <span className="font-display font-semibold text-[14px] text-primary mt-1 mb-2">
+                      {item.detail}
+                    </span>
+                    <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </Link>
+                ) : (
+                  <a href={item.href} className="p-6 flex flex-col items-center text-center h-full relative z-10">
+                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                      <Image src={item.icon} alt="" width={24} height={24} className="object-contain" />
+                    </div>
+                    <h3 className="font-display font-semibold text-[18px] text-[#383838] group-hover:text-primary transition-colors">
+                      {item.title}
+                    </h3>
+                    <span className="font-display font-semibold text-[14px] text-primary mt-1 mb-2">
+                      {item.detail}
+                    </span>
+                    <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </a>
+                )}
+              </InteractiveTiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Contact Form Card on Frog Pattern Backdrop */}
+      <section ref={formSec.ref} className="relative overflow-hidden bg-white py-12 lg:py-20">
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
             alt=""
             fill
-            className="object-cover"
+            className="object-cover opacity-85"
           />
         </div>
 
+        <ParallaxAccent
+          speed={-0.08}
+          className="hidden lg:block absolute -top-12 left-4 pointer-events-none"
+        >
+          <Image
+            src="/website-images/abstractart2.png"
+            alt=""
+            width={175}
+            height={177}
+            className="rotate-[-6deg] opacity-80"
+          />
+        </ParallaxAccent>
+
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-[1140px] grid-cols-1 overflow-hidden rounded-3xl bg-white lg:grid-cols-2 card-hover-effect border border-gray-100 shadow-2xl">
+          <div
+            className={`mx-auto grid max-w-[1140px] grid-cols-1 overflow-hidden rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] bg-white lg:grid-cols-2 card-hover-effect transition-all duration-700 ${
+              formSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
             {/* Form Column */}
             <div className="px-6 py-10 sm:px-10 lg:px-12 lg:py-12">
-              <h2 className="text-center font-display text-[28px] font-semibold leading-tight text-gray-900">
-                Send Us a Message
-              </h2>
+              <div className="text-center mb-6">
+                <h2 className="font-display text-[30px] font-semibold leading-tight text-[#383838]">
+                  Send Us a Message
+                </h2>
+                <div className="mt-2 flex justify-center">
+                  <Image
+                    src="/website-images/moreimages/Vector-4.png"
+                    alt=""
+                    width={180}
+                    height={12}
+                  />
+                </div>
+              </div>
 
-              <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                 <FormInput
                   label="Name"
                   name="name"
@@ -126,7 +244,7 @@ export default function ContactPage() {
                   label="Phone Number"
                   name="phone"
                   type="tel"
-                  placeholder="+896543- 67897"
+                  placeholder="+1 (555) 234-5678"
                   value={formData.phone}
                   onChange={(val) => updateField("phone", val)}
                 />
@@ -134,7 +252,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block font-display text-[14px] font-semibold text-gray-800"
+                    className="block font-display text-[14px] font-semibold text-[#1F1F1F]"
                   >
                     Message
                   </label>
@@ -146,26 +264,26 @@ export default function ContactPage() {
                     onChange={(e) => updateField("message", e.target.value)}
                     required
                     placeholder="Tell us what's on your mind..."
-                    className="mt-1.5 w-full rounded-xl border border-gray-200 px-4 py-3 font-prose text-[15px] text-gray-900 bg-gray-50/50 outline-none transition-all placeholder:text-gray-400 focus:bg-white focus:border-secondary focus:ring-4 focus:ring-secondary/15 shadow-2xs"
+                    className="mt-1.5 w-full rounded-xl border-2 border-[#175883]/20 px-4 py-3 font-prose text-[15px] text-gray-900 bg-white outline-none transition-all placeholder:text-gray-400 focus:border-secondary focus:ring-4 focus:ring-secondary/15"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="btn-theme animate-btn-shake w-full sm:w-auto disabled:opacity-60 active:scale-95"
+                  className="btn-theme animate-btn-shake w-full sm:w-auto disabled:opacity-60 active:scale-95 cursor-pointer"
                 >
                   {loading ? "Sending…" : "Submit Message"}
                 </button>
 
                 {success && (
-                  <p className="font-prose text-[14px] text-secondary font-medium">
+                  <p className="font-prose text-[14px] text-[#5B8E14] font-semibold bg-secondary/15 px-4 py-2.5 rounded-xl border border-secondary/30">
                     Thanks! We’ll be in touch shortly.
                   </p>
                 )}
 
                 {error && (
-                  <p className="font-prose text-[14px] text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2">
+                  <p className="font-prose text-[14px] text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
                     {error}
                   </p>
                 )}
@@ -173,7 +291,7 @@ export default function ContactPage() {
             </div>
 
             {/* Image Column */}
-            <div className="relative min-h-[320px] lg:min-h-full">
+            <div className="relative min-h-[340px] lg:min-h-full overflow-hidden">
               <Image
                 src="/website-images/contact_image.png"
                 alt="Contact Geofroggy"
