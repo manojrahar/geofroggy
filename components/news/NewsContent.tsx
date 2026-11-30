@@ -17,6 +17,7 @@ import {
 import PageHeroBanner from "@/components/PageHeroBanner";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import CornerSpiralRing from "@/components/CornerSpiralRing";
+import SoftboardPin, { type PinColor } from "@/components/SoftboardPin";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 
 const platformNews = [
@@ -109,30 +110,47 @@ const communityHighlights = [
   },
 ];
 
-const spotlights = [
+interface CultureSpotlightItem {
+  title: string;
+  excerpt: string;
+  image: string;
+  imageClass: string;
+  pinColor: PinColor;
+  pinAngle: string;
+  cardTilt: string;
+}
+
+const featuredSpotlight: CultureSpotlightItem = {
+  title: "Lunar New Year Across Asia",
+  excerpt:
+    "While the Lunar New Year is celebrated in many Asian countries, the details — from food and colors to rituals and meanings...",
+  image: "/website-images/culture_lunar_new_year.png",
+  imageClass: "object-cover object-center",
+  pinColor: "red",
+  pinAngle: "-rotate-6",
+  cardTilt: "lg:-rotate-[0.45deg]",
+};
+
+const rightSpotlights: CultureSpotlightItem[] = [
   {
-    title: "Lunar New Year Across the Global Diaspora",
+    title: "The Indigenous Language Revival",
     excerpt:
-      "From San Francisco's Chinatown to Singapore's River Hongbao, discover how generational families keep ancient reunion dinners alive.",
-    image: "/website-images/hero/chinese_new_year.png",
-    region: "EAST ASIA & DIASPORA",
-    readTime: "6 min read",
+      "In classrooms, community centers, and online platforms, people are reviving languages that were once silenced. This story highlights efforts in Canada, Chile...",
+    image: "/website-images/culture_about_2.png",
+    imageClass: "object-cover object-top scale-[1.05]",
+    pinColor: "green",
+    pinAngle: "rotate-6",
+    cardTilt: "lg:rotate-[0.5deg]",
   },
   {
-    title: "Indigenous Language Revival in the High Andes",
+    title: "Diaspora Dialogues",
     excerpt:
-      "How youth in Peru and Bolivia are pairing modern hip-hop with Quechua and Aymara dialects to inspire language preservation.",
-    image: "/website-images/hero/dia_de_los_muertos_mexico.png",
-    region: "SOUTH AMERICA",
-    readTime: "8 min read",
-  },
-  {
-    title: "Diaspora Dialogues: Memory, Food, and Home",
-    excerpt:
-      "Third-generation culinary storytellers reconstruct ancestral recipes that traveled across oceans during major migration waves.",
-    image: "/website-images/hero/timkat_ethiopia.png",
-    region: "GLOBAL VOICES",
-    readTime: "5 min read",
+      "For those living between worlds, culture isn’t a location — it’s a negotiation. In this piece, immigrants from Nigeria, Turkey, and El Salvador share how they express...",
+    image: "/website-images/culture_about_3.png",
+    imageClass: "object-cover object-[center_26%] scale-[1.05]",
+    pinColor: "amber",
+    pinAngle: "-rotate-3",
+    cardTilt: "lg:-rotate-[0.4deg]",
   },
 ];
 
@@ -409,15 +427,15 @@ export default function NewsContent() {
         </div>
       </section>
 
-      {/* 4. Culture: Cultural Spotlights & Deep Dives (Plain White Empty Background) */}
+      {/* 4. Culture: Cultural Spotlights & Deep Dives (Softwood Softboard Bento Grid on Clean White Background) */}
       <section ref={deepDives.ref} className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
           <div
-            className={`text-center mb-12 transition-all duration-700 ease-out ${
+            className={`text-left mb-10 transition-all duration-700 ease-out ${
               deepDives.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">
                 Culture
@@ -426,7 +444,7 @@ export default function NewsContent() {
             <h2 className="font-display text-[36px] font-semibold leading-tight text-[#383838] lg:text-[42px]">
               Cultural Spotlights &amp; Deep Dives
             </h2>
-            <div className="mt-2 flex justify-center">
+            <div className="mt-2">
               <Image
                 src="/website-images/moreimages/Vector-4.png"
                 alt=""
@@ -436,45 +454,94 @@ export default function NewsContent() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {spotlights.map((spot, idx) => (
-              <InteractiveTiltCard
-                key={spot.title}
-                revealed={deepDives.revealed}
-                delayMs={idx * 130}
+          {/* Warm Softwood / Softboard Bulletin Panel holding the 3 pinned bento cards */}
+          <div className="softboard-surface relative rounded-tl-[36px] rounded-br-[36px] rounded-tr-[16px] rounded-bl-[16px] border-[5px] border-[#DFC49B] pt-8 pb-6 px-5 sm:pt-9 sm:pb-7 sm:px-7 lg:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
+              {/* Left Featured Tall Bento Card: Lunar New Year Across Asia */}
+              <div
+                className={`h-full grid transition-transform duration-300 ease-out ${featuredSpotlight.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(74,48,16,0.18)]`}
               >
-                <Link href="/explore" className="flex flex-col h-full">
-                  <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-[#175883]/20">
-                    <Image
-                      src={spot.image}
-                      alt={spot.title}
-                      fill
-                      className="object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
-                    />
-                  </div>
-                  <div className="p-6 flex flex-col flex-1 relative z-10">
-                    <div className="flex items-center justify-between text-xs font-semibold mb-2.5">
-                      <span className="bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] text-white font-display font-bold px-2.5 py-1 rounded-full uppercase tracking-wide shadow-sm">
-                        {spot.region}
-                      </span>
-                      <span className="text-[#6E6E6E] font-prose font-normal">
-                        {spot.readTime}
-                      </span>
+                <InteractiveTiltCard
+                  allowOverflow
+                  revealed={deepDives.revealed}
+                  delayMs={80}
+                >
+                  <SoftboardPin
+                    color={featuredSpotlight.pinColor}
+                    angleClass={featuredSpotlight.pinAngle}
+                  />
+                  <div className="flex flex-col h-full p-4 sm:p-5">
+                    <div className="relative w-full aspect-[16/9] lg:h-[268px] lg:aspect-auto shrink-0 rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20 shadow-sm">
+                      <Image
+                        src={featuredSpotlight.image}
+                        alt={featuredSpotlight.title}
+                        fill
+                        className={featuredSpotlight.imageClass}
+                      />
                     </div>
-                    <h3 className="font-display font-semibold text-[20px] text-[#1F1F1F] leading-snug mb-2 group-hover:text-primary transition-colors">
-                      {spot.title}
-                    </h3>
-                    <p className="font-prose text-[14px] text-[#4B4B4B] leading-relaxed mb-4 flex-1">
-                      {spot.excerpt}
-                    </p>
-                    <span className="inline-flex items-center gap-1 text-secondary font-display font-semibold text-[14px] group-hover:text-primary transition-colors">
-                      Read story
-                      <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    </span>
+                    <div className="pt-4 pb-1 flex flex-col flex-1 relative z-10">
+                      <h3 className="font-display font-semibold text-[21px] sm:text-[22px] text-[#1F1F1F] leading-snug mb-2 group-hover:text-primary transition-colors">
+                        {featuredSpotlight.title}
+                      </h3>
+                      <p className="font-prose text-[14px] text-[#4B4B4B] leading-[22px] mb-5 flex-1">
+                        {featuredSpotlight.excerpt}
+                      </p>
+                      <div className="flex justify-end">
+                        <span className="inline-flex items-center justify-center bg-[#6E7E93] group-hover:bg-[#5B6B80] text-white font-display font-medium text-[12.5px] px-4 py-1.5 rounded-full shadow-sm transition-colors">
+                          Coming Soon
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                </Link>
-              </InteractiveTiltCard>
-            ))}
+                </InteractiveTiltCard>
+              </div>
+
+              {/* Right Column: Two Stacked Horizontal Pinned Bento Cards */}
+              <div className="flex flex-col gap-7 h-full">
+                {rightSpotlights.map((spot, idx) => (
+                  <div
+                    key={spot.title}
+                    className={`flex-1 grid transition-transform duration-300 ease-out ${spot.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(74,48,16,0.18)]`}
+                  >
+                    <InteractiveTiltCard
+                      allowOverflow
+                      revealed={deepDives.revealed}
+                      delayMs={180 + idx * 120}
+                    >
+                      <SoftboardPin
+                        color={spot.pinColor}
+                        angleClass={spot.pinAngle}
+                      />
+                      <div className="flex flex-col sm:flex-row h-full p-3.5 sm:p-4 gap-4 sm:gap-5">
+                        <div className="relative w-full sm:w-[44%] min-h-[195px] sm:min-h-[178px] shrink-0 rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20 shadow-sm">
+                          <Image
+                            src={spot.image}
+                            alt={spot.title}
+                            fill
+                            className={spot.imageClass}
+                          />
+                        </div>
+                        <div className="relative z-10 flex flex-1 flex-col justify-between py-1 pr-1">
+                          <div>
+                            <h3 className="font-display font-semibold text-[19px] sm:text-[19.5px] text-[#1F1F1F] leading-snug mb-2 group-hover:text-primary transition-colors">
+                              {spot.title}
+                            </h3>
+                            <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-[20.5px]">
+                              {spot.excerpt}
+                            </p>
+                          </div>
+                          <div className="mt-3.5">
+                            <span className="inline-flex items-center justify-center bg-[#6E7E93] group-hover:bg-[#5B6B80] text-white font-display font-medium text-[12.5px] px-4 py-1.5 rounded-full shadow-sm transition-colors">
+                              Coming Soon
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </InteractiveTiltCard>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

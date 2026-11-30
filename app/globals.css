@@ -274,6 +274,41 @@
   animation: float-gentle 3.8s ease-in-out infinite;
 }
 
+/* Warm natural softwood / cork softboard backdrop for pinned cards */
+.softboard-surface {
+  background-color: #f3e6cf;
+  background-image:
+    radial-gradient(circle at 18% 16%, rgba(255, 252, 245, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 86% 84%, rgba(196, 158, 104, 0.24) 0%, transparent 52%),
+    radial-gradient(rgba(155, 112, 58, 0.13) 1px, transparent 1px),
+    radial-gradient(rgba(196, 152, 92, 0.12) 1.2px, transparent 1.2px),
+    repeating-linear-gradient(
+      6deg,
+      rgba(176, 138, 86, 0.032) 0px,
+      rgba(176, 138, 86, 0.032) 2px,
+      transparent 2px,
+      transparent 11px
+    );
+  background-size: 100% 100%, 100% 100%, 22px 22px, 31px 31px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 11px 13px, 0 0;
+  box-shadow:
+    inset 0 2px 12px rgba(112, 78, 36, 0.16),
+    0 16px 38px -12px rgba(90, 62, 28, 0.22);
+}
+
+/* Playful pushpin wiggle when hovering pinned cards */
+@keyframes pin-wiggle {
+  0% { transform: scale(1) rotate(0deg); }
+  28% { transform: translateY(-3px) scale(1.13) rotate(-10deg); }
+  58% { transform: translateY(-2px) scale(1.09) rotate(8deg); }
+  82% { transform: translateY(-2px) scale(1.1) rotate(-3deg); }
+  100% { transform: translateY(-2px) scale(1.09) rotate(0deg); }
+}
+
+.group:hover .pin-hover-wiggle {
+  animation: pin-wiggle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* GeoFroggy Theme CTA Button (exact Join Now pill gradient, font & rounded corners) */
 .btn-theme {
   display: inline-flex;
