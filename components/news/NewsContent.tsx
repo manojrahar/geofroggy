@@ -550,18 +550,68 @@ export default function NewsContent() {
               </Link>
             </div>
 
+            {/* Ambassador bento-grid cards */}
             <div
               className={`transition-all duration-700 delay-150 ease-out ${
                 ambassadors.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <div className="group relative aspect-[4/3]">
-                <Image
-                  src="/website-images/group-business-people-1.png"
-                  alt="Ambassadors in action"
-                  fill
-                  className="object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
-                />
+              <div className="grid grid-cols-2 gap-3.5">
+                {/* Card 1 */}
+                <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#175883] to-[#0e3a5a] flex items-center justify-center text-white font-display font-bold text-[17px] shrink-0 shadow-sm">A</div>
+                    <div>
+                      <p className="font-display font-semibold text-[14px] text-[#1F1F1F] leading-tight">Amara Diallo</p>
+                      <p className="font-prose text-[12px] text-[#6E6E6E]">🇸🇳 Senegal</p>
+                    </div>
+                  </div>
+                  <p className="font-prose text-[12.5px] text-[#4B4B4B] leading-relaxed">"Preserving oral traditions through digital storytelling."</p>
+                  <span className="inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-primary"><PenTool className="w-3 h-3" /> 42 stories shared</span>
+                </div>
+
+                {/* Card 2 */}
+                <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#5B8E14] to-[#3d6010] flex items-center justify-center text-white font-display font-bold text-[17px] shrink-0 shadow-sm">L</div>
+                    <div>
+                      <p className="font-display font-semibold text-[14px] text-[#1F1F1F] leading-tight">Lena Hoffmann</p>
+                      <p className="font-prose text-[12px] text-[#6E6E6E]">🇩🇪 Germany</p>
+                    </div>
+                  </div>
+                  <p className="font-prose text-[12.5px] text-[#4B4B4B] leading-relaxed">"Bridging diaspora voices across Europe and Africa."</p>
+                  <span className="inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-primary"><PenTool className="w-3 h-3" /> 61 stories shared</span>
+                </div>
+
+                {/* Card 3 */}
+                <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#b45309] to-[#7c3d0d] flex items-center justify-center text-white font-display font-bold text-[17px] shrink-0 shadow-sm">R</div>
+                    <div>
+                      <p className="font-display font-semibold text-[14px] text-[#1F1F1F] leading-tight">Riya Krishnan</p>
+                      <p className="font-prose text-[12px] text-[#6E6E6E]">🇮🇳 India</p>
+                    </div>
+                  </div>
+                  <p className="font-prose text-[12.5px] text-[#4B4B4B] leading-relaxed">"Documenting folk rituals before they're lost to time."</p>
+                  <span className="inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-primary"><PenTool className="w-3 h-3" /> 78 stories shared</span>
+                </div>
+
+                {/* Card 4 — CTA card */}
+                <div className="bg-gradient-to-br from-[#175883] to-[#0e3a5a] rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] shadow-md p-4 flex flex-col justify-between hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                  <div>
+                    <div className="flex gap-1 mb-3">
+                      {["🇧🇷","🇯🇵","🇳🇬","🇵🇪","🇰🇷"].map((flag) => (
+                        <span key={flag} className="text-[18px]">{flag}</span>
+                      ))}
+                    </div>
+                    <p className="font-display font-semibold text-[15px] text-white leading-snug mb-1">58+ countries, one global story</p>
+                    <p className="font-prose text-[12px] text-white/75 leading-relaxed">Join our growing network of cultural ambassadors.</p>
+                  </div>
+                  <div className="mt-3 flex items-center gap-1.5 font-display font-semibold text-[13px] text-[#8ac63c]">
+                    <Users className="w-3.5 h-3.5" />
+                    <span>240+ Youth Ambassadors</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
