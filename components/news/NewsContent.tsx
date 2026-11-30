@@ -315,7 +315,7 @@ export default function NewsContent() {
                     </div>
                     <div className="relative z-10 flex flex-1 flex-col py-1.5 pr-2">
                       <div className="mb-2">
-                        <span className="inline-block w-fit font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-primary px-3 py-1 rounded-full whitespace-nowrap shadow-sm">
+                        <span className="inline-block w-fit font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] px-3 py-1 rounded-full whitespace-nowrap shadow-sm">
                           {story.badge}
                         </span>
                       </div>
@@ -453,8 +453,8 @@ export default function NewsContent() {
                     />
                   </div>
                   <div className="p-6 flex flex-col flex-1 relative z-10">
-                    <div className="flex items-center justify-between text-xs font-semibold text-secondary mb-2.5">
-                      <span className="bg-primary text-white px-2.5 py-1 rounded-full uppercase tracking-wide shadow-sm">
+                    <div className="flex items-center justify-between text-xs font-semibold mb-2.5">
+                      <span className="bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] text-white font-display font-bold px-2.5 py-1 rounded-full uppercase tracking-wide shadow-sm">
                         {spot.region}
                       </span>
                       <span className="text-[#6E6E6E] font-prose font-normal">
