@@ -306,7 +306,7 @@ export default function ExplorePage() {
               <div key={s.label} className="text-center">
                 <div className="font-display font-bold text-[24px] sm:text-[32px] text-[#175883] leading-none">
                   {counts[idx].toLocaleString()}
-                  <span className="text-[#8ac63c]">{s.suffix}</span>
+                  <span className="text-[#8ac63c] ml-1.5 sm:ml-2">{s.suffix}</span>
                 </div>
                 <div className="font-prose text-[12px] sm:text-[13.5px] text-[#5E5E5E] mt-1.5 font-medium">
                   {s.label}

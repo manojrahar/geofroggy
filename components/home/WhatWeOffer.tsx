@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import Image from "next/image";
+import SpiralDiaryCard from "@/components/SpiralDiaryCard";
+import { useSectionReveal } from "@/lib/useSectionReveal";
 
 const offers = [
   {
@@ -28,27 +30,10 @@ const offers = [
 ];
 
 export default function WhatWeOffer() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, revealed } = useSectionReveal(0.15);
 
   return (
-    <section ref={sectionRef} className="bg-white pb-20 lg:pb-24 pt-16 relative overflow-hidden">
+    <section ref={ref} className="bg-white pb-20 lg:pb-24 pt-16 relative overflow-hidden">
       {/* Geometric star art in top left */}
       <Image
         src="/website-images/abstractart1.png"
@@ -58,9 +43,9 @@ export default function WhatWeOffer() {
         className="absolute -top-6 left-4 pointer-events-none rotate-[-55.39deg] opacity-75"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative">
         <div
-          className={`text-center mb-12 transition-all duration-700 ease-out ${
+          className={`text-center mb-14 transition-all duration-700 ease-out ${
             revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -80,11 +65,11 @@ export default function WhatWeOffer() {
           </p>
         </div>
 
-        {/* 3 Staggered Scroll-Revealed Leaf-Bordered Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {/* 3 Top-Spiral Diary Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 pt-2">
           {offers.map((offer, idx) => (
             <div
-              key={idx}
+              key={offer.title}
               className={`transition-all duration-700 ease-out ${
                 revealed
                   ? "opacity-100 translate-y-0 scale-100"
@@ -92,16 +77,12 @@ export default function WhatWeOffer() {
               }`}
               style={{ transitionDelay: `${idx * 130}ms` }}
             >
-              <div
-                className="group relative h-full text-center px-8 py-12 flex flex-col items-center cursor-pointer transition-all duration-300 ease-out hover:-translate-y-2.5 drop-shadow-[0_8px_18px_rgba(0,0,0,0.14)] hover:drop-shadow-[0_24px_38px_rgba(0,0,0,0.28)]"
-                style={{
-                  backgroundImage: "url('/website-images/Rectangle-14.svg')",
-                  backgroundSize: "100% 100%",
-                  backgroundRepeat: "no-repeat",
-                }}
+              <SpiralDiaryCard
+                ringCount={8}
+                bodyClassName="pt-11 pb-10 px-7 sm:px-8 flex flex-col items-center text-center h-full"
               >
                 <div
-                  className={`w-18.5 h-18.5 mx-auto mb-5 rounded-full flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-115 group-hover:[transform:rotateY(360deg)_scale(1.15)] ${
+                  className={`w-18.5 h-18.5 mx-auto mb-5 rounded-full flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:[transform:rotateY(360deg)_scale(1.1)] ${
                     offer.hasCircle ? "" : "bg-[#8ac63c]/25"
                   }`}
                 >
@@ -118,10 +99,10 @@ export default function WhatWeOffer() {
                   {offer.title}
                 </h3>
 
-                <p className="font-prose text-[16px] text-[#5E5E5E] leading-6.25 text-center">
+                <p className="font-prose text-[15.5px] text-[#4B4B4B] leading-[25px] text-center">
                   {offer.description}
                 </p>
-              </div>
+              </SpiralDiaryCard>
             </div>
           ))}
         </div>

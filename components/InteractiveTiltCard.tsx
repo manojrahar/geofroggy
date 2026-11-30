@@ -25,7 +25,7 @@ export default function InteractiveTiltCard({
   revealed = true,
   delayMs = 0,
 }: InteractiveTiltCardProps) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -34,8 +34,6 @@ export default function InteractiveTiltCard({
     setTilt({
       rx: (0.5 - y) * 9,
       ry: (x - 0.5) * 9,
-      gx: x * 100,
-      gy: y * 100,
       active: true,
     });
   };
@@ -78,14 +76,6 @@ export default function InteractiveTiltCard({
           ...style,
         }}
       >
-        {/* Subtle cursor-tracking sunlit green glow */}
-        <div
-          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-          style={{
-            opacity: tilt.active ? 1 : 0,
-            background: `radial-gradient(circle 220px at ${tilt.gx}% ${tilt.gy}%, rgba(138, 198, 60, 0.16), transparent 70%)`,
-          }}
-        />
         {children}
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -79,7 +79,6 @@ const pathways = [
 export default function GetInvolvedContent() {
   const quickNav = useSectionReveal(0.12);
   const banner = useSectionReveal(0.2);
-  const [bannerGlow, setBannerGlow] = useState({ x: 50, y: 50, active: false });
 
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -241,32 +240,16 @@ export default function GetInvolvedContent() {
         </section>
       ))}
 
-      {/* 4. Sunlit Movement Banner */}
+      {/* 4. Movement Banner */}
       <section
         ref={banner.ref}
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          setBannerGlow({
-            x: ((e.clientX - rect.left) / rect.width) * 100,
-            y: ((e.clientY - rect.top) / rect.height) * 100,
-            active: true,
-          });
-        }}
-        onMouseLeave={() => setBannerGlow((g) => ({ ...g, active: false }))}
-        className="bg-[#8AC63C] py-20 lg:py-24 px-6 sm:px-10 text-center text-white relative overflow-hidden group"
+        className="bg-[#8AC63C] py-20 lg:py-24 px-6 sm:px-10 text-center text-white relative overflow-hidden"
       >
         <Image
           src="/website-images/bg_global_movement.png"
           alt=""
           fill
-          className="object-cover opacity-25 pointer-events-none transition-transform duration-700 group-hover:scale-[1.02]"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-          style={{
-            opacity: bannerGlow.active ? 1 : 0,
-            background: `radial-gradient(circle 280px at ${bannerGlow.x}% ${bannerGlow.y}%, rgba(255, 255, 255, 0.22), transparent 70%)`,
-          }}
+          className="object-cover opacity-25 pointer-events-none"
         />
         <div
           className={`max-w-3xl mx-auto relative z-10 transition-all duration-700 ease-out ${

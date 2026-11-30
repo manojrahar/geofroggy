@@ -7,7 +7,6 @@ import Link from "next/link";
 export default function ReadyToShareBanner() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const [glow, setGlow] = useState({ x: 50, y: 50, active: false });
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -25,41 +24,21 @@ export default function ReadyToShareBanner() {
     return () => observer.disconnect();
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setGlow({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-      active: true,
-    });
-  };
-
   return (
     <section
       ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setGlow((g) => ({ ...g, active: false }))}
-      className="relative overflow-hidden bg-[#8AC63C] group"
+      className="relative overflow-hidden bg-[#8AC63C]"
     >
       {/* Exact reasy_to_share.png mandala & dreamcatcher background at full clarity */}
-      <div className="absolute inset-0 pointer-events-none transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+      <div className="absolute inset-0 pointer-events-none">
         <Image
           src="/website-images/reasy_to_share.png"
           alt=""
           fill
-          className="object-cover"
+          className="object-cover brightness-[0.94]"
           priority
         />
       </div>
-
-      {/* Interactive pointer-following sunlit glow */}
-      <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: glow.active ? 1 : 0,
-          background: `radial-gradient(circle 280px at ${glow.x}% ${glow.y}%, rgba(255, 255, 255, 0.22), transparent 70%)`,
-        }}
-      />
 
       <div
         className={`relative z-10 py-14 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center transition-all duration-700 ease-out ${

@@ -41,16 +41,12 @@ const events = [
 interface TiltState {
   rotateX: number;
   rotateY: number;
-  glowX: number;
-  glowY: number;
   active: boolean;
 }
 
 const defaultTilt: TiltState = {
   rotateX: 0,
   rotateY: 0,
-  glowX: 50,
-  glowY: 50,
   active: false,
 };
 
@@ -90,8 +86,6 @@ export default function AroundTheWorldSection() {
       [id]: {
         rotateX,
         rotateY,
-        glowX: x * 100,
-        glowY: y * 100,
         active: true,
       },
     }));
@@ -169,15 +163,6 @@ export default function AroundTheWorldSection() {
                       : "rotateX(0deg) rotateY(0deg) translateY(0px)",
                   }}
                 >
-                  {/* Soft pointer-following ambient glow */}
-                  <div
-                    className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-                    style={{
-                      opacity: t.active ? 1 : 0,
-                      background: `radial-gradient(circle 220px at ${t.glowX}% ${t.glowY}%, rgba(138, 198, 60, 0.16), transparent 70%)`,
-                    }}
-                  />
-
                   <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-[#175883]/20">
                     <Image
                       src={e.feature_image}
