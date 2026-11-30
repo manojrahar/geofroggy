@@ -54,16 +54,16 @@ export default function FroggyMascot({
     if (!hopping) return;
     let frame = 0;
     const start = performance.now();
-    const duration = 560;
+    const duration = 820;
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       const val =
-        t < 0.42
-          ? t / 0.42
-          : t < 0.56
+        t < 0.44
+          ? t / 0.44
+          : t < 0.64
           ? 1
-          : Math.max(0, 1 - (t - 0.56) / 0.44);
+          : Math.max(0, 1 - (t - 0.64) / 0.36);
       setRollingPhase(val);
       if (t < 1) {
         frame = requestAnimationFrame(tick);
@@ -166,8 +166,8 @@ export default function FroggyMascot({
     }
 
     setTimeout(() => setBlinkPhase(0), 180);
-    setTimeout(() => setHopping(false), 620);
-    setTimeout(() => setSpeechText(null), 1200);
+    setTimeout(() => setHopping(false), 860);
+    setTimeout(() => setSpeechText(null), 1300);
 
     onClick?.();
   };
@@ -181,15 +181,15 @@ export default function FroggyMascot({
   const mouthOpen = Math.min(1, Math.max(idleMouthPhase, activeProgress * 3.2));
   const jawDrop = 17.5 * mouthOpen;
 
-  // Coordinates calibrated to unflipped cute-frog.png (facing TOP-RIGHT) in 180x180 viewBox
+  // Coordinates calibrated to unflipped cute-frog.png (facing TOP-RIGHT) with longer diagonal reach
   const mouthX = 113;
   const mouthY = 76.5 + jawDrop * 0.42;
-  const beeX = 166;
-  const beeY = 44;
+  const beeX = 216;
+  const beeY = 14;
   const tipX = mouthX + (beeX - mouthX) * activeProgress;
   const tipY = mouthY + (beeY - mouthY) * activeProgress;
-  const ctrlX = mouthX + (beeX - mouthX) * activeProgress * 0.5;
-  const ctrlY = mouthY - 10 * Math.sin(activeProgress * Math.PI);
+  const ctrlX = mouthX + (beeX - mouthX) * activeProgress * 0.52;
+  const ctrlY = mouthY - 14 * Math.sin(activeProgress * Math.PI);
 
   // Calibrated left & right eye ellipses on unflipped cute-frog.png
   const leftEye = { cx: 80, cy: 50.2, rx: 12.2, ry: 11.8 };
