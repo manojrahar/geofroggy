@@ -120,7 +120,7 @@ export default function AboutContent() {
                   alt="Explore the world through human stories"
                   width={560}
                   height={500}
-                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.03] drop-shadow-[0_14px_30px_rgba(23,88,131,0.16)]"
+                  className="w-full h-auto object-contain drop-shadow-[0_14px_30px_rgba(23,88,131,0.16)]"
                 />
               </div>
             </div>
@@ -213,24 +213,24 @@ export default function AboutContent() {
             </div>
           </div>
 
-          {/* 4 Circular Cultural Highlights */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10 mt-12">
+          {/* 4 Circular Cultural Highlights (larger diameter, no hover zoom crop) */}
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10 mt-14">
             {philosophyCircles.map((c, i) => (
               <div
                 key={c.title}
-                className={`flex flex-col items-center text-center group cursor-pointer transition-all duration-700 ease-out ${
+                className={`flex flex-col items-center text-center group transition-all duration-700 ease-out ${
                   phil.revealed
                     ? "opacity-100 translate-y-0 scale-100"
                     : "opacity-0 translate-y-8 scale-95"
                 }`}
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
-                <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-[#175883]/35 group-hover:border-[#8ac63c] shadow-[0_12px_26px_-4px_rgba(0,0,0,0.2)] transition-all duration-500 transform group-hover:scale-108">
+                <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full overflow-hidden border-4 border-[#175883]/35 group-hover:border-[#8ac63c] shadow-[0_12px_26px_-4px_rgba(0,0,0,0.2)] group-hover:shadow-[0_20px_38px_-6px_rgba(0,0,0,0.28)] transition-all duration-300">
                   <Image
                     src={c.src}
                     alt={c.title}
                     fill
-                    className="object-cover group-hover:scale-112 transition-transform duration-500"
+                    className="object-cover"
                   />
                 </div>
               </div>
@@ -331,13 +331,14 @@ export default function AboutContent() {
                 mission.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <InteractiveTiltCard>
-                <div className="relative aspect-[4/3] overflow-hidden">
+              <InteractiveTiltCard className="!rounded-[20px]">
+                <div className="relative w-full">
                   <Image
-                    src="/website-images/Rectangle-86-1.jpg"
+                    src="/website-images/our_mission_image.png"
                     alt="Our Global Community"
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={1240}
+                    height={790}
+                    className="w-full h-auto block object-contain"
                   />
                 </div>
               </InteractiveTiltCard>
