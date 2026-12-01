@@ -175,7 +175,7 @@ export default function NewsContent() {
   const [expandedStories, setExpandedStories] = useState<Record<string, boolean>>({});
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen w-full overflow-x-hidden bg-white">
       {/* 1. Hero Header: Geofroggy Newsroom */}
       <PageHeroBanner
         image="/website-images/Rectangle-86.jpg"
@@ -315,7 +315,7 @@ export default function NewsContent() {
                     </div>
                     <div className="relative z-10 flex flex-1 flex-col py-1.5 pr-2">
                       <div className="mb-2">
-                        <span className="inline-block w-fit font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] px-3 py-1 rounded-full whitespace-nowrap shadow-sm">
+                        <span className="inline-block w-fit max-w-full font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] px-3 py-1 rounded-full sm:whitespace-nowrap shadow-sm">
                           {story.badge}
                         </span>
                       </div>
@@ -342,7 +342,7 @@ export default function NewsContent() {
                           </button>
                         )}
                       </p>
-                      <div className="pt-2.5 border-t border-gray-100 flex items-center gap-5 text-[12.5px] font-prose text-[#6E6E6E] whitespace-nowrap">
+                      <div className="pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] font-prose text-[#6E6E6E]">
                         <span className="inline-flex items-center gap-1.5">
                           <Eye className="w-4 h-4 text-primary shrink-0" />
                           {story.views}
@@ -600,7 +600,7 @@ export default function NewsContent() {
 
             {/* Ambassador bento-grid cards */}
             <div>
-              <div className="grid grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {/* Card 1 */}
                 <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
                   <div className="flex items-center gap-3">

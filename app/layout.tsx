@@ -58,6 +58,17 @@ export const metadata: Metadata = {
   },
 };
 
+const ASSET_RECOVERY_SCRIPT = `(function(){try{
+var u=new URL(window.location.href);
+if(u.searchParams.has("_gf_v")){u.searchParams.delete("_gf_v");window.history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);}
+function recover(){try{var k="gf_asset_recover",now=Date.now(),prev=Number(sessionStorage.getItem(k)||"0");if(now-prev<15000)return;sessionStorage.setItem(k,String(now));var n=new URL(window.location.href);n.searchParams.set("_gf_v",String(now));window.location.replace(n.toString());}catch(e){}}
+window.addEventListener("error",function(e){var t=e&&e.target;if(!t||!t.tagName)return;var tag=t.tagName.toUpperCase();var url=t.href||t.src||"";if(url.indexOf("/_next/static/")===-1)return;if(tag==="SCRIPT"||(tag==="LINK"&&t.rel==="stylesheet")){recover();}},true);
+window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var msg=(r&&(r.message||String(r)))||"";if(/ChunkLoadError|CSS_CHUNK_LOAD_FAILED|Loading (CSS )?chunk|Failed to fetch dynamically imported module/i.test(msg)){recover();}});
+function checkCss(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()){recover();}}catch(e){}}
+window.addEventListener("load",function(){setTimeout(checkCss,120);});
+window.addEventListener("pageshow",function(e){if(e&&e.persisted)setTimeout(checkCss,60);});
+}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -69,16 +80,17 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable} ${roboto.variable} ${philosopher.variable} ${yellowtail.variable} ${averia.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: ASSET_RECOVERY_SCRIPT }} />
         {/* Fontshare CDN for Clash Display */}
         <link
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap"
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col bg-white text-[#383838]">
+      <body className="antialiased min-h-screen w-full overflow-x-hidden flex flex-col bg-white text-[#383838]">
         <SoundManager />
         <Navbar />
-        <main className="flex-grow">{children}</main>
+        <main className="flex-grow w-full min-w-0">{children}</main>
         <Footer />
         <KaiMaBadge />
         <FroggyGuide />

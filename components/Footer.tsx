@@ -128,11 +128,11 @@ export default function Footer() {
                 fill
                 className="object-contain"
               />
-              <div className="relative h-full flex flex-col justify-center px-8 sm:px-12 py-6">
-                <h4 className="font-display font-semibold text-[20px] sm:text-[22px] text-white mb-2">
+              <div className="relative h-full flex flex-col justify-center px-5 sm:px-12 py-5 sm:py-6">
+                <h4 className="font-display font-semibold text-[18px] sm:text-[22px] text-white mb-2">
                   Newsletter:
                 </h4>
-                <div className="flex gap-2">
+                <div className="flex gap-2 min-w-0">
                   <input
                     type="email"
                     placeholder="Enter Email here"
@@ -140,7 +140,7 @@ export default function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={status === "loading" || status === "success"}
                     onKeyDown={(e) => e.key === "Enter" && handleSubscribe()}
-                    className="flex-1 h-10 px-4 rounded-[6px] bg-white/95 text-[#383838] placeholder:text-[#9E9E9E] font-prose text-[14px] focus:outline-none focus:ring-2 focus:ring-secondary"
+                    className="flex-1 min-w-0 w-full h-10 px-3 sm:px-4 rounded-[6px] bg-white/95 text-[#383838] placeholder:text-[#9E9E9E] font-prose text-[14px] focus:outline-none focus:ring-2 focus:ring-secondary"
                   />
                   <button
                     onClick={handleSubscribe}
