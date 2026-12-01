@@ -123,7 +123,7 @@ const featuredSpotlight: CultureSpotlightItem = {
   title: "Lunar New Year Across Asia",
   excerpt:
     "While the Lunar New Year is celebrated in many Asian countries, the details — from food and colors to rituals and meanings...",
-  image: "/website-images/culture_lunar_new_year.png",
+  image: "/website-images/culture_lunar_new_year.jpg",
   imageClass: "object-cover object-center",
   pinColor: "red",
   pinAngle: "-rotate-6",
@@ -430,12 +430,25 @@ export default function NewsContent() {
             </div>
           </div>
 
-          {/* Warm Softwood / Softboard Bulletin Panel holding the 3 pinned bento cards */}
-          <div className="softboard-surface relative rounded-tl-[36px] rounded-br-[36px] rounded-tr-[16px] rounded-bl-[16px] border-[5px] border-[#DFC49B] pt-8 pb-6 px-5 sm:pt-9 sm:pb-7 sm:px-7 lg:p-8">
+          {/* GeoFroggy Sage-Felt Softboard Bulletin Panel holding the 3 pinned bento cards */}
+          <div className="softboard-surface relative rounded-tl-[36px] rounded-br-[36px] rounded-tr-[16px] rounded-bl-[16px] border-[5px] border-[#175883]/85 pt-7 pb-6 px-5 sm:pt-8 sm:pb-7 sm:px-7 lg:p-8">
+            {/* Subtle brushed-chrome corner mounting studs on the board */}
+            {[
+              "top-3 left-3.5",
+              "top-3 right-3.5",
+              "bottom-3 left-3.5",
+              "bottom-3 right-3.5",
+            ].map((pos) => (
+              <span
+                key={pos}
+                aria-hidden="true"
+                className={`pointer-events-none hidden sm:block absolute ${pos} w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white via-slate-300 to-slate-500 border border-[#175883]/35 shadow-sm`}
+              />
+            ))}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
               {/* Left Featured Tall Bento Card: Lunar New Year Across Asia */}
               <div
-                className={`h-full grid transition-transform duration-300 ease-out ${featuredSpotlight.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(74,48,16,0.18)]`}
+                className={`h-full grid transition-transform duration-300 ease-out ${featuredSpotlight.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(23,88,131,0.16)]`}
               >
                 <InteractiveTiltCard
                   allowOverflow
@@ -475,7 +488,7 @@ export default function NewsContent() {
                 {rightSpotlights.map((spot) => (
                   <div
                     key={spot.title}
-                    className={`flex-1 grid transition-transform duration-300 ease-out ${spot.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(74,48,16,0.18)]`}
+                    className={`flex-1 grid transition-transform duration-300 ease-out ${spot.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(23,88,131,0.16)]`}
                   >
                     <InteractiveTiltCard
                       allowOverflow
@@ -484,7 +497,7 @@ export default function NewsContent() {
                         color={spot.pinColor}
                         angleClass={spot.pinAngle}
                       />
-                      <div className="flex flex-col sm:flex-row h-full p-3.5 sm:p-4 gap-4 sm:gap-5">
+                      <div className="flex flex-col sm:flex-row h-full p-3.5 pt-4 sm:pt-5 sm:pb-4 sm:px-4 gap-4 sm:gap-5">
                         <div className="relative w-full sm:w-[44%] min-h-[195px] sm:min-h-[178px] shrink-0 rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20 shadow-sm">
                           <Image
                             src={spot.image}
