@@ -19,6 +19,7 @@ const pathways: Array<{
   imageAlt: string;
   pinColor: PinColor;
   pinAngle: string;
+  pinOffset: string;
   photoTilt: string;
   imageOrder: string;
   contentOrder: string;
@@ -36,6 +37,7 @@ const pathways: Array<{
     imageAlt: "Person writing in a notebook outdoors",
     pinColor: "green",
     pinAngle: "rotate-2",
+    pinOffset: "-top-2 left-[68%] -translate-x-1/2",
     photoTilt: "-rotate-1",
     imageOrder: "lg:order-2",
     contentOrder: "lg:order-1",
@@ -53,6 +55,7 @@ const pathways: Array<{
     imageAlt: "Ambassadors joining hands over a world map",
     pinColor: "blue",
     pinAngle: "-rotate-2",
+    pinOffset: "-top-2 left-[44%] -translate-x-1/2",
     photoTilt: "rotate-1",
     imageOrder: "lg:order-1",
     contentOrder: "lg:order-2",
@@ -70,6 +73,7 @@ const pathways: Array<{
     imageAlt: "Volunteer smiling with notebook",
     pinColor: "amber",
     pinAngle: "rotate-2",
+    pinOffset: "-top-2 left-[46%] -translate-x-1/2",
     photoTilt: "-rotate-1",
     imageOrder: "lg:order-2",
     contentOrder: "lg:order-1",
@@ -87,6 +91,7 @@ const pathways: Array<{
     imageAlt: "Hands holding a globe",
     pinColor: "red",
     pinAngle: "-rotate-2",
+    pinOffset: "-top-2 left-[78%] -translate-x-1/2",
     photoTilt: "rotate-1",
     imageOrder: "lg:order-1",
     contentOrder: "lg:order-2",
@@ -105,7 +110,30 @@ export default function GetInvolvedContent() {
       />
 
       {/* 2. Pinned & Spiral Timeline Pathways Board */}
-      <section className="py-14 sm:py-18 lg:py-22 px-4 sm:px-8 lg:px-10 bg-white">
+      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-10 bg-white">
+        <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-12">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
+            <span className="font-display font-medium text-[22px] sm:text-[24px] text-secondary">
+              Ways to Contribute
+            </span>
+          </div>
+          <h2 className="font-display font-semibold text-[32px] sm:text-[38px] lg:text-[42px] text-[#383838] leading-tight">
+            Four Ways to Be Part of the Story
+          </h2>
+          <div className="mt-2 flex justify-center">
+            <Image
+              src="/website-images/moreimages/Vector-4.png"
+              alt=""
+              width={212}
+              height={14}
+            />
+          </div>
+          <p className="mt-4 font-prose text-[16px] leading-relaxed text-[#4B4B4B]">
+            Whether you share a memory from home, connect contributors in your region, volunteer your skills, or help keep the archive free to read — every role shapes Geofroggy.
+          </p>
+        </div>
+
         <div className="mx-auto max-w-6xl rounded-[28px] softboard-surface px-5 py-10 sm:px-10 sm:py-14 lg:px-12 lg:py-16 relative">
           {/* Continuous Vertical Spiral Spine Connecting Steps 1 -> 4 (Desktop) */}
           <div
@@ -204,20 +232,21 @@ export default function GetInvolvedContent() {
                 {/* Pinned D-Curve Cutout Image Column */}
                 <div className={`lg:col-span-6 ${sec.imageOrder}`}>
                   <div
-                    className={`group relative mx-auto max-w-[460px] pt-3 transition-transform duration-500 ease-out hover:rotate-0 hover:-translate-y-1 ${sec.photoTilt}`}
+                    className={`group relative mx-auto max-w-[460px] transition-transform duration-500 ease-out hover:rotate-0 hover:-translate-y-1 ${sec.photoTilt}`}
                   >
-                    <SoftboardPin
-                      color={sec.pinColor}
-                      angleClass={sec.pinAngle}
-                      className="-top-1 left-[58%] -translate-x-1/2"
-                    />
-                    <div className="relative aspect-[16/10] w-full">
+                    <div className="relative w-full">
+                      <SoftboardPin
+                        color={sec.pinColor}
+                        angleClass={sec.pinAngle}
+                        className={sec.pinOffset}
+                      />
                       <Image
                         src={sec.image}
                         alt={sec.imageAlt}
-                        fill
+                        width={1094}
+                        height={594}
                         loading="eager"
-                        className="object-contain drop-shadow-[0_18px_30px_rgba(23,56,28,0.22)]"
+                        className="block w-full h-auto drop-shadow-[0_18px_30px_rgba(23,56,28,0.22)]"
                       />
                     </div>
                   </div>
@@ -225,6 +254,20 @@ export default function GetInvolvedContent() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Clean Community Quote & Contact Note Below the Board */}
+        <div className="mx-auto max-w-3xl text-center mt-12 sm:mt-14 px-2">
+          <p className="font-quote text-[19px] sm:text-[21px] font-semibold leading-relaxed text-[#175883]">
+            “Culture endures when everyday people take a moment to share where they come from and welcome others to listen.”
+          </p>
+          <p className="mt-3 font-prose text-[14.5px] text-[#5E5E5E]">
+            Have questions about contributing, hosting a story circle, or collaborating?{" "}
+            <Link href="/contact" className="font-display font-semibold text-primary hover:text-[#5B8E14] underline underline-offset-4 transition-colors">
+              Reach out to our team
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </div>

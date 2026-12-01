@@ -145,7 +145,7 @@ export default function MediaContent() {
       </section>
 
       {/* 3. Official Brand Assets (Rectangle-19.png backdrop) */}
-      <section ref={assetsSec.ref} className="py-18 sm:py-22 lg:py-24 bg-white relative overflow-hidden">
+      <section ref={assetsSec.ref} className="py-20 sm:py-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -185,53 +185,61 @@ export default function MediaContent() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left: 4 Authentic Landscape Mac/Desktop Folders */}
+            {/* Left: 4 Cleanly Outlined Mac/Desktop Folders */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {brandAssets.map((asset, i) => (
-                <div
+                <button
                   key={asset.title}
-                  role="button"
-                  tabIndex={0}
+                  type="button"
                   onClick={() => handleDownloadTrigger(asset.title)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleDownloadTrigger(asset.title);
-                    }
-                  }}
-                  className={`group relative min-h-[214px] cursor-pointer transition-all duration-700 ease-out focus:outline-none ${
+                  onMouseDown={(e) => e.preventDefault()}
+                  className={`group relative block w-full text-left min-h-[214px] cursor-pointer select-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 transition-all duration-700 ease-out ${
                     assetsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}
-                  style={{ transitionDelay: `${i * 90}ms` }}
+                  style={{
+                    transitionDelay: `${i * 90}ms`,
+                    outline: "none",
+                    WebkitTapHighlightColor: "transparent",
+                  }}
                 >
-                  {/* Folder Backplate SVG + continuous backing frame */}
-                  <div className="relative h-full w-full transition-transform duration-300 group-hover:-translate-y-1">
-                    {/* Seamless dark-ocean backing behind pocket corners */}
+                  {/* Unified Outlined Folder Stack */}
+                  <div className="relative h-full w-full pt-[40px] transition-transform duration-300 group-hover:-translate-y-1">
+                    {/* Folder Backplate Body (from shoulder at y=22px down to bottom) */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-[30px] bottom-0 rounded-b-[18px] rounded-tr-[12px] bg-[#16537C] group-hover:bg-[#1D699B] transition-colors duration-300"
+                      className="pointer-events-none absolute inset-x-0 top-[22px] bottom-0 rounded-tr-[14px] rounded-b-[16px] rounded-tl-none border-[1.5px] border-[#0E3B5A] bg-[#16537C] group-hover:bg-[#1D699B] transition-colors duration-300"
                     />
+
+                    {/* Exact 1:1 Unstretched SVG Folder Tab Joining Backplate Seamlessly */}
                     <svg
                       aria-hidden="true"
-                      viewBox="0 0 280 40"
-                      preserveAspectRatio="none"
-                      className="relative block w-full h-[38px] text-[#16537C] group-hover:text-[#1D699B] transition-colors duration-300"
+                      width="126"
+                      height="25"
+                      viewBox="0 0 126 25"
+                      className="pointer-events-none absolute top-0 left-0 text-[#16537C] group-hover:text-[#1D699B] transition-colors duration-300"
                     >
                       <path
                         fill="currentColor"
-                        d="M 14 0 L 94 0 C 106 0 112 4 120 14 L 129 24 C 134 29 140 31 148 31 L 266 31 C 273.7 31 280 34.5 280 40 L 0 40 L 0 14 C 0 6.3 6.3 0 14 0 Z"
+                        d="M 0.75 24.5 L 0.75 11 C 0.75 5.34 5.34 0.75 11 0.75 L 72 0.75 C 82 0.75 88 4 96 13 C 101.5 19.2 107 22.75 116 22.75 L 124 22.75 L 124 24.5 Z"
+                      />
+                      <path
+                        fill="none"
+                        stroke="#0E3B5A"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        d="M 0.75 24 L 0.75 11 C 0.75 5.34 5.34 0.75 11 0.75 L 72 0.75 C 82 0.75 88 4 96 13 C 101.5 19.2 107 22.75 116 22.75 L 125 22.75"
                       />
                     </svg>
 
                     {/* Peeking White Paper File Tucked Inside Folder */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-[22px] left-3.5 right-3.5 h-6 rounded-t-md bg-white border border-[#124263]/20 shadow-[0_-1px_4px_rgba(12,44,68,0.12)] transition-transform duration-300 group-hover:-translate-y-1.5"
+                      className="pointer-events-none absolute top-[29px] left-[18px] right-[18px] h-6 rounded-t-[7px] bg-white border border-[#0E3B5A]/30 shadow-[0_-1px_4px_rgba(12,44,68,0.12)] transition-transform duration-300 group-hover:-translate-y-1"
                     />
 
-                    {/* Folder Front Pocket (Sky-blue Finder pocket with top highlight lip & landscape proportions) */}
+                    {/* Folder Front Pocket (Uniform Outline + Inner White Highlight Rim) */}
                     <div
-                      className="relative z-10 -mt-[5px] min-h-[181px] rounded-b-[18px] rounded-t-[11px] border-2 border-[#2574A9]/80 border-t-white/95 p-4 flex flex-col justify-between transition-all duration-300 group-hover:border-[#175883] group-hover:shadow-[0_18px_32px_-8px_rgba(23,88,131,0.34)]"
+                      className="relative z-10 min-h-[174px] rounded-b-[16px] rounded-t-[12px] border-[1.5px] border-[#0E3B5A] p-4 flex flex-col justify-between transition-all duration-300 group-hover:shadow-[0_18px_32px_-8px_rgba(23,88,131,0.34)]"
                       style={{
                         background:
                           "linear-gradient(180deg, #DDF1FD 0%, #C0E2F8 52%, #A2D2F2 100%)",
@@ -270,7 +278,7 @@ export default function MediaContent() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
 
@@ -537,7 +545,7 @@ export default function MediaContent() {
       </section>
 
       {/* 7. Partner or Feature Geofroggy CTA */}
-      <section className="bg-white py-14 sm:py-18 lg:py-20 px-6 sm:px-10 lg:px-12">
+      <section className="bg-white py-16 sm:py-20 px-6 sm:px-10 lg:px-12">
         <div className="max-w-6xl mx-auto rounded-tl-[32px] rounded-br-[32px] rounded-tr-[14px] rounded-bl-[14px] bg-[#175883] border border-[#175883] shadow-[0_24px_54px_-14px_rgba(19,75,112,0.42)] py-12 sm:py-14 px-8 sm:px-12 lg:px-14 relative overflow-hidden">
           <Image
             src="/website-images/partner_bg.png"

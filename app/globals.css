@@ -430,22 +430,36 @@
   animation: pulse-subtle 2.5s infinite ease-in-out;
 }
 
-@keyframes orbit-cw {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes ellipse-orbit-x {
+  0% {
+    transform: translateX(var(--orbit-rx, 420px));
+  }
+  50% {
+    transform: translateX(calc(var(--orbit-rx, 420px) * -1));
+  }
+  100% {
+    transform: translateX(var(--orbit-rx, 420px));
+  }
 }
 
-@keyframes orbit-ccw {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+@keyframes ellipse-orbit-y {
+  0% {
+    transform: translateY(calc(var(--orbit-ry, 195px) * -1));
+  }
+  50% {
+    transform: translateY(var(--orbit-ry, 195px));
+  }
+  100% {
+    transform: translateY(calc(var(--orbit-ry, 195px) * -1));
+  }
 }
 
-.animate-orbit-cw {
-  animation: orbit-cw 42s linear infinite;
+.animate-ellipse-x {
+  animation: ellipse-orbit-x 38s cubic-bezier(0.3642, 0, 0.6358, 1) infinite;
 }
 
-.animate-orbit-ccw {
-  animation: orbit-ccw 42s linear infinite;
+.animate-ellipse-y {
+  animation: ellipse-orbit-y 38s cubic-bezier(0.3642, 0, 0.6358, 1) infinite;
 }
 
 /* Auth & subtle surface tokens (replacing removed live_tailwind.css conflict) */

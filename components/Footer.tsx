@@ -107,7 +107,7 @@ export default function Footer() {
       />
 
       <div className="relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-12">
           
           {/* Top row: Big Logo + Newsletter Postcard box */}
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 mb-10 lg:mb-14">
@@ -273,15 +273,15 @@ export default function Footer() {
             </div>
 
           </div>
+        </div>
 
-          {/* Bottom Copyright */}
-          <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-white/60 font-prose">
-            <p>© {new Date().getFullYear()} Geofroggy. All rights reserved.</p>
-            <p className="flex items-center gap-2">
-              <span>Powered by KaiMa Foundry</span>
-            </p>
+        {/* Bottom Copyright Bar */}
+        <div className="bg-[#114263]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center text-[12.5px] md:text-[13px] text-white/95 font-prose">
+            <p className="sm:text-left">© 2025 Geofroggy.</p>
+            <p>Celebrating Cultures. Connecting People. One Story at a Time.</p>
+            <p className="sm:text-right">All Rights Reserved</p>
           </div>
-
         </div>
       </div>
     </footer>
