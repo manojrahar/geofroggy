@@ -3,12 +3,31 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Download, Mail, ExternalLink, Check, ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Camera,
+  Check,
+  Download,
+  FileText,
+  Mail,
+  Megaphone,
+  Newspaper,
+} from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
+
+const pressKitHighlights = [
+  { label: "Company Overview PDF", Icon: FileText },
+  { label: "Founding Story + Mission", Icon: BookOpen },
+  { label: "Fast Facts & Stats (reach, users, stories)", Icon: BarChart3 },
+  { label: "Notable Press Mentions", Icon: Newspaper },
+];
 
 const brandAssets = [
   {
@@ -31,7 +50,7 @@ const brandAssets = [
   },
   {
     title: "Brand Voice & Standards",
-    format: "PDF Document (12 MB)",
+    format: "PDF (12 MB)",
     desc: "Our ethos, editorial guidelines, interview principles, and community storytelling values.",
     icon: "/website-images/brand_asset_icon4.png",
   },
@@ -39,21 +58,21 @@ const brandAssets = [
 
 const mediaCoverage = [
   {
-    outlet: "Global Culture Weekly",
-    date: "Oct 24, 2026",
-    title: "How Geofroggy Is Turning Geographic Curiosity into Borderless Human Empathy",
+    outlet: "Global Explorer Journal",
+    title: "“Geofroggy Named Top Cultural Startup”",
+    image: "/website-images/press_mention_1.png",
     href: "/about",
   },
   {
-    outlet: "Storytellers Digest",
-    date: "Sep 18, 2026",
-    title: "The Digital Platform Archiving Oral Traditions Before They Fade",
+    outlet: "The Culture Times",
+    title: "“Storytelling that Unites Borders”",
+    image: "/website-images/press_mention_2.png",
     href: "/news",
   },
   {
-    outlet: "Tech & Society Review",
-    date: "Aug 05, 2026",
-    title: "Decentralized Storytelling: Geofroggy's Ambassador Network in Underserved Regions",
+    outlet: "WorldEd News",
+    title: "“Youth Voices Take Center Stage on Geofroggy”",
+    image: "/website-images/press_mention_3.png",
     href: "/become-ambassador",
   },
 ];
@@ -65,6 +84,12 @@ const galleryImages = [
   { src: "/website-images/gallery4.png", caption: "Youth folklore gathering" },
   { src: "/website-images/gallery5.png", caption: "Artisanal textile documentation" },
   { src: "/website-images/gallery6.png", caption: "Traditional harvest celebration" },
+];
+
+const partnerHighlights = [
+  { label: "Request Interview or Speaker", Icon: Briefcase },
+  { label: "Media Partnership Proposal", Icon: Megaphone },
+  { label: "Use Case or Showcase Story", Icon: Camera },
 ];
 
 export default function MediaContent() {
@@ -86,10 +111,9 @@ export default function MediaContent() {
       {/* 1. Hero Banner with dark vignette & Ken Burns zoom */}
       <PageHeroBanner
         image="/website-images/media_hero.png"
-        imageAlt="Media & Brand Assets"
-        badge="Press & Media"
-        title="Assets to Amplify Geofroggy"
-        description="Use our approved brand assets to accurately represent Geofroggy in media, press, or collaboration."
+        imageAlt="Geofroggy Media Hub"
+        badge="Geofroggy Media Hub"
+        title="Assets to Amplify Geofroggy."
       />
 
       {/* Download toast feedback */}
@@ -100,18 +124,39 @@ export default function MediaContent() {
         </div>
       )}
 
-      {/* 2. Official Brand Assets (Rectangle-19.png backdrop -> NO abstractart2) */}
-      <section ref={assetsSec.ref} className="py-20 sm:py-24 lg:py-28 bg-white relative overflow-hidden">
+      {/* 2. About Geofroggy */}
+      <section className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-6 sm:px-10 text-center relative z-10">
+          <h2 className="font-display font-semibold text-[34px] sm:text-[40px] lg:text-[42px] text-[#383838] leading-tight">
+            About Geofroggy
+          </h2>
+          <div className="mt-2 flex justify-center">
+            <Image
+              src="/website-images/moreimages/Vector-4.png"
+              alt=""
+              width={212}
+              height={14}
+            />
+          </div>
+          <p className="mt-6 font-prose text-[16px] sm:text-[17px] text-[#4B4B4B] leading-[1.8]">
+            Geofroggy is a global storytelling platform that brings geography to life through cultural experiences, personal stories, and human connection. We empower contributors from around the world to share insights that transcend borders, spark empathy, and celebrate the beauty of our shared humanity. From everyday voices to extraordinary journeys, Geofroggy is where culture becomes connection — one story at a time.
+          </p>
+        </div>
+      </section>
+
+      {/* 3. Official Brand Assets (Rectangle-19.png backdrop) */}
+      <section ref={assetsSec.ref} className="py-18 sm:py-22 lg:py-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
             alt=""
             fill
+            loading="eager"
             className="object-cover opacity-85"
           />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div
             className={`text-center mb-12 transition-all duration-700 ease-out ${
               assetsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -139,54 +184,105 @@ export default function MediaContent() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left: 4 Chamfered White-to-Green Gradient Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left: 4 Authentic Landscape Mac/Desktop Folders */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {brandAssets.map((asset, i) => (
-                <InteractiveTiltCard
+                <div
                   key={asset.title}
-                  variant="green-gradient"
-                  revealed={assetsSec.revealed}
-                  delayMs={i * 100}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => handleDownloadTrigger(asset.title)}
-                  className="p-6 flex flex-col cursor-pointer"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleDownloadTrigger(asset.title);
+                    }
+                  }}
+                  className={`group relative min-h-[214px] cursor-pointer transition-all duration-700 ease-out focus:outline-none ${
+                    assetsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                  }`}
+                  style={{ transitionDelay: `${i * 90}ms` }}
                 >
-                  <div className="relative z-10 w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mb-4 transition-transform group-hover:scale-110 group-hover:rotate-6">
-                    <Image
-                      src={asset.icon}
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="object-contain"
+                  {/* Folder Backplate SVG + continuous backing frame */}
+                  <div className="relative h-full w-full transition-transform duration-300 group-hover:-translate-y-1">
+                    {/* Seamless dark-ocean backing behind pocket corners */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-[30px] bottom-0 rounded-b-[18px] rounded-tr-[12px] bg-[#16537C] group-hover:bg-[#1D699B] transition-colors duration-300"
                     />
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 280 40"
+                      preserveAspectRatio="none"
+                      className="relative block w-full h-[38px] text-[#16537C] group-hover:text-[#1D699B] transition-colors duration-300"
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M 14 0 L 94 0 C 106 0 112 4 120 14 L 129 24 C 134 29 140 31 148 31 L 266 31 C 273.7 31 280 34.5 280 40 L 0 40 L 0 14 C 0 6.3 6.3 0 14 0 Z"
+                      />
+                    </svg>
+
+                    {/* Peeking White Paper File Tucked Inside Folder */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-[22px] left-3.5 right-3.5 h-6 rounded-t-md bg-white border border-[#124263]/20 shadow-[0_-1px_4px_rgba(12,44,68,0.12)] transition-transform duration-300 group-hover:-translate-y-1.5"
+                    />
+
+                    {/* Folder Front Pocket (Sky-blue Finder pocket with top highlight lip & landscape proportions) */}
+                    <div
+                      className="relative z-10 -mt-[5px] min-h-[181px] rounded-b-[18px] rounded-t-[11px] border-2 border-[#2574A9]/80 border-t-white/95 p-4 flex flex-col justify-between transition-all duration-300 group-hover:border-[#175883] group-hover:shadow-[0_18px_32px_-8px_rgba(23,88,131,0.34)]"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, #DDF1FD 0%, #C0E2F8 52%, #A2D2F2 100%)",
+                        boxShadow:
+                          "inset 0 2px 0 rgba(255,255,255,0.92), 0 12px 24px -8px rgba(19,67,99,0.28)",
+                      }}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-white/95 border border-[#175883]/18 shadow-2xs flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <Image
+                              src={asset.icon}
+                              alt=""
+                              width={20}
+                              height={20}
+                              className="object-contain"
+                            />
+                          </div>
+                          <span className="text-[10.5px] font-display font-bold text-[#124263] bg-white/85 border border-[#175883]/20 px-2.5 py-0.5 rounded-md whitespace-nowrap">
+                            {asset.format}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display font-bold text-[15.5px] leading-tight text-[#0D2E46] mb-1.5 truncate">
+                          {asset.title}
+                        </h3>
+                        <p className="font-prose text-[12.5px] text-[#1E4766] leading-snug line-clamp-2 min-h-[36px]">
+                          {asset.desc}
+                        </p>
+                      </div>
+
+                      <div className="pt-2.5 mt-2 border-t border-[#175883]/15 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-[12.5px] font-display font-bold text-[#124263] group-hover:text-[#082236] transition-colors">
+                          <Download className="w-3.5 h-3.5" /> Download Pack
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="relative z-10 font-display font-semibold text-[17.5px] text-[#1F1F1F] group-hover:text-primary transition-colors mb-1">
-                    {asset.title}
-                  </h3>
-                  <span className="relative z-10 text-[12px] font-semibold text-secondary mb-2">
-                    {asset.format}
-                  </span>
-                  <p className="relative z-10 font-prose text-[13px] text-[#4B4B4B] leading-relaxed mb-4 flex-1">
-                    {asset.desc}
-                  </p>
-                  <button
-                    type="button"
-                    className="relative z-10 inline-flex items-center gap-1.5 text-[12.5px] font-display font-semibold text-primary group-hover:text-[#5B8E14] transition-colors cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" /> Download Pack
-                  </button>
-                </InteractiveTiltCard>
+                </div>
               ))}
             </div>
 
-            {/* Right: Floating Laptop Mockup */}
-            <div className="relative flex justify-center">
-              <div className="relative w-full max-w-[540px] aspect-[16/11] animate-float-gentle">
+            {/* Right: Enlarged Floating Laptop Mockup Shifted Right */}
+            <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[780px] lg:w-[118%] lg:max-w-none aspect-[16/11] animate-float-gentle lg:translate-x-8 xl:translate-x-12">
                 <Image
                   src="/website-images/laptop_mockup.png"
                   alt="Geofroggy on laptop"
                   fill
-                  className="object-contain drop-shadow-[0_18px_36px_rgba(23,88,131,0.22)]"
+                  loading="eager"
+                  className="object-contain drop-shadow-[0_22px_40px_rgba(23,88,131,0.24)]"
                 />
               </div>
             </div>
@@ -194,27 +290,28 @@ export default function MediaContent() {
         </div>
       </section>
 
-      {/* 3. Press Kit Showcase & Inquiries */}
+      {/* 4. Press Kit Showcase & Overview */}
       <section ref={pressKitSec.ref} className="py-20 sm:py-24 lg:py-28 bg-[#f8fbff] relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div
-              className={`transition-all duration-700 ease-out ${
+              className={`lg:col-span-5 transition-all duration-700 ease-out ${
                 pressKitSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <div className="group relative aspect-[4/3] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] overflow-hidden border-2 border-[#175883]/45 hover:border-[#8ac63c] shadow-[0_12px_30px_-4px_rgba(0,0,0,0.18)] hover:shadow-[0_26px_46px_-8px_rgba(0,0,0,0.28)] transition-all duration-300">
+              <div className="relative mx-auto w-full max-w-[440px] aspect-[4/4.2] animate-float-gentle">
                 <Image
                   src="/website-images/presskit_feature_image.png"
                   alt="Geofroggy Press Kit"
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="eager"
+                  className="object-contain drop-shadow-[0_22px_36px_rgba(23,88,131,0.2)]"
                 />
               </div>
             </div>
 
             <div
-              className={`transition-all duration-700 delay-150 ease-out ${
+              className={`lg:col-span-7 transition-all duration-700 delay-150 ease-out ${
                 pressKitSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
@@ -225,7 +322,7 @@ export default function MediaContent() {
                 </span>
               </div>
               <h2 className="font-display font-semibold text-[32px] sm:text-[40px] text-[#383838] leading-tight mt-1">
-                Everything You Need to Cover Geofroggy
+                Press Kit &amp; Overview
               </h2>
               <div className="mt-2 mb-5">
                 <Image
@@ -235,21 +332,27 @@ export default function MediaContent() {
                   height={14}
                 />
               </div>
-              <p className="font-prose text-[16px] text-[#4B4B4B] leading-relaxed mb-7">
-                Our press kit includes executive bios, founder photos, platform fact sheets, high-resolution product screenshots, and statistical growth milestones.
+              <p className="font-prose text-[16px] text-[#4B4B4B] leading-relaxed mb-6">
+                Download our official press materials to include Geofroggy in articles, features, or event coverage.
               </p>
 
-              <div className="flex flex-wrap gap-4 mb-8">
-                <button
-                  type="button"
-                  onClick={() => handleDownloadTrigger("Complete Press Kit (45 MB)")}
-                  className="btn-theme animate-btn-shake gap-2 active:scale-95 cursor-pointer"
-                >
-                  <Download className="w-4 h-4" /> Download Complete Press Kit (45 MB)
-                </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {pressKitHighlights.map(({ label, Icon }) => (
+                  <div
+                    key={label}
+                    className="flex items-center gap-3 rounded-xl bg-white border border-[#175883]/20 px-3.5 py-2.5 shadow-2xs"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-[#8AC63C]/18 text-[#5B8E14] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span className="font-prose text-[13.5px] font-medium text-[#2E2E2E] leading-snug">
+                      {label}
+                    </span>
+                  </div>
+                ))}
               </div>
 
-              <div className="p-5 bg-white rounded-tl-[22px] rounded-br-[22px] rounded-tr-[8px] rounded-bl-[8px] card-hover-effect flex items-center gap-4">
+              <div className="p-4 bg-white rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] border border-[#175883]/20 shadow-xs flex items-center gap-4 mb-6">
                 <div className="w-11 h-11 rounded-full bg-secondary/20 flex items-center justify-center text-secondary shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
@@ -265,12 +368,22 @@ export default function MediaContent() {
                   </a>
                 </div>
               </div>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => handleDownloadTrigger("Complete Press Kit (45 MB)")}
+                  className="btn-theme gap-2 active:scale-95 cursor-pointer"
+                >
+                  <Download className="w-4 h-4" /> Download Complete Press Kit (45 MB)
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Recent Media Mentions (White section -> frog accent on TOP-LEFT only) */}
+      {/* 5. In the News: Recent Press & Mentions */}
       <section ref={mentionsSec.ref} className="py-20 sm:py-24 lg:py-28 bg-white relative overflow-hidden">
         <ParallaxAccent
           speed={-0.06}
@@ -291,6 +404,12 @@ export default function MediaContent() {
               mentionsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
+              <span className="font-display font-medium text-[26px] text-secondary">
+                In the News
+              </span>
+            </div>
             <h2 className="font-display font-semibold text-[34px] sm:text-[40px] text-[#383838]">
               Recent Press &amp; Mentions
             </h2>
@@ -302,6 +421,9 @@ export default function MediaContent() {
                 height={14}
               />
             </div>
+            <p className="font-prose text-[15.5px] sm:text-[16.5px] text-[#4B4B4B] mt-4 max-w-2xl mx-auto">
+              See where Geofroggy is making headlines. We&apos;re proud to be featured by cultural and media voices around the world.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -311,19 +433,28 @@ export default function MediaContent() {
                 revealed={mentionsSec.revealed}
                 delayMs={i * 120}
               >
-                <Link href={m.href} className="p-6 flex flex-col h-full relative z-10">
-                  <div className="flex items-center justify-between text-xs text-[#6E6E6E] mb-3 font-prose">
-                    <span className="font-semibold text-white bg-secondary px-2.5 py-0.5 rounded-full">
-                      {m.outlet}
-                    </span>
-                    <span>{m.date}</span>
+                <Link href={m.href} className="p-4 flex flex-col h-full relative z-10">
+                  <div className="relative aspect-[16/10] w-full rounded-tl-[18px] rounded-br-[18px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/15 mb-4">
+                    <Image
+                      src={m.image}
+                      alt={m.outlet}
+                      fill
+                      loading="eager"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
                   </div>
-                  <h3 className="font-display font-semibold text-[18.5px] text-[#1F1F1F] group-hover:text-primary transition-colors leading-snug flex-1">
+                  <h3 className="font-display font-semibold text-[18px] text-primary group-hover:text-[#5B8E14] transition-colors leading-snug mb-4 flex-1 px-1">
                     {m.title}
                   </h3>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] text-primary font-display font-semibold group-hover:text-[#5B8E14] transition-colors">
-                    Read article <ExternalLink className="w-3.5 h-3.5" />
-                  </span>
+                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-3 px-1">
+                    <span className="text-[13px] font-display font-semibold text-[#175883]">
+                      {m.outlet}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#6FA523] group-hover:bg-[#5B8E14] px-3 py-1.5 text-[12px] font-display font-semibold text-white shadow-xs transition-colors shrink-0">
+                      Read article
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </Link>
               </InteractiveTiltCard>
             ))}
@@ -331,14 +462,20 @@ export default function MediaContent() {
         </div>
       </section>
 
-      {/* 5. Approved Photography Gallery */}
+      {/* 6. Approved Photography Gallery */}
       <section ref={gallerySec.ref} className="py-20 sm:py-24 lg:py-28 green-patch-bg border-t border-secondary/15">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
           <div
-            className={`text-center mb-10 transition-all duration-700 ease-out ${
+            className={`text-center mb-12 transition-all duration-700 ease-out ${
               gallerySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
+              <span className="font-display font-medium text-[26px] text-secondary">
+                Press Gallery
+              </span>
+            </div>
             <h2 className="font-display font-semibold text-[34px] sm:text-[40px] text-[#383838]">
               Approved Imagery &amp; Photography
             </h2>
@@ -350,36 +487,109 @@ export default function MediaContent() {
                 height={14}
               />
             </div>
-            <p className="font-prose text-[15px] text-[#4B4B4B] mt-3 max-w-xl mx-auto">
+            <p className="font-prose text-[15.5px] sm:text-[16.5px] text-[#4B4B4B] mt-3 max-w-2xl mx-auto">
               High-resolution cultural photographs cleared for editorial and press usage with attribution to Geofroggy.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {galleryImages.map((img, idx) => (
               <div
                 key={img.src}
-                className={`group relative aspect-[4/3] rounded-tl-[24px] rounded-br-[24px] rounded-tr-[10px] rounded-bl-[10px] overflow-hidden border-2 border-[#175883]/45 hover:border-[#8ac63c] shadow-[0_10px_24px_-4px_rgba(0,0,0,0.16)] hover:shadow-[0_22px_38px_-6px_rgba(0,0,0,0.28)] transition-all duration-500 ease-out ${
+                className={`group rounded-tl-[24px] rounded-br-[24px] rounded-tr-[10px] rounded-bl-[10px] overflow-hidden bg-white border-2 border-[#175883]/35 hover:border-[#8AC63C] shadow-[0_12px_28px_-6px_rgba(23,88,131,0.16)] hover:shadow-[0_22px_40px_-8px_rgba(23,88,131,0.26)] transition-all duration-500 ease-out flex flex-col ${
                   gallerySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{ transitionDelay: `${idx * 80}ms` }}
               >
-                <Image
-                  src={img.src}
-                  alt={img.caption}
-                  fill
-                  className="object-cover group-hover:scale-108 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex items-end p-4">
-                  <div className="flex items-center justify-between w-full gap-2">
-                    <p className="text-white text-xs sm:text-sm font-prose drop-shadow-sm">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#175883]/15">
+                  <Image
+                    src={img.src}
+                    alt={img.caption}
+                    fill
+                    loading="eager"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+                </div>
+
+                <div className="p-4 flex items-center justify-between gap-3 flex-1">
+                  <div>
+                    <h3 className="font-display font-semibold text-[14.5px] text-[#1F1F1F] leading-snug">
                       {img.caption}
+                    </h3>
+                    <p className="font-prose text-[11.5px] text-[#6E6E6E] mt-0.5">
+                      Press Editorial · High-Res JPG
                     </p>
-                    <ArrowUpRight className="w-4 h-4 text-[#8ac63c] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadTrigger(`${img.caption} (High-Res JPG)`)}
+                    aria-label={`Download ${img.caption}`}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#175883]/10 hover:bg-[#175883] text-[#175883] hover:text-white px-3 py-1.5 text-[12px] font-display font-semibold transition-colors shrink-0 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Save
+                  </button>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Partner or Feature Geofroggy CTA */}
+      <section className="bg-white py-14 sm:py-18 lg:py-20 px-6 sm:px-10 lg:px-12">
+        <div className="max-w-6xl mx-auto rounded-tl-[32px] rounded-br-[32px] rounded-tr-[14px] rounded-bl-[14px] bg-[#175883] border border-[#175883] shadow-[0_24px_54px_-14px_rgba(19,75,112,0.42)] py-12 sm:py-14 px-8 sm:px-12 lg:px-14 relative overflow-hidden">
+          <Image
+            src="/website-images/partner_bg.png"
+            alt=""
+            fill
+            loading="eager"
+            className="object-cover object-center pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(16, 63, 94, 0.72) 0%, rgba(23, 88, 131, 0.35) 55%, transparent 100%)",
+            }}
+          />
+
+          <div className="relative z-10 max-w-2xl text-white">
+            <h2 className="font-display font-bold text-[32px] sm:text-[38px] lg:text-[40px] leading-tight">
+              Partner or Feature Geofroggy
+            </h2>
+            <div className="mt-2 mb-5">
+              <Image
+                src="/website-images/moreimages/Vector-4.png"
+                alt=""
+                width={212}
+                height={14}
+              />
+            </div>
+            <p className="font-prose text-[16px] sm:text-[17px] text-white/95 leading-relaxed mb-6">
+              Want to collaborate, host an event, or interview our team? We&apos;d love to connect.
+            </p>
+
+            <div className="space-y-3 mb-8">
+              {partnerHighlights.map(({ label, Icon }) => (
+                <div key={label} className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-lg bg-[#8AC63C]/25 border border-[#8AC63C]/45 flex items-center justify-center text-[#BCEB7A] shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <span className="font-prose text-[15px] text-white/95 font-medium">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              href="/submit-story"
+              className="btn-theme active:scale-95"
+            >
+              Become a Contributor
+            </Link>
           </div>
         </div>
       </section>

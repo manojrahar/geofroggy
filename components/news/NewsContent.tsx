@@ -174,7 +174,26 @@ const ambassadorMetrics = [
     detail: "Empowering the next generation to preserve and celebrate local identity.",
     Icon: Users,
   },
+  {
+    title: "12 New Regions Added in 2025",
+    detail: "Growing our global footprint to amplify underrepresented communities.",
+    Icon: MapPin,
+  },
 ];
+
+function FrogSilhouette({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="-8 10 128 108"
+      fill="currentColor"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      {/* Pure tree-frog silhouette (outer contour only, no internal eyes or facial features) */}
+      <path d="M58 18 C64 18 69 22 70 28 C76 26 83 28 87 34 C94 31 101 27 104 23 C106 20 110 21 110 24 C110 28 106 31 102 33 C107 34 111 37 110 40 C109 43 105 43 100 41 C103 45 104 49 101 51 C98 53 94 49 91 44 C88 47 84 52 80 57 C86 64 95 72 95 82 C95 90 88 95 81 95 C85 99 88 104 85 107 C82 110 77 107 74 102 C73 107 70 111 66 111 C62 111 60 105 62 98 C65 92 72 88 78 84 C77 77 72 72 67 68 C63 72 58 75 53 75 C48 75 43 72 39 68 C34 72 29 77 28 84 C34 88 41 92 44 98 C46 105 44 111 40 111 C36 111 33 107 32 102 C29 107 24 110 21 107 C18 104 21 99 25 95 C18 95 11 90 11 82 C11 72 20 64 26 57 C22 52 18 47 15 44 C12 49 8 53 5 51 C2 49 3 45 6 41 C1 43 -3 43 -4 40 C-5 37 -1 34 4 33 C0 31 -4 28 -4 24 C-4 21 0 20 2 23 C5 27 12 31 19 34 C23 28 30 26 36 28 C37 22 42 18 48 18 C51 14 55 14 58 18 Z" />
+    </svg>
+  );
+}
 
 export default function NewsContent() {
   const [expandedStories, setExpandedStories] = useState<Record<string, boolean>>({});
@@ -265,6 +284,7 @@ export default function NewsContent() {
             src="/website-images/contributor-bgpattern.png"
             alt=""
             fill
+            loading="eager"
             className="object-cover opacity-90"
           />
         </div>
@@ -537,189 +557,233 @@ export default function NewsContent() {
         </div>
       </section>
 
-      {/* 5. Global Voices in Action: Ambassador Highlights (Green Frog Pattern PNG Background) */}
-      <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
+      {/* 5. Ambassador Highlights: Global Voices in Action (Green Frog Pattern PNG Background) */}
+      <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/contributor-bgpattern.png"
             alt=""
             fill
+            loading="eager"
             className="object-cover opacity-90"
           />
         </div>
 
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
-                <span className="text-secondary font-display font-medium text-[24px]">
-                  Global Voices in Action
-                </span>
-              </div>
-              <h2 className="font-display font-semibold text-[34px] sm:text-[42px] text-[#383838] leading-tight mt-1">
+          {/* Centered Top Header: green Ambassador Highlights eyebrow + black Global Voices in Action */}
+          <div className="text-center mb-7 sm:mb-8">
+            <div className="flex items-center justify-center gap-2 mb-1.5">
+              <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
+              <span className="font-display text-[25px] font-medium text-secondary">
                 Ambassador Highlights
-              </h2>
-              <div className="mt-2 mb-5">
-                <Image
-                  src="/website-images/moreimages/Vector-4.png"
-                  alt=""
-                  width={212}
-                  height={14}
-                />
-              </div>
-              <p className="font-prose text-[16.5px] text-[#4B4B4B] leading-relaxed mb-6">
-                Geofroggy Ambassadors bridge local communities with the global stage — hosting regional storytelling circles, translating oral folklore, and mentoring new voices so indigenous perspectives are heard with dignity.
+              </span>
+            </div>
+            <h2 className="font-display text-[34px] font-semibold leading-tight text-[#383838] lg:text-[40px]">
+              Global Voices in Action
+            </h2>
+            <div className="mt-2 flex justify-center">
+              <Image
+                src="/website-images/moreimages/Vector-4.png"
+                alt=""
+                width={212}
+                height={14}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+            {/* Left Column: Intro copy + ONE unified card containing all 4 highlights with frog silhouette watermarks */}
+            <div className="lg:col-span-5">
+              <p className="font-prose text-[15px] sm:text-[15.5px] text-[#4B4B4B] leading-[24px] mb-4">
+                Geofroggy Ambassadors are the heart of our global platform — cultural connectors who bring local stories to the world. From organizing story circles to mentoring youth contributors, these passionate individuals help build a more connected, compassionate planet.
               </p>
 
-              <div className="space-y-3.5 mb-8">
-                {ambassadorMetrics.map((m) => {
-                  const IconComp = m.Icon;
-                  return (
-                    <div
-                      key={m.title}
-                      className="flex items-start gap-3.5 bg-white/95 rounded-2xl px-4 py-3 border border-[#175883]/20 shadow-sm"
-                    >
-                      <div className="w-9 h-9 rounded-xl bg-[#8ac63c]/20 text-[#175883] flex items-center justify-center shrink-0 mt-0.5">
-                        <IconComp className="w-5 h-5" />
+              <div className="relative overflow-hidden rounded-tl-[26px] rounded-br-[26px] rounded-tr-[10px] rounded-bl-[10px] bg-white/95 backdrop-blur-xs border-2 border-[#175883]/30 hover:border-[#8AC63C] shadow-[0_12px_30px_-6px_rgba(23,88,131,0.16)] hover:shadow-[0_20px_38px_-8px_rgba(23,88,131,0.22)] p-3.5 sm:p-4 transition-all duration-300">
+                {/* Pure frog silhouette watermark overlays (full unclipped silhouette outline only, no facial features) */}
+                <FrogSilhouette className="absolute top-3 right-3.5 w-[96px] h-[84px] -rotate-[12deg] text-[#8AC63C] opacity-[0.14] z-0" />
+                <FrogSilhouette className="absolute bottom-2.5 right-10 w-[72px] h-[64px] rotate-[14deg] text-[#175883] opacity-[0.07] z-0" />
+
+                <div className="relative z-10 divide-y divide-[#175883]/10">
+                  {ambassadorMetrics.map((m) => {
+                    const IconComp = m.Icon;
+                    return (
+                      <div
+                        key={m.title}
+                        className="group flex items-center gap-3 py-2.5 px-2 first:pt-1 last:pb-1 rounded-xl hover:bg-[#f4fae8]/85 transition-all duration-200"
+                      >
+                        <div className="w-9 h-9 rounded-xl bg-[#8ac63c]/20 text-[#175883] group-hover:bg-gradient-to-b group-hover:from-[#8AC63C] group-hover:to-[#5B8E14] group-hover:text-white group-hover:scale-105 group-hover:-rotate-6 flex items-center justify-center shrink-0 shadow-2xs transition-all duration-300 ease-out">
+                          <IconComp className="w-[18px] h-[18px]" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-display font-semibold text-[15px] text-[#1F1F1F] group-hover:text-primary transition-colors leading-tight">
+                            {m.title}
+                          </h3>
+                          <p className="font-prose text-[12.5px] sm:text-[13px] text-[#5E5E5E] leading-snug mt-0.5">
+                            {m.detail}
+                          </p>
+                        </div>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#8AC63C] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shrink-0" />
                       </div>
-                      <div>
-                        <h3 className="font-display font-semibold text-[15.5px] text-[#1F1F1F]">
-                          {m.title}
-                        </h3>
-                        <p className="font-prose text-[13.5px] text-[#5E5E5E] leading-snug">
-                          {m.detail}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <Link
-                href="/become-ambassador"
-                className="btn-theme animate-btn-shake active:scale-95"
-              >
-                Become an Ambassador
-              </Link>
-            </div>
-
-            {/* Ambassador bento-grid cards */}
-            <div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {/* Card 1 */}
-                <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#175883] to-[#0e3a5a] flex items-center justify-center text-white font-display font-bold text-[17px] shrink-0 shadow-sm">A</div>
-                    <div>
-                      <p className="font-display font-semibold text-[14px] text-[#1F1F1F] leading-tight">Amara Diallo</p>
-                      <p className="font-prose text-[12px] text-[#6E6E6E]">🇸🇳 Senegal</p>
-                    </div>
-                  </div>
-                  <p className="font-prose text-[12.5px] text-[#4B4B4B] leading-relaxed">"Preserving oral traditions through digital storytelling."</p>
-                  <span className="inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-primary"><PenTool className="w-3 h-3" /> 42 stories shared</span>
-                </div>
-
-                {/* Card 2 */}
-                <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#5B8E14] to-[#3d6010] flex items-center justify-center text-white font-display font-bold text-[17px] shrink-0 shadow-sm">L</div>
-                    <div>
-                      <p className="font-display font-semibold text-[14px] text-[#1F1F1F] leading-tight">Lena Hoffmann</p>
-                      <p className="font-prose text-[12px] text-[#6E6E6E]">🇩🇪 Germany</p>
-                    </div>
-                  </div>
-                  <p className="font-prose text-[12.5px] text-[#4B4B4B] leading-relaxed">"Bridging diaspora voices across Europe and Africa."</p>
-                  <span className="inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-primary"><PenTool className="w-3 h-3" /> 61 stories shared</span>
-                </div>
-
-                {/* Card 3 */}
-                <div className="bg-white/90 backdrop-blur-sm rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] border border-[#175883]/20 shadow-sm p-4 flex flex-col gap-2.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#b45309] to-[#7c3d0d] flex items-center justify-center text-white font-display font-bold text-[17px] shrink-0 shadow-sm">R</div>
-                    <div>
-                      <p className="font-display font-semibold text-[14px] text-[#1F1F1F] leading-tight">Riya Krishnan</p>
-                      <p className="font-prose text-[12px] text-[#6E6E6E]">🇮🇳 India</p>
-                    </div>
-                  </div>
-                  <p className="font-prose text-[12.5px] text-[#4B4B4B] leading-relaxed">"Documenting folk rituals before they're lost to time."</p>
-                  <span className="inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-primary"><PenTool className="w-3 h-3" /> 78 stories shared</span>
-                </div>
-
-                {/* Card 4 — CTA card */}
-                <div className="bg-gradient-to-br from-[#175883] to-[#0e3a5a] rounded-tl-[22px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px] shadow-md p-4 flex flex-col justify-between hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                  <div>
-                    <div className="flex gap-1 mb-3">
-                      {["🇧🇷","🇯🇵","🇳🇬","🇵🇪","🇰🇷"].map((flag) => (
-                        <span key={flag} className="text-[18px]">{flag}</span>
-                      ))}
-                    </div>
-                    <p className="font-display font-semibold text-[15px] text-white leading-snug mb-1">58+ countries, one global story</p>
-                    <p className="font-prose text-[12px] text-white/75 leading-relaxed">Join our growing network of cultural ambassadors.</p>
-                  </div>
-                  <div className="mt-3 flex items-center gap-1.5 font-display font-semibold text-[13px] text-[#8ac63c]">
-                    <Users className="w-3.5 h-3.5" />
-                    <span>240+ Youth Ambassadors</span>
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
+
+            {/* Right Column: Enlarged animated Ambassadors holding continents PNG with background shadows & motion */}
+            <div className="lg:col-span-7 flex flex-col items-center justify-center relative py-2">
+              {/* Ambient animated background shadow halo */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 top-6 bottom-6 rounded-full blur-2xl animate-aura-drift"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 68% 60% at 50% 52%, rgba(23, 88, 131, 0.22) 0%, rgba(138, 198, 60, 0.20) 52%, transparent 80%)",
+                }}
+              />
+              {/* Subtle slowly orbiting dashed ring accent behind figures */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute w-[76%] max-w-[460px] aspect-square rounded-full border border-dashed border-[#175883]/18 animate-[spin_32s_linear_infinite]"
+              />
+
+              <div className="relative z-10 w-full max-w-[650px] animate-ambassador-float hover:scale-[1.025] transition-transform duration-500 ease-out">
+                <Image
+                  src="/website-images/group-business-people-1.png"
+                  alt="GeoFroggy Ambassadors holding world map continents"
+                  width={1278}
+                  height={940}
+                  loading="eager"
+                  className="w-full h-auto object-contain drop-shadow-[0_22px_28px_rgba(12,38,62,0.28)] drop-shadow-[0_6px_14px_rgba(91,142,20,0.18)]"
+                />
+              </div>
+
+              {/* Dynamic synced floor shadow underneath the base oval */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none w-[74%] max-w-[470px] h-6 -mt-4 rounded-full bg-[#0f3d5c]/30 blur-md animate-ambassador-shadow"
+              />
+            </div>
+          </div>
+
+          {/* Centered Become an Ambassador CTA across the full section */}
+          <div className="mt-7 sm:mt-8 flex justify-center">
+            <Link
+              href="/become-ambassador"
+              className="btn-theme animate-btn-shake active:scale-95"
+            >
+              Become an Ambassador
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 6. Your Story Belongs Here CTA Section */}
-      <section className="bg-white py-20 lg:py-24 px-6 sm:px-10 lg:px-12">
-        <div className="max-w-6xl mx-auto rounded-tl-[32px] rounded-br-[32px] rounded-tr-[14px] rounded-bl-[14px] bg-[#8dc640] border-2 border-[#6fa523]/55 shadow-[0_18px_42px_-8px_rgba(91,142,20,0.34)] py-14 sm:py-16 lg:py-20 px-8 sm:px-14 relative overflow-hidden">
-          <Image
-            src="/website-images/story_belong_background.png"
-            alt=""
-            fill
-            className="object-cover object-center brightness-[0.92] pointer-events-none"
+      <section className="bg-white py-12 lg:py-16 px-6 sm:px-10 lg:px-12">
+        <div
+          className="max-w-6xl mx-auto rounded-tl-[36px] rounded-br-[36px] rounded-tr-[14px] rounded-bl-[14px] border border-[#5B8E14]/35 shadow-[0_24px_56px_-14px_rgba(62,108,14,0.32)] py-10 sm:py-12 lg:py-14 px-7 sm:px-12 lg:px-14 relative overflow-hidden"
+          style={{
+            background:
+              "linear-gradient(128deg, #4E8212 0%, #68A31E 52%, #7BB82B 100%)",
+          }}
+        >
+          {/* Ambient depth lighting + masked mandala watermark (avoids edge-cropped wheel artifacts) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-20 h-80 w-80 rounded-full bg-[#BCEB7A]/35 blur-3xl animate-aura-drift"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 68% 82% at 38% 50%, rgba(44, 82, 12, 0.72) 0%, rgba(56, 102, 16, 0.42) 56%, transparent 100%)",
-            }}
+            className="pointer-events-none absolute -bottom-24 right-10 h-80 w-80 rounded-full bg-[#175883]/28 blur-3xl"
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-soft-light"
+            style={{
+              WebkitMaskImage:
+                "radial-gradient(ellipse 76% 78% at 50% 50%, #000 32%, transparent 92%)",
+              maskImage:
+                "radial-gradient(ellipse 76% 78% at 50% 50%, #000 32%, transparent 92%)",
+            }}
+          >
+            <Image
+              src="/website-images/story_belong_background.png"
+              alt=""
+              fill
+              loading="eager"
+              className="object-cover object-center scale-125 pointer-events-none"
+            />
+          </div>
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Subtle GeoFroggy silhouette watermark in clean negative space */}
+          <FrogSilhouette className="pointer-events-none absolute bottom-3 left-[50%] w-28 h-28 text-white/10 rotate-[14deg] hidden lg:block" />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 text-center lg:text-left text-white">
-              <span className="inline-block font-display font-medium text-[18px] text-[#f0fbe0] tracking-wide mb-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/30 backdrop-blur-xs px-3.5 py-1 font-display font-medium text-[13px] text-[#F5FCEB] tracking-wide mb-3.5 shadow-[0_2px_10px_rgba(24,52,6,0.14)]">
+                <PenTool className="w-3.5 h-3.5 text-[#E8FAD0]" />
                 Share Your Voice
               </span>
-              <h2 className="font-display font-semibold text-[34px] sm:text-[42px] leading-tight mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
+              <h2 className="font-display font-bold text-[32px] sm:text-[40px] lg:text-[42px] leading-[1.12] tracking-tight mb-3.5 drop-shadow-[0_2px_12px_rgba(26,54,6,0.28)]">
                 Your Story Belongs Here
               </h2>
-              <p className="font-prose text-[16.5px] sm:text-[17.5px] text-white/95 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
+              <p className="font-prose text-[16px] sm:text-[17px] text-[#F4FBEC] leading-relaxed mb-5 max-w-xl mx-auto lg:mx-0">
                 Every tradition, local memory, and personal journey adds depth to our living map of humanity. Submit your story or read dispatches contributed from every corner of the planet.
               </p>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 mb-7 text-[13px] font-display font-medium text-[#ECF9D8]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Globe2 className="w-3.5 h-3.5 text-[#DCF4B8]" />
+                  58+ Countries Connected
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <MessageSquare className="w-3.5 h-3.5 text-[#DCF4B8]" />
+                  Firsthand Cultural Voices
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-[#DCF4B8]" />
+                  Community Curated
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                 <Link
                   href="/submit-story"
-                  className="btn-theme-blue animate-btn-shake active:scale-95"
+                  className="btn-theme-blue shadow-[0_10px_24px_-6px_rgba(14,55,83,0.48)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                 >
                   Share Your Story
                 </Link>
                 <Link
                   href="/explore"
-                  className="inline-flex items-center justify-center rounded-full border-2 border-white/85 bg-white/15 hover:bg-white/25 px-7 py-2.5 font-display font-semibold text-[15.5px] text-white transition-all active:scale-95"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/80 bg-white/14 hover:bg-white hover:text-[#175883] backdrop-blur-xs px-6 py-2.5 font-display font-semibold text-[15px] text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                 >
                   Explore Stories
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-[220px] sm:w-[260px] lg:w-[280px] aspect-square">
-                <Image
-                  src="/website-images/story_belong_1.png"
-                  alt="Vintage scroll, books, and quill"
-                  fill
-                  className="object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)]"
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="group relative w-[250px] sm:w-[290px] lg:w-[315px] aspect-square rounded-tl-[36px] rounded-br-[36px] rounded-tr-[14px] rounded-bl-[14px] bg-gradient-to-br from-[#FFFDF8] via-[#F7FBEF] to-[#EBF6DA] border-2 border-white/85 shadow-[0_24px_48px_-14px_rgba(22,52,8,0.42)] flex items-center justify-center p-5 overflow-hidden transition-transform duration-500 hover:-translate-y-1">
+                {/* Warm cream-gold backdrop glow so vintage parchment, books & quill ink outlines pop */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#FEF3C7]/65 via-[#F7FDE8]/35 to-transparent"
+                />
+                <FrogSilhouette className="pointer-events-none absolute -bottom-3 -right-3 w-20 h-20 text-[#5B8E14]/10 -rotate-12" />
+
+                <div className="relative z-10 w-full h-full animate-ambassador-float">
+                  <Image
+                    src="/website-images/story_belong_1.png"
+                    alt="Vintage scroll, books, and quill"
+                    fill
+                    loading="eager"
+                    className="object-contain p-1 drop-shadow-[0_12px_18px_rgba(32,54,12,0.18)]"
+                  />
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 w-[56%] h-4 rounded-full bg-[#355E0E]/18 blur-md animate-ambassador-shadow"
                 />
               </div>
             </div>

@@ -3,35 +3,47 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
-import ParallaxAccent from "@/components/ParallaxAccent";
-import InteractiveTiltCard from "@/components/InteractiveTiltCard";
-import { useSectionReveal } from "@/lib/useSectionReveal";
+import SpiralDiaryCard from "@/components/SpiralDiaryCard";
+import SoftboardPin, { type PinColor } from "@/components/SoftboardPin";
 
-const pathways = [
+const pathways: Array<{
+  id: string;
+  step: string;
+  tag: string;
+  heading: string;
+  description: string;
+  buttonText: string;
+  buttonHref: string;
+  image: string;
+  imageAlt: string;
+  pinColor: PinColor;
+  pinAngle: string;
+  photoTilt: string;
+  imageOrder: string;
+  contentOrder: string;
+}> = [
   {
     id: "share-story",
-    tag: "Connect with Community",
-    title: "Share Your Story",
-    cardDesc: "Share a personal memory or cultural insight from your corner of the world.",
-    icon: "/website-images/involve_stories.png",
+    step: "01",
+    tag: "Submit Story",
     heading: "Share Your Story",
     description:
       "Your personal experience can become part of a growing global archive. Whether it's a childhood memory, a local tradition, or a powerful moment that shaped your identity — your story offers a window into your culture. Submitting is easy, meaningful, and can inspire readers across continents.",
-    buttonText: "Submit Your Story",
+    buttonText: "Start Writing",
     buttonHref: "/submit-story",
     image: "/website-images/involve_submit.png",
     imageAlt: "Person writing in a notebook outdoors",
+    pinColor: "green",
+    pinAngle: "rotate-2",
+    photoTilt: "-rotate-1",
     imageOrder: "lg:order-2",
     contentOrder: "lg:order-1",
   },
   {
     id: "ambassador",
+    step: "02",
     tag: "Become an Ambassador",
-    title: "Become an Ambassador",
-    cardDesc: "Help represent your region, welcome voices, and grow our community.",
-    icon: "/website-images/involve_ambassador.png",
     heading: "Represent Your Region",
     description:
       "Geofroggy Ambassadors are cultural connectors who bring their communities into the global conversation. From organizing story circles to mentoring new voices, you'll help ensure your region is seen, respected, and celebrated. It's more than a title — it's a chance to lead with pride and purpose.",
@@ -39,232 +51,180 @@ const pathways = [
     buttonHref: "/become-ambassador",
     image: "/website-images/involve_ambassador_2.png",
     imageAlt: "Ambassadors joining hands over a world map",
+    pinColor: "blue",
+    pinAngle: "-rotate-2",
+    photoTilt: "rotate-1",
     imageOrder: "lg:order-1",
     contentOrder: "lg:order-2",
   },
   {
     id: "collaborate",
+    step: "03",
     tag: "Volunteer or Partner",
-    title: "Partner With Us",
-    cardDesc: "Collaborate with Geofroggy on educational or storytelling initiatives.",
-    icon: "/website-images/involve_volunteer.png",
     heading: "Collaborate With Us",
     description:
       "Bring your expertise to something meaningful. Volunteers and partners support everything from design and outreach to translation and cultural research. Whether you're an individual or an organization, there's a place for your passion at Geofroggy — and together we can create something lasting.",
     buttonText: "Volunteer or Partner",
     buttonHref: "/partner",
     image: "/website-images/involve_volunteer_2.png",
-    imageAlt: "Volunteer smiling",
+    imageAlt: "Volunteer smiling with notebook",
+    pinColor: "amber",
+    pinAngle: "rotate-2",
+    photoTilt: "-rotate-1",
     imageOrder: "lg:order-2",
     contentOrder: "lg:order-1",
   },
   {
     id: "donate-mission",
+    step: "04",
     tag: "Donate",
-    title: "Support the Mission",
-    cardDesc: "Your contribution helps keep the platform open and community-driven.",
-    icon: "/website-images/involve_donante.png",
     heading: "Support Global Storytelling",
     description:
       "Your contribution empowers diverse voices, funds platform development, and expands our cultural reach. Donations help us translate stories, support underrepresented contributors, and grow a space where global understanding thrives. You're not just giving — you're building bridges between people and cultures.",
-    buttonText: "Make a Donation",
+    buttonText: "Make a Gift",
     buttonHref: "/donate",
     image: "/website-images/involve_donate.png",
     imageAlt: "Hands holding a globe",
+    pinColor: "red",
+    pinAngle: "-rotate-2",
+    photoTilt: "rotate-1",
     imageOrder: "lg:order-1",
     contentOrder: "lg:order-2",
   },
 ];
 
 export default function GetInvolvedContent() {
-  const quickNav = useSectionReveal(0.12);
-  const banner = useSectionReveal(0.2);
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <div className="overflow-hidden min-h-screen bg-white">
-      {/* 1. Hero Banner with dark vignette & Ken Burns zoom */}
+      {/* 1. Hero Banner matching Geofroggy Community Header */}
       <PageHeroBanner
         image="/website-images/involved_hero_image.png"
         imageAlt="Get Involved with Geofroggy"
         badge="Get Involved with Geofroggy"
-        title="Our Window, Your World"
-        description="Become a contributor, ambassador, partner, or supporter — and help connect cultures across borders."
+        title="Connect with Community"
       />
 
-      {/* 2. Quick-Jump Interactive Gradient Cards (Rectangle-19.png backdrop -> NO abstractart2) */}
-      <section ref={quickNav.ref} className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
-        <div className="absolute inset-0 pointer-events-none">
-          <Image
-            src="/website-images/Rectangle-19.png"
-            alt=""
-            fill
-            className="object-cover opacity-85"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-[32px] sm:text-[38px] font-semibold text-[#383838] leading-tight">
-              Choose How You Want to Shape the Movement
-            </h2>
-            <div className="mt-2 flex justify-center">
-              <Image
-                src="/website-images/moreimages/Vector-4.png"
-                alt=""
-                width={212}
-                height={14}
-              />
-            </div>
+      {/* 2. Pinned & Spiral Timeline Pathways Board */}
+      <section className="py-14 sm:py-18 lg:py-22 px-4 sm:px-8 lg:px-10 bg-white">
+        <div className="mx-auto max-w-6xl rounded-[28px] softboard-surface px-5 py-10 sm:px-10 sm:py-14 lg:px-12 lg:py-16 relative">
+          {/* Continuous Vertical Spiral Spine Connecting Steps 1 -> 4 (Desktop) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:block absolute top-24 bottom-24 left-1/2 -translate-x-1/2 w-8 z-0 opacity-50"
+          >
+            <svg className="w-full h-full" preserveAspectRatio="none">
+              <defs>
+                <pattern
+                  id="get-involved-spiral-spine"
+                  width="32"
+                  height="36"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M 16 0 C 27 5, 27 13, 16 18 C 5 23, 5 31, 16 36"
+                    fill="none"
+                    stroke="#175883"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="16" cy="18" r="2.2" fill="#8AC63C" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#get-involved-spiral-spine)" />
+            </svg>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pathways.map((item, idx) => (
-              <InteractiveTiltCard
-                key={item.id}
-                variant="green-gradient"
-                revealed={quickNav.revealed}
-                delayMs={idx * 100}
-                onClick={() => scrollToSection(item.id)}
-                className="p-6 flex flex-col items-center text-center cursor-pointer"
+          <div className="space-y-14 sm:space-y-16 lg:space-y-20 relative z-10">
+            {pathways.map((sec) => (
+              <div
+                key={sec.id}
+                id={sec.id}
+                className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-20 scroll-mt-24"
               >
-                <div className="relative z-10 w-16 h-16 mb-3 flex items-center justify-center">
-                  <Image
-                    src={item.icon}
-                    alt={item.title}
-                    width={54}
-                    height={54}
-                    className="object-contain group-hover:scale-115 group-hover:rotate-6 transition-transform duration-300"
-                  />
+                {/* Center Timeline Spiral Node (Desktop) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden lg:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
+                >
+                  <div className="w-10 h-10 rounded-full bg-white border-2 border-[#8AC63C] ring-4 ring-[#ebf2e5] shadow-[0_8px_20px_-4px_rgba(23,88,131,0.28)] flex items-center justify-center font-display font-bold text-[13px] text-[#175883]">
+                    {sec.step}
+                  </div>
                 </div>
-                <h3 className="relative z-10 font-display font-semibold text-[18px] text-[#383838] group-hover:text-primary transition-colors mb-2">
-                  {item.title}
-                </h3>
-                <p className="relative z-10 font-prose text-[13.5px] text-[#4B4B4B] leading-[21px] flex-1">
-                  {item.cardDesc}
-                </p>
-                <span className="relative z-10 mt-4 inline-flex items-center gap-1 font-display text-[12.5px] font-semibold text-primary group-hover:text-[#5B8E14] transition-colors">
-                  Jump to section
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </span>
-              </InteractiveTiltCard>
+
+                {/* Spiral Diary Note Card Column */}
+                <div className={`lg:col-span-6 ${sec.contentOrder}`}>
+                  <SpiralDiaryCard
+                    ringCount={10}
+                    bodyClassName="pt-10 pb-8 px-6 sm:px-8"
+                  >
+                    <div className="mb-2.5 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Image
+                          src="/website-images/globeicon.png"
+                          alt=""
+                          width={22}
+                          height={22}
+                          className="shrink-0"
+                        />
+                        <span className="font-display text-[20px] sm:text-[22px] font-medium leading-tight text-secondary">
+                          {sec.tag}
+                        </span>
+                      </div>
+                      <span className="lg:hidden rounded-full bg-[#175883]/10 px-2.5 py-0.5 font-display text-[12px] font-bold text-[#175883]">
+                        Step {sec.step}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-[30px] sm:text-[34px] font-semibold leading-tight text-[#383838]">
+                      {sec.heading}
+                    </h2>
+
+                    <div className="mt-2 mb-4">
+                      <Image
+                        src="/website-images/moreimages/Vector-4.png"
+                        alt=""
+                        width={212}
+                        height={14}
+                      />
+                    </div>
+
+                    <p className="font-prose text-[15.5px] leading-[26px] text-[#4B4B4B] mb-6">
+                      {sec.description}
+                    </p>
+
+                    <Link
+                      href={sec.buttonHref}
+                      className="btn-theme animate-btn-shake active:scale-95"
+                    >
+                      {sec.buttonText}
+                    </Link>
+                  </SpiralDiaryCard>
+                </div>
+
+                {/* Pinned D-Curve Cutout Image Column */}
+                <div className={`lg:col-span-6 ${sec.imageOrder}`}>
+                  <div
+                    className={`group relative mx-auto max-w-[460px] pt-3 transition-transform duration-500 ease-out hover:rotate-0 hover:-translate-y-1 ${sec.photoTilt}`}
+                  >
+                    <SoftboardPin
+                      color={sec.pinColor}
+                      angleClass={sec.pinAngle}
+                      className="-top-1 left-[58%] -translate-x-1/2"
+                    />
+                    <div className="relative aspect-[16/10] w-full">
+                      <Image
+                        src={sec.image}
+                        alt={sec.imageAlt}
+                        fill
+                        loading="eager"
+                        className="object-contain drop-shadow-[0_18px_30px_rgba(23,56,28,0.22)]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 3. Detailed Alternating Pathway Sections */}
-      {pathways.map((sec, idx) => (
-        <section
-          key={sec.id}
-          id={sec.id}
-          className={`relative overflow-hidden py-20 sm:py-24 lg:py-28 scroll-mt-20 ${
-            idx % 2 === 0 ? "bg-[#f8fbff]" : "bg-white"
-          }`}
-        >
-          {idx % 2 === 1 && (
-            <ParallaxAccent
-              speed={-0.06}
-              className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
-            >
-              <Image
-                src="/website-images/abstractart2.png"
-                alt=""
-                width={136}
-                height={138}
-                className="rotate-[-6deg] opacity-55"
-              />
-            </ParallaxAccent>
-          )}
-
-          <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              {/* Content Column */}
-              <div className={sec.contentOrder}>
-                <div className="mb-2 flex items-center gap-2">
-                  <Image
-                    src="/website-images/globeicon.png"
-                    alt=""
-                    width={24}
-                    height={24}
-                    className="shrink-0"
-                  />
-                  <span className="font-display text-[22px] font-medium leading-tight text-secondary">
-                    {sec.tag}
-                  </span>
-                </div>
-
-                <h2 className="font-display text-[34px] font-semibold leading-tight text-[#383838] lg:text-[40px]">
-                  {sec.heading}
-                </h2>
-
-                <div className="mt-2 mb-5">
-                  <Image
-                    src="/website-images/moreimages/Vector-4.png"
-                    alt=""
-                    width={212}
-                    height={14}
-                  />
-                </div>
-
-                <p className="font-prose text-[16px] leading-[27px] text-[#4B4B4B] mb-7">
-                  {sec.description}
-                </p>
-
-                <Link
-                  href={sec.buttonHref}
-                  className="btn-theme animate-btn-shake active:scale-95"
-                >
-                  {sec.buttonText}
-                </Link>
-              </div>
-
-              {/* Image Column with Chamfered Dark Border & Shadow */}
-              <div className={sec.imageOrder}>
-                <InteractiveTiltCard>
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image
-                      src={sec.image}
-                      alt={sec.imageAlt}
-                      fill
-                      className="object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
-                    />
-                  </div>
-                </InteractiveTiltCard>
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      {/* 4. Movement Banner */}
-      <section
-        ref={banner.ref}
-        className="bg-[#8AC63C] py-20 lg:py-24 px-6 sm:px-10 text-center text-white relative overflow-hidden"
-      >
-        <Image
-          src="/website-images/bg_global_movement.png"
-          alt=""
-          fill
-          className="object-cover opacity-25 pointer-events-none"
-        />
-        <div
-          className={`max-w-3xl mx-auto relative z-10 transition-all duration-700 ease-out ${
-            banner.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          }`}
-        >
-          <h2 className="font-display font-semibold text-[34px] sm:text-[42px] mb-3 leading-tight drop-shadow-sm">
-            Every Voice Makes the World Closer
-          </h2>
-          <p className="font-prose text-[17px] text-white/95 mb-8 max-w-xl mx-auto leading-relaxed">
-            Ready to add your perspective to our living archive of human culture?
-          </p>
-          <Link href="/signup" className="btn-theme-blue animate-btn-shake active:scale-95">
-            Join the Community
-          </Link>
         </div>
       </section>
     </div>
