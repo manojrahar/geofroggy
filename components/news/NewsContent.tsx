@@ -18,6 +18,7 @@ import PageHeroBanner from "@/components/PageHeroBanner";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import CornerSpiralRing from "@/components/CornerSpiralRing";
 import SoftboardPin, { type PinColor } from "@/components/SoftboardPin";
+import PinnedPaperCard, { type NotePaperTone } from "@/components/PinnedPaperCard";
 
 const platformNews = [
   {
@@ -116,7 +117,8 @@ interface CultureSpotlightItem {
   imageClass: string;
   pinColor: PinColor;
   pinAngle: string;
-  cardTilt: string;
+  paperTone: NotePaperTone;
+  restingTiltDeg: number;
 }
 
 const featuredSpotlight: CultureSpotlightItem = {
@@ -127,7 +129,8 @@ const featuredSpotlight: CultureSpotlightItem = {
   imageClass: "object-cover object-center",
   pinColor: "red",
   pinAngle: "-rotate-6",
-  cardTilt: "lg:-rotate-[0.45deg]",
+  paperTone: "cream",
+  restingTiltDeg: -0.7,
 };
 
 const rightSpotlights: CultureSpotlightItem[] = [
@@ -136,20 +139,22 @@ const rightSpotlights: CultureSpotlightItem[] = [
     excerpt:
       "In classrooms, community centers, and online platforms, people are reviving languages that were once silenced. This story highlights efforts in Canada, Chile...",
     image: "/website-images/culture_about_2.png",
-    imageClass: "object-cover object-top scale-[1.05]",
+    imageClass: "object-cover object-top scale-[1.06]",
     pinColor: "green",
     pinAngle: "rotate-6",
-    cardTilt: "lg:rotate-[0.5deg]",
+    paperTone: "sage",
+    restingTiltDeg: 0.75,
   },
   {
     title: "Diaspora Dialogues",
     excerpt:
       "For those living between worlds, culture isn’t a location — it’s a negotiation. In this piece, immigrants from Nigeria, Turkey, and El Salvador share how they express...",
     image: "/website-images/culture_about_3.png",
-    imageClass: "object-cover object-[center_26%] scale-[1.05]",
+    imageClass: "object-cover object-[center_26%] scale-[1.06]",
     pinColor: "amber",
     pinAngle: "-rotate-3",
-    cardTilt: "lg:-rotate-[0.4deg]",
+    paperTone: "butter",
+    restingTiltDeg: -0.55,
   },
 ];
 
@@ -430,8 +435,8 @@ export default function NewsContent() {
             </div>
           </div>
 
-          {/* GeoFroggy Sage-Felt Softboard Bulletin Panel holding the 3 pinned bento cards */}
-          <div className="softboard-surface relative rounded-tl-[36px] rounded-br-[36px] rounded-tr-[16px] rounded-bl-[16px] border-[5px] border-[#175883]/85 pt-7 pb-6 px-5 sm:pt-8 sm:pb-7 sm:px-7 lg:p-8">
+          {/* GeoFroggy Sage-Felt Softboard Bulletin Panel holding the 3 torn sticky-note cards */}
+          <div className="softboard-surface relative rounded-tl-[36px] rounded-br-[36px] rounded-tr-[16px] rounded-bl-[16px] border-[5px] border-[#175883]/85 pt-9 pb-8 px-5 sm:pt-10 sm:pb-9 sm:px-8">
             {/* Subtle brushed-chrome corner mounting studs on the board */}
             {[
               "top-3 left-3.5",
@@ -445,24 +450,25 @@ export default function NewsContent() {
                 className={`pointer-events-none hidden sm:block absolute ${pos} w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white via-slate-300 to-slate-500 border border-[#175883]/35 shadow-sm`}
               />
             ))}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
-              {/* Left Featured Tall Bento Card: Lunar New Year Across Asia */}
-              <div
-                className={`h-full grid transition-transform duration-300 ease-out ${featuredSpotlight.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(23,88,131,0.16)]`}
-              >
-                <InteractiveTiltCard
-                  allowOverflow
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-7 items-stretch">
+              {/* Left Featured Tall Torn-Paper Note: Lunar New Year Across Asia */}
+              <div className="h-full grid">
+                <PinnedPaperCard
+                  tone={featuredSpotlight.paperTone}
+                  restingTiltDeg={featuredSpotlight.restingTiltDeg}
                 >
                   <SoftboardPin
                     color={featuredSpotlight.pinColor}
                     angleClass={featuredSpotlight.pinAngle}
+                    className="-top-5"
                   />
-                  <div className="flex flex-col h-full p-4 sm:p-5">
-                    <div className="relative w-full aspect-[16/9] lg:h-[268px] lg:aspect-auto shrink-0 rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20 shadow-sm">
+                  <div className="flex flex-col h-full p-4 sm:p-5 pt-5">
+                    <div className="relative w-full aspect-[16/9] lg:h-[268px] lg:aspect-auto shrink-0 rounded-[6px] overflow-hidden shadow-[0_3px_10px_rgba(15,35,55,0.14)] ring-1 ring-black/10">
                       <Image
                         src={featuredSpotlight.image}
                         alt={featuredSpotlight.title}
                         fill
+                        loading="eager"
                         className={featuredSpotlight.imageClass}
                       />
                     </div>
@@ -480,29 +486,29 @@ export default function NewsContent() {
                       </div>
                     </div>
                   </div>
-                </InteractiveTiltCard>
+                </PinnedPaperCard>
               </div>
 
-              {/* Right Column: Two Stacked Horizontal Pinned Bento Cards */}
-              <div className="flex flex-col gap-7 h-full">
+              {/* Right Column: Two Stacked Horizontal Pinned Sticky Notes */}
+              <div className="flex flex-col gap-9 h-full">
                 {rightSpotlights.map((spot) => (
-                  <div
-                    key={spot.title}
-                    className={`flex-1 grid transition-transform duration-300 ease-out ${spot.cardTilt} hover:rotate-0 drop-shadow-[0_10px_18px_rgba(23,88,131,0.16)]`}
-                  >
-                    <InteractiveTiltCard
-                      allowOverflow
+                  <div key={spot.title} className="flex-1 grid">
+                    <PinnedPaperCard
+                      tone={spot.paperTone}
+                      restingTiltDeg={spot.restingTiltDeg}
                     >
                       <SoftboardPin
                         color={spot.pinColor}
                         angleClass={spot.pinAngle}
+                        className="-top-5"
                       />
-                      <div className="flex flex-col sm:flex-row h-full p-3.5 pt-4 sm:pt-5 sm:pb-4 sm:px-4 gap-4 sm:gap-5">
-                        <div className="relative w-full sm:w-[44%] min-h-[195px] sm:min-h-[178px] shrink-0 rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20 shadow-sm">
+                      <div className="flex flex-col sm:flex-row h-full p-3.5 pt-5 sm:pt-5 sm:pb-4 sm:px-4 gap-4 sm:gap-5">
+                        <div className="relative w-full sm:w-[44%] min-h-[195px] sm:min-h-[178px] shrink-0 rounded-[6px] overflow-hidden shadow-[0_3px_10px_rgba(15,35,55,0.14)] ring-1 ring-black/10">
                           <Image
                             src={spot.image}
                             alt={spot.title}
                             fill
+                            loading="eager"
                             className={spot.imageClass}
                           />
                         </div>
@@ -522,7 +528,7 @@ export default function NewsContent() {
                           </div>
                         </div>
                       </div>
-                    </InteractiveTiltCard>
+                    </PinnedPaperCard>
                   </div>
                 ))}
               </div>
