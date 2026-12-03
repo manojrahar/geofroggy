@@ -108,7 +108,7 @@ export default function HeroSection() {
     <section
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative min-h-[740px] overflow-hidden flex items-start"
+      className="relative min-h-[740px] overflow-hidden flex items-center"
     >
       {/* Background carousel slides with Ken Burns slow zoom */}
       {slides.map((slide, idx) => {
@@ -168,28 +168,26 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-360 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center pt-16 pb-20">
-        <div className="flex items-center justify-center mb-3">
-          <span className="bg-linear-to-r from-secondary/0 via-secondary to-secondary/0 text-white font-display font-semibold text-[28px] sm:text-[36px] px-12 py-1 leading-tight">
+      <div className="relative z-10 w-full max-w-360 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center pt-10 pb-24 sm:pt-8 sm:pb-20 sm:min-h-[740px]">
+        <div className="flex items-center justify-center mb-2 sm:mb-3">
+          <span className="bg-linear-to-r from-secondary/0 via-secondary to-secondary/0 text-white font-display font-semibold text-[26px] sm:text-[36px] px-10 sm:px-12 py-1 leading-tight">
             {content.title}
           </span>
         </div>
 
-        <h1 className="text-white font-display font-semibold text-[38px] sm:text-[55px] leading-tight mb-8 max-w-2xl drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
+        <h1 className="text-white font-display font-semibold text-[36px] sm:text-[55px] leading-tight mb-5 sm:mb-8 max-w-2xl drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
           {content.subtitle}
         </h1>
 
-        <p className="text-white font-prose text-[16px] sm:text-[18px] leading-[26px] max-w-[791px] mx-auto mb-10 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+        <p className="text-white font-prose text-[15px] sm:text-[18px] leading-[24px] sm:leading-[26px] max-w-[791px] mx-auto mb-6 sm:mb-10 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
           {content.description}
         </p>
 
         {/* CTA Button and Avatars */}
-        <div className="flex flex-col sm:flex-row items-center gap-5 mb-8">
+        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 mb-6">
           <Link
             href="/signup"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-theme animate-btn-shake !text-[18px] !px-9 !py-3 active:scale-95"
+            className="btn-theme animate-btn-shake !text-[17px] sm:!text-[18px] !px-9 !py-3 active:scale-95"
           >
             Join Now
           </Link>
@@ -199,35 +197,59 @@ export default function HeroSection() {
               {avatars.map((src, i) => (
                 <div
                   key={i}
-                  className="w-14 h-14 rounded-full border-2 border-white overflow-hidden relative bg-gray-300"
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-white overflow-hidden relative bg-gray-300"
                   style={{ zIndex: avatars.length - i }}
                 >
                   <Image src={src} alt="" fill className="object-cover" />
                 </div>
               ))}
             </div>
-            <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center border-2 border-white -ml-3 z-10">
-              <span className="text-white font-display font-medium text-[18px] leading-none">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-primary flex items-center justify-center border-2 border-white -ml-3 z-10">
+              <span className="text-white font-display font-medium text-[16px] sm:text-[18px] leading-none">
                 5k+
               </span>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Slide Indicators */}
-      <div className="absolute inset-x-0 bottom-6 flex justify-center gap-2 z-10">
-        {slides.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setCurrentSlide(idx)}
-            aria-label={`Slide ${idx + 1}`}
-            className={`rounded-full transition-all duration-300 border border-white ${idx === currentSlide
-              ? "w-8 h-2.5 bg-white"
-              : "w-2.5 h-2.5 bg-white/40"
-              }`}
-          />
-        ))}
+        {/* Location Caption, 3-Second Progress Countdown & Slide Indicators */}
+        <div className="relative z-20 mt-2 sm:mt-0 sm:absolute sm:inset-x-0 sm:bottom-5 flex flex-col items-center gap-2 px-4">
+          <p
+            key={`loc-${currentSlide}`}
+            className="animate-hero-tag font-display text-[13.5px] sm:text-[14.5px] font-medium tracking-wide text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
+          >
+            {slides[currentSlide].location}
+          </p>
+
+          <div
+            aria-hidden="true"
+            className="w-44 sm:w-56 h-[3px] rounded-full bg-white/25 overflow-hidden"
+          >
+            <div
+              key={`bar-${currentSlide}`}
+              className="h-full w-full rounded-full animate-hero-progress"
+              style={{
+                background: "linear-gradient(90deg, #8AC63C 0%, #BCEB7A 100%)",
+              }}
+            />
+          </div>
+
+          <div className="flex justify-center gap-2 pt-0.5">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setCurrentSlide(idx)}
+                aria-label={`Slide ${idx + 1}: ${slide.location}`}
+                className={`rounded-full transition-all duration-300 border border-white cursor-pointer ${
+                  idx === currentSlide
+                    ? "w-8 h-2.5 bg-white"
+                    : "w-2.5 h-2.5 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

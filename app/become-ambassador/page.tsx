@@ -1,8 +1,89 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import { Star, Check, Globe, Users, Award, ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import PageHeroBanner from "@/components/PageHeroBanner";
+import ParallaxAccent from "@/components/ParallaxAccent";
+import InteractiveTiltCard from "@/components/InteractiveTiltCard";
+import SpiralDiaryCard from "@/components/SpiralDiaryCard";
+import SoftboardPin from "@/components/SoftboardPin";
+import { useSectionReveal } from "@/lib/useSectionReveal";
+import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
+
+const ambassadorPillars = [
+  {
+    icon: "/website-images/amabassador_do_icon1.png",
+    title: "Represent Your Nation",
+    desc: "Serve as a trusted regional voice bringing authentic local stories and everyday culture into view.",
+  },
+  {
+    icon: "/website-images/amabassador_do_icon2.png",
+    title: "Host Storytelling Circles",
+    desc: "Organize local gatherings, mentor new writers, and document neighborhood oral histories.",
+  },
+  {
+    icon: "/website-images/amabassador_do_icon3.png",
+    title: "Grants & Mentorship",
+    desc: "Access micro-grants for regional photo essays, editorial guidance, and creator workshops.",
+  },
+  {
+    icon: "/website-images/amabassador_do_icon4.png",
+    title: "Preserve Living Heritage",
+    desc: "Help safeguard crafts, recipes, dialects, and festivals before they fade from memory.",
+  },
+];
+
+const curiosityGallery = [
+  {
+    img: "/website-images/ambassador_curiosity1.png",
+    caption: "Field Documentation",
+    pin: "blue" as const,
+    tilt: -1.6,
+  },
+  {
+    img: "/website-images/ambassador_curiosity2.png",
+    caption: "Community Workshops",
+    pin: "green" as const,
+    tilt: 1.3,
+  },
+  {
+    img: "/website-images/ambassador_curiosity3.png",
+    caption: "Regional Meetups",
+    pin: "amber" as const,
+    tilt: -1.1,
+  },
+  {
+    img: "/website-images/ambassador_curiosity4.png",
+    caption: "Cultural Archives",
+    pin: "red" as const,
+    tilt: 1.5,
+  },
+];
+
+const testimonials = [
+  {
+    name: "Zanele Khoza",
+    region: "South Africa",
+    quote:
+      "Being a Geofroggy Ambassador helped me share my country’s hidden craft traditions with a global audience who genuinely listen.",
+    avatar: "/website-images/ambassador_testimonoal1.png",
+  },
+  {
+    name: "Mateo Silva",
+    region: "Colombia",
+    quote:
+      "Connecting coffee-growing families in the Andes with readers everywhere showed me how powerful personal storytelling can be.",
+    avatar: "/website-images/ambassador_testimonoal2.png",
+  },
+  {
+    name: "Amina Diallo",
+    region: "Nigeria",
+    quote:
+      "Our Kano indigo dye series reached educators and cultural researchers around the world while celebrating local artisans cleanly.",
+    avatar: "/website-images/ambassador_testimonoal3.png",
+  },
+];
 
 export default function BecomeAmbassadorPage() {
   const [formData, setFormData] = useState({
@@ -17,70 +98,68 @@ export default function BecomeAmbassadorPage() {
   const [submitted, setSubmitted] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
-  const testimonials = [
-    {
-      name: "Zanele, South Africa",
-      quote:
-        "Being a Geofroggy Ambassador helped me share my country’s hidden gems and indigenous traditions with a global audience who truly cares.",
-      rating: 5,
-      avatar: "/website-images/contributor1.png",
-    },
-    {
-      name: "Mateo, Colombia",
-      quote:
-        "Connecting coffee-growing families in the Andes to readers across Europe made me realize the immense power of personal storytelling.",
-      rating: 5,
-      avatar: "/website-images/contributor4.png",
-    },
-    {
-      name: "Amina, Nigeria",
-      quote:
-        "Our Kano dye-pit photo series gained recognition and support from cultural researchers around the world through Geofroggy.",
-      rating: 5,
-      avatar: "/website-images/contributor3.png",
-    },
-  ];
+  const pillarsSec = useSectionReveal(0.12);
+  const voicesSec = useSectionReveal(0.12);
+  const formSec = useSectionReveal(0.12);
+
+  const completionPct = useMemo(() => {
+    const checks = [
+      formData.name.trim().length > 0,
+      formData.country.trim().length > 0,
+      formData.email.trim().length > 0,
+      formData.briefIntroduction.trim().length > 0,
+      formData.whyAmbassador.trim().length > 0,
+      formData.agreed,
+    ];
+    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+  }, [formData]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.name && formData.email && formData.country && formData.agreed) {
+      unlockAudio();
+      playSuccessChime();
       setSubmitted(true);
     }
   };
 
-  return (
-    <div className="min-h-screen bg-white">
-      {/* 1. Hero Header */}
-      <section className="relative w-full h-[320px] sm:h-[360px] lg:h-[400px] overflow-hidden">
-        <Image
-          src="/website-images/ambassador_hero_bg.png"
-          alt="Geofroggy Ambassadors"
-          fill
-          priority
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative h-full flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
-          <span className="bg-linear-to-r from-secondary/0 via-secondary to-secondary/0 text-white font-display font-semibold text-[22px] sm:text-[26px] lg:text-[30px] px-12 py-1 leading-tight mb-2">
-            Ambassador Network
-          </span>
-          <h1 className="text-white font-display font-semibold text-[32px] sm:text-[42px] lg:text-[48px] leading-tight">
-            Represent Your Region on the Global Stage
-          </h1>
-          <p className="text-white/90 font-prose text-[16px] sm:text-[18px] mt-3 max-w-2xl">
-            Lead local storytelling circles, mentor emerging writers, and ensure your heritage is celebrated with pride.
-          </p>
-        </div>
-      </section>
+  const currentVoice = testimonials[activeTestimonial];
 
-      {/* 2. Why Become an Ambassador */}
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="font-display font-medium text-[22px] text-secondary">
-              Your Impact
-            </span>
-            <h2 className="font-display font-semibold text-[36px] lg:text-[40px] text-[#383838] leading-tight mt-1">
+  return (
+    <div className="min-h-screen bg-white overflow-hidden">
+      {/* 1. Hero Header */}
+      <PageHeroBanner
+        image="/website-images/ambassador_hero_bg.png"
+        imageAlt="Geofroggy Ambassadors"
+        badge="Ambassador Network"
+        title="Represent Your Region on the Global Stage"
+        description="Lead local storytelling circles, mentor emerging writers, and ensure your heritage is celebrated with pride."
+      />
+
+      {/* 2. Responsibilities, Benefits & Pinned Field Moments (White bg -> top-left frog accent) */}
+      <section ref={pillarsSec.ref} className="relative py-16 sm:py-20 lg:py-24 bg-white overflow-hidden">
+        <ParallaxAccent
+          speed={-0.06}
+          className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
+        >
+          <Image
+            src="/website-images/abstractart2.png"
+            alt=""
+            width={136}
+            height={138}
+            className="rotate-[-6deg] opacity-55"
+          />
+        </ParallaxAccent>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Image src="/website-images/globeicon.png" alt="" width={20} height={20} />
+              <span className="font-display font-medium text-[22px] text-secondary">
+                Your Role & Benefits
+              </span>
+            </div>
+            <h2 className="font-display font-semibold text-[34px] sm:text-[40px] text-[#383838] leading-tight">
               Why Join the Ambassador Community?
             </h2>
             <div className="mt-2 flex justify-center">
@@ -93,149 +172,229 @@ export default function BecomeAmbassadorPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="card-hover-effect card-interactive p-8 rounded-2xl bg-white flex flex-col items-center text-center group cursor-default">
-              <div className="w-16 h-16 rounded-2xl bg-secondary/15 group-hover:bg-secondary/30 group-hover:scale-110 flex items-center justify-center mb-5 transition-all duration-300">
-                <Image src="/website-images/amabassador_do_icon1.png" alt="" width={36} height={36} className="object-contain" />
-              </div>
-              <h3 className="font-display font-semibold text-[20px] text-brand-black mb-2 group-hover:text-primary transition-colors">
-                Represent Your Nation
-              </h3>
-              <p className="font-prose text-[14px] text-[#5E5E5E] leading-relaxed">
-                Be the verified voice and regional focal point for stories, festivals, and cultural preservation in your country.
-              </p>
-            </div>
-
-            <div className="card-hover-effect card-interactive p-8 rounded-2xl bg-white flex flex-col items-center text-center group cursor-default">
-              <div className="w-16 h-16 rounded-2xl bg-secondary/15 group-hover:bg-secondary/30 group-hover:scale-110 flex items-center justify-center mb-5 transition-all duration-300">
-                <Image src="/website-images/amabassador_do_icon2.png" alt="" width={36} height={36} className="object-contain" />
-              </div>
-              <h3 className="font-display font-semibold text-[20px] text-brand-black mb-2 group-hover:text-primary transition-colors">
-                Host Storytelling Circles
-              </h3>
-              <p className="font-prose text-[14px] text-[#5E5E5E] leading-relaxed">
-                Organize community gatherings, guide youth contributors, and document oral histories that risk being forgotten.
-              </p>
-            </div>
-
-            <div className="card-hover-effect card-interactive p-8 rounded-2xl bg-white flex flex-col items-center text-center group cursor-default">
-              <div className="w-16 h-16 rounded-2xl bg-secondary/15 group-hover:bg-secondary/30 group-hover:scale-110 flex items-center justify-center mb-5 transition-all duration-300">
-                <Image src="/website-images/amabassador_do_icon3.png" alt="" width={36} height={36} className="object-contain" />
-              </div>
-              <h3 className="font-display font-semibold text-[20px] text-brand-black mb-2 group-hover:text-primary transition-colors">
-                Grants & Recognition
-              </h3>
-              <p className="font-prose text-[14px] text-[#5E5E5E] leading-relaxed">
-                Access micro-grants for local cultural documentation, editorial mentorship, and official verified badges.
-              </p>
-            </div>
-          </div>
-
-          {/* Ambassador Curiosity & Community Photo Strip */}
-          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-5">
-            {[1, 2, 3, 4].map((num) => (
-              <div
-                key={num}
-                className="group card-hover-effect card-interactive relative aspect-[4/3] rounded-2xl overflow-hidden bg-white"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ambassadorPillars.map((item, idx) => (
+              <InteractiveTiltCard
+                key={item.title}
+                variant={idx % 2 === 0 ? "white" : "green-gradient"}
+                revealed={pillarsSec.revealed}
+                delayMs={idx * 90}
               >
-                <Image
-                  src={`/website-images/ambassador_curiosity${num}.png`}
-                  alt={`Ambassador community highlight ${num}`}
-                  fill
-                  className="object-cover group-hover:scale-108 transition-transform duration-500"
-                />
-              </div>
+                <div className="p-6 flex flex-col items-center text-center h-full">
+                  <div className="w-16 h-16 rounded-2xl bg-[#8AC63C]/20 border border-[#8AC63C]/35 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                    <Image
+                      src={item.icon}
+                      alt=""
+                      width={34}
+                      height={34}
+                      className="object-contain"
+                    />
+                  </div>
+                  <h3 className="font-display font-semibold text-[18px] text-[#1F1F1F] group-hover:text-[#175883] transition-colors mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </InteractiveTiltCard>
             ))}
           </div>
+
+          {/* Pinned Polaroid Community Moments Board */}
+          <div className="mt-14 rounded-3xl bg-[#E8F1DE] border-4 border-[#175883]/22 p-6 sm:p-8 shadow-[0_18px_42px_-14px_rgba(23,88,131,0.18)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {curiosityGallery.map((card, idx) => (
+                <div
+                  key={card.caption}
+                  className={`group relative pt-3 transition-all duration-700 ease-out ${
+                    pillarsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                  }`}
+                  style={{ transitionDelay: `${180 + idx * 90}ms` }}
+                >
+                  <div
+                    className="relative rounded-2xl bg-white p-2.5 pb-4 border border-[#175883]/18 shadow-[0_12px_24px_-8px_rgba(23,88,131,0.22)] transition-all duration-300 group-hover:rotate-0 group-hover:-translate-y-1.5"
+                    style={{ transform: `rotate(${card.tilt}deg)` }}
+                  >
+                    <SoftboardPin
+                      color={card.pin}
+                      className="-top-3 left-1/2 -translate-x-1/2 group-hover:-translate-y-0.5 transition-transform"
+                    />
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden mt-1">
+                      <Image
+                        src={card.img}
+                        alt={card.caption}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <p className="mt-3 text-center font-display font-semibold text-[14px] text-[#175883]">
+                      {card.caption}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. Testimonials Carousel */}
-      <section className="py-16 bg-gray-50 border-y border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 3. Testimonials Carousel inside SpiralDiaryCard on Rectangle-19 backdrop */}
+      <section ref={voicesSec.ref} className="relative py-16 sm:py-20 bg-white overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <Image
+            src="/website-images/Rectangle-19.png"
+            alt=""
+            fill
+            className="object-cover opacity-85"
+          />
+        </div>
+
+        <div
+          className={`relative z-10 max-w-4xl mx-auto px-6 sm:px-10 transition-all duration-700 ease-out ${
+            voicesSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
           <div className="text-center mb-10">
             <span className="font-display font-medium text-[22px] text-secondary">
-              Testimonials
+              Voices From the Field
             </span>
-            <h2 className="font-display font-semibold text-[36px] lg:text-[40px] text-[#383838] leading-tight mt-1">
-              What Our Ambassadors Are Saying
+            <h2 className="font-display font-semibold text-[34px] sm:text-[40px] text-[#2B2B2B] leading-tight mt-1">
+              What Our Ambassadors Say
             </h2>
           </div>
 
-          <div className="max-w-3xl mx-auto bg-white p-8 sm:p-12 rounded-3xl card-hover-effect card-interactive text-center relative">
-            <div className="flex justify-center gap-1 mb-4 text-[#FFC107]">
-              {[...Array(testimonials[activeTestimonial].rating)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-current" />
-              ))}
-            </div>
-
-            <blockquote className="font-prose italic text-[18px] sm:text-[20px] text-brand-black leading-relaxed mb-6">
-              {testimonials[activeTestimonial].quote}
-            </blockquote>
-
-            <div className="flex items-center justify-center gap-3">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-secondary">
+          <SpiralDiaryCard ringCount={12} showTearLine={false} bodyClassName="pt-10 pb-8 px-6 sm:px-12">
+            <div className="relative text-center">
+              <div className="flex justify-center mb-4">
                 <Image
-                  src={testimonials[activeTestimonial].avatar}
-                  alt={testimonials[activeTestimonial].name}
-                  fill
-                  className="object-cover"
+                  src="/website-images/testimonial_comment_icon.png"
+                  alt=""
+                  width={38}
+                  height={38}
+                  className="opacity-85"
                 />
               </div>
-              <div className="text-left">
-                <h4 className="font-display font-semibold text-[16px] text-brand-black">
-                  {testimonials[activeTestimonial].name}
-                </h4>
-                <span className="text-xs text-secondary font-medium">Verified Ambassador</span>
-              </div>
-            </div>
 
-            {/* Carousel navigation */}
-            <div className="flex justify-center gap-2 mt-8">
-              {testimonials.map((_, i) => (
+              <div className="flex justify-center gap-1 mb-4 text-[#FFC107]">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4.5 h-4.5 fill-current" />
+                ))}
+              </div>
+
+              <blockquote className="font-quote text-[19px] sm:text-[22px] text-[#175883] leading-relaxed max-w-2xl mx-auto min-h-[84px]">
+                “{currentVoice.quote}”
+              </blockquote>
+
+              <div className="mt-6 flex items-center justify-center gap-3.5">
+                <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-[#8AC63C] shadow-sm">
+                  <Image
+                    src={currentVoice.avatar}
+                    alt={currentVoice.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="text-left">
+                  <div className="font-display font-semibold text-[16px] text-[#1F1F1F]">
+                    {currentVoice.name}
+                  </div>
+                  <div className="font-prose text-[13px] text-[#5B8E14] font-medium">
+                    Ambassador • {currentVoice.region}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-7 flex items-center justify-center gap-4">
                 <button
-                  key={i}
-                  onClick={() => setActiveTestimonial(i)}
-                  className={`w-3 h-3 rounded-full transition-all ${
-                    activeTestimonial === i ? "bg-primary w-6" : "bg-gray-300"
-                  }`}
-                  aria-label={`Testimonial ${i + 1}`}
-                />
-              ))}
+                  type="button"
+                  onClick={() =>
+                    setActiveTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)
+                  }
+                  aria-label="Previous testimonial"
+                  className="w-9 h-9 rounded-full border border-[#175883]/25 bg-white text-[#175883] hover:bg-[#175883] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4.5 h-4.5" />
+                </button>
+
+                <div className="flex gap-2">
+                  {testimonials.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setActiveTestimonial(i)}
+                      aria-label={`Testimonial ${i + 1}`}
+                      className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                        activeTestimonial === i ? "bg-[#8AC63C] w-7" : "bg-[#175883]/25 w-2.5"
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTestimonial((prev) => (prev + 1) % testimonials.length)}
+                  aria-label="Next testimonial"
+                  className="w-9 h-9 rounded-full border border-[#175883]/25 bg-white text-[#175883] hover:bg-[#175883] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4.5 h-4.5" />
+                </button>
+              </div>
             </div>
-          </div>
+          </SpiralDiaryCard>
         </div>
       </section>
 
-      {/* 4. Application Form */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 4. Spiral-Bound Ambassador Application Form */}
+      <section ref={formSec.ref} className="py-16 sm:py-20 lg:py-24 bg-[#F6FAF4] border-t border-[#175883]/10">
+        <div
+          className={`max-w-3xl mx-auto px-6 sm:px-10 transition-all duration-700 ease-out ${
+            formSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
           <div className="text-center mb-10">
-            <h2 className="font-display font-medium text-[28px] sm:text-[34px] text-primary">
+            <h2 className="font-display font-semibold text-[30px] sm:text-[36px] text-[#175883]">
               Become a Geofroggy Ambassador
             </h2>
-            <p className="font-prose text-[15px] text-[#5E5E5E] mt-2">
-              Fill out this quick form and our regional selection committee will be in touch within 5 business days.
+            <p className="font-prose text-[15.5px] text-[#4B4B4B] mt-2">
+              Complete the application below and our regional team will follow up within 5 business days.
             </p>
           </div>
 
-          <div className="bg-white p-8 sm:p-10 rounded-3xl card-hover-effect">
+          <SpiralDiaryCard ringCount={12} bodyClassName="pt-10 pb-8 px-6 sm:px-10">
             {submitted ? (
-              <div className="text-center py-10">
-                <div className="w-16 h-16 rounded-full bg-secondary/20 text-secondary flex items-center justify-center mx-auto mb-4">
-                  <Check className="w-8 h-8" />
+              <div className="text-center py-8">
+                <div className="w-16 h-16 rounded-full bg-[#8AC63C]/20 text-[#5B8E14] flex items-center justify-center mx-auto mb-4 animate-bounce">
+                  <Check className="w-8 h-8 stroke-[2.5]" />
                 </div>
-                <h3 className="font-display text-[24px] font-semibold text-primary mb-2">
-                  Application Received!
+                <h3 className="font-display text-[26px] font-semibold text-[#175883] mb-2">
+                  Application Received
                 </h3>
-                <p className="font-prose text-[16px] text-[#5E5E5E]">
-                  Thank you for your interest in becoming a Geofroggy Ambassador. We will review your application and email you shortly at {formData.email}.
+                <p className="font-prose text-[15.5px] text-[#4B4B4B] max-w-md mx-auto">
+                  Thank you, <span className="font-semibold text-[#1F1F1F]">{formData.name}</span>. We will review your regional application and email you at {formData.email}.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Interactive completion bar */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5 font-prose">
+                  <div className="flex items-center justify-between font-display text-[12px] font-semibold text-[#175883] mb-1.5">
+                    <span>Application Progress</span>
+                    <span>{completionPct}%</span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-[#EDF4E3] overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500 ease-out"
+                      style={{
+                        width: `${completionPct}%`,
+                        background: "linear-gradient(90deg, #175883 0%, #8AC63C 100%)",
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -244,14 +403,14 @@ export default function BecomeAmbassadorPage() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Amina Diallo"
-                    className="w-full h-11 px-3.5 rounded-lg border border-gray-300 font-prose text-[14px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    className="w-full h-11 px-4 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5 font-prose">
-                      Country of Representation *
+                    <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                      Country or Region *
                     </label>
                     <input
                       type="text"
@@ -259,12 +418,12 @@ export default function BecomeAmbassadorPage() {
                       value={formData.country}
                       onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                       placeholder="e.g. Senegal"
-                      className="w-full h-11 px-3.5 rounded-lg border border-gray-300 font-prose text-[14px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className="w-full h-11 px-4 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5 font-prose">
+                    <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -273,26 +432,26 @@ export default function BecomeAmbassadorPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="amina@example.com"
-                      className="w-full h-11 px-3.5 rounded-lg border border-gray-300 font-prose text-[14px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className="w-full h-11 px-4 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5 font-prose">
+                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                     Social Profile or Portfolio Links (Optional)
                   </label>
                   <input
                     type="text"
                     value={formData.optionalLinks}
                     onChange={(e) => setFormData({ ...formData, optionalLinks: e.target.value })}
-                    placeholder="Instagram, LinkedIn, portfolio link"
-                    className="w-full h-11 px-3.5 rounded-lg border border-gray-300 font-prose text-[14px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    placeholder="Instagram, LinkedIn, or writing sample"
+                    className="w-full h-11 px-4 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5 font-prose">
+                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                     Brief Introduction & Community Background *
                   </label>
                   <textarea
@@ -300,48 +459,47 @@ export default function BecomeAmbassadorPage() {
                     required
                     value={formData.briefIntroduction}
                     onChange={(e) => setFormData({ ...formData, briefIntroduction: e.target.value })}
-                    placeholder="Tell us about yourself and your relationship to your local culture..."
-                    className="w-full p-3.5 rounded-lg border border-gray-300 font-prose text-[14px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    placeholder="Tell us about yourself and your connection to your local culture..."
+                    className="w-full p-3.5 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5 font-prose">
-                    Why You Want to Be an Ambassador *
+                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                    What Stories From Your Region Need to Be Heard? *
                   </label>
                   <textarea
-                    rows={4}
+                    rows={3}
                     required
                     value={formData.whyAmbassador}
                     onChange={(e) => setFormData({ ...formData, whyAmbassador: e.target.value })}
-                    placeholder="What cultural stories in your region deserve more global attention?"
-                    className="w-full p-3.5 rounded-lg border border-gray-300 font-prose text-[14px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    placeholder="Traditions, voices, or local scenes you hope to spotlight..."
+                    className="w-full p-3.5 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                   />
                 </div>
 
-                <div className="flex items-start gap-2.5">
+                <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
-                    id="agreed"
                     required
                     checked={formData.agreed}
                     onChange={(e) => setFormData({ ...formData, agreed: e.target.checked })}
-                    className="mt-1 w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                    className="mt-1 w-4 h-4 accent-[#175883] rounded border-gray-300"
                   />
-                  <label htmlFor="agreed" className="text-xs text-gray-600 font-prose">
-                    I agree to the Geofroggy Ambassador Code of Conduct and commit to upholding respectful, inclusive cultural storytelling.
-                  </label>
-                </div>
+                  <span className="text-[13px] text-[#4B4B4B] font-prose">
+                    I agree to uphold the Geofroggy Community Guidelines and represent local stories thoughtfully and respectfully.
+                  </span>
+                </label>
 
                 <button
                   type="submit"
-                  className="btn-theme animate-btn-shake w-full !py-4 active:scale-95"
+                  className="btn-theme animate-btn-shake w-full !py-3.5 active:scale-95 cursor-pointer"
                 >
                   Submit Ambassador Application
                 </button>
               </form>
             )}
-          </div>
+          </SpiralDiaryCard>
         </div>
       </section>
     </div>

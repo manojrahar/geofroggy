@@ -127,14 +127,12 @@ export default function ContributorsShowcase() {
               </div>
 
               <div className="p-4 flex flex-col flex-1 relative z-10">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-display font-semibold text-[17px] text-[#383838] truncate group-hover:text-primary transition-colors">
-                    {c.name}
-                  </span>
-                  <span className="shrink-0 bg-[#E53935] text-white font-prose text-[10px] px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                    {c.tag}
-                  </span>
-                </div>
+                <span className="inline-block w-fit bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] text-white font-display font-semibold text-[10.5px] px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-2xs mb-1.5">
+                  {c.tag}
+                </span>
+                <h3 className="font-display font-semibold text-[17.5px] text-[#383838] group-hover:text-primary transition-colors mb-1.5">
+                  {c.name}
+                </h3>
 
                 <p className="font-prose text-[13px] text-[#5E5E5E] leading-5 mb-4 flex-1">
                   {c.bio}

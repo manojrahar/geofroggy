@@ -3,9 +3,11 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, RotateCcw, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, RotateCcw, Search, X } from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
+import TwemojiFlag from "@/components/TwemojiFlag";
+import { countriesData } from "@/lib/countriesData";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 
 const INITIAL_VISIBLE_COUNT = 8;
@@ -20,171 +22,6 @@ const populationOptions = [
   { value: "over100m", label: "Over 100M", test: (p: number) => p >= 100000000 },
 ];
 
-function TwemojiFlag({ code, size = 24 }: { code: string; size?: number }) {
-  const n = code?.toUpperCase();
-  if (!n || n.length !== 2) return null;
-  const i = (127462 + n.charCodeAt(0) - 65).toString(16);
-  const l = (127462 + n.charCodeAt(1) - 65).toString(16);
-  const s = `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/${i}-${l}.png`;
-  return (
-    <img
-      src={s}
-      alt={n}
-      width={size}
-      height={size}
-      className="rounded-sm inline-block"
-      loading="lazy"
-    />
-  );
-}
-
-const initialCountries = [
-  {
-    code: "NG",
-    name: "Nigeria",
-    region: "Africa",
-    description:
-      "Vibrant home to Nollywood, Afrobeat rhythms, Kano dye pits, and over 250 diverse ethnic traditions.",
-    posts_count: 24,
-    languages: ["English", "Yoruba", "Hausa", "Igbo"],
-    population: 218541000,
-    climate: "Tropical",
-    image: "/website-images/contributor1.png",
-  },
-  {
-    code: "JP",
-    name: "Japan",
-    region: "Asia",
-    description:
-      "Harmonious balance of ancient Shinto shrines, Zen gardens, tea ceremonies, and futuristic innovation.",
-    posts_count: 38,
-    languages: ["Japanese"],
-    population: 125120000,
-    climate: "Temperate",
-    image: "/website-images/gallery6.png",
-  },
-  {
-    code: "BR",
-    name: "Brazil",
-    region: "Americas",
-    description:
-      "Land of samba, Amazonian biodiversity, world-famous Rio Carnival, and rich regional culinary heritage.",
-    posts_count: 31,
-    languages: ["Portuguese"],
-    population: 214300000,
-    climate: "Tropical",
-    image: "/website-images/around-the-world-2.jpg",
-  },
-  {
-    code: "IN",
-    name: "India",
-    region: "Asia",
-    description:
-      "Subcontinent of ancient philosophical roots, dazzling festivals like Diwali, and vibrant cultural diversity.",
-    posts_count: 52,
-    languages: ["Hindi", "English", "Bengali"],
-    population: 1417000000,
-    climate: "Tropical",
-    image: "/website-images/hero/diwali_india.png",
-  },
-  {
-    code: "IT",
-    name: "Italy",
-    region: "Europe",
-    description:
-      "Cradle of Renaissance art, timeless Roman ruins, coastal culinary traditions, and passionate local heritage.",
-    posts_count: 27,
-    languages: ["Italian"],
-    population: 58850000,
-    climate: "Mediterranean",
-    image: "/website-images/contributor2.png",
-  },
-  {
-    code: "KE",
-    name: "Kenya",
-    region: "Africa",
-    description:
-      "Majestic Great Rift Valley, Swahili coastal poetry, Maasai beadwork, and world-class athletic heritage.",
-    posts_count: 19,
-    languages: ["Swahili", "English"],
-    population: 54030000,
-    climate: "Tropical",
-    image: "/website-images/geo_1.png",
-  },
-  {
-    code: "MX",
-    name: "Mexico",
-    region: "Americas",
-    description:
-      "Color-drenched Día de los Muertos, ancient Mayan pyramids, artisanal textiles, and UNESCO gastronomy.",
-    posts_count: 29,
-    languages: ["Spanish", "Nahuatl"],
-    population: 128500000,
-    climate: "Tropical",
-    image: "/website-images/hero/dia_de_los_muertos_mexico.png",
-  },
-  {
-    code: "FI",
-    name: "Finland",
-    region: "Europe",
-    description:
-      "Lapland aurora borealis, sauna culture, serene thousand lakes, and innovative sustainable Nordic living.",
-    posts_count: 14,
-    languages: ["Finnish", "Swedish"],
-    population: 5541000,
-    climate: "Polar",
-    image: "/website-images/geo_2.png",
-  },
-  {
-    code: "MA",
-    name: "Morocco",
-    region: "Africa",
-    description:
-      "Intricate mosaic zellige tilework, bustling historic medinas, aromatic tagines, and Atlas mountain valleys.",
-    posts_count: 22,
-    languages: ["Arabic", "Berber", "French"],
-    population: 37460000,
-    climate: "Mediterranean",
-    image: "/website-images/geo_3.png",
-  },
-  {
-    code: "ET",
-    name: "Ethiopia",
-    region: "Africa",
-    description:
-      "Birthplace of coffee, rock-hewn churches of Lalibela, vibrant Timkat celebrations, and ancient script.",
-    posts_count: 16,
-    languages: ["Amharic", "Oromo"],
-    population: 123400000,
-    climate: "Mountain",
-    image: "/website-images/hero/timkat_ethiopia.png",
-  },
-  {
-    code: "AU",
-    name: "Australia",
-    region: "Oceania",
-    description:
-      "65,000 years of Indigenous First Nations songlines, red desert outback, and the Great Barrier Reef.",
-    posts_count: 18,
-    languages: ["English"],
-    population: 26000000,
-    climate: "Temperate",
-    image: "/website-images/geo_4.png",
-  },
-  {
-    code: "PE",
-    name: "Peru",
-    region: "Americas",
-    description:
-      "Ancient Incan citadel of Machu Picchu, vibrant Andean weaving, ceviche gastronomy, and Amazon rainforest.",
-    posts_count: 21,
-    languages: ["Spanish", "Quechua", "Aymara"],
-    population: 34000000,
-    climate: "Mountain",
-    image: "/website-images/Rectangle-86.jpg",
-  },
-];
-
 export default function ExplorePage() {
   const [selectedRegion, setSelectedRegion] = useState("All");
   const [selectedLanguage, setSelectedLanguage] = useState("All");
@@ -197,7 +34,7 @@ export default function ExplorePage() {
 
   const allLanguages = useMemo(() => {
     const set = new Set<string>();
-    initialCountries.forEach((c) => c.languages.forEach((l) => set.add(l)));
+    countriesData.forEach((c) => c.languages.forEach((l) => set.add(l)));
     return ["All", ...Array.from(set).sort()];
   }, []);
 
@@ -206,7 +43,7 @@ export default function ExplorePage() {
 
   const filteredCountries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return initialCountries.filter((c) => {
+    return countriesData.filter((c) => {
       const matchRegion = selectedRegion === "All" || c.region === selectedRegion;
       const matchSearch =
         !q || c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q);
@@ -273,34 +110,42 @@ export default function ExplorePage() {
 
   return (
     <div className="overflow-hidden min-h-screen bg-white">
-      {/* 1. Hero Header with Ken Burns zoom & dark readability vignette */}
+      {/* 1. Opening Banner */}
       <PageHeroBanner
-        image="/website-images/slide3-20260213.jpg"
+        image="/website-images/about_explore.png"
         imageAlt="Explore the World"
-        badge="Global Explorer"
-        title="Explore the World by Country"
-        description="Every country has its own heartbeat — a blend of people, culture, landscapes, and traditions."
+        badge="World Showcase"
+        title="Explore Stories & Cultures Around the Globe"
+        description="Search by country, language, or region to discover lived traditions and local perspectives."
       />
 
-      {/* 2. Search & Filter Bar */}
-      <section className="pt-7 pb-5 sm:pt-8 sm:pb-6 bg-white relative z-10">
+      {/* 2. Prominent Blue Header Card for Search, Region Chips & Filters */}
+      <section className="relative z-20 -mt-10 pb-8">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
           <div
-            className="rounded-tl-[24px] rounded-br-[24px] rounded-tr-[12px] rounded-bl-[12px] border border-[#175883] shadow-[0_16px_38px_-12px_rgba(23,88,131,0.38)] p-4 sm:p-5 lg:p-6"
+            className="rounded-tl-[26px] rounded-br-[26px] rounded-tr-[12px] rounded-bl-[12px] border-2 border-[#8AC63C]/70 p-6 sm:p-7 shadow-[0_22px_48px_-12px_rgba(14,56,86,0.45)] relative overflow-hidden"
             style={{
-              background: "linear-gradient(125deg, #134B70 0%, #175883 55%, #1D689B 100%)",
+              background: "linear-gradient(135deg, #0E3C5C 0%, #175883 58%, #1D6898 100%)",
             }}
           >
-            {/* Row 1: High-visibility Search on left, Region tabs on right */}
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
-              <div className="relative w-full lg:w-[370px] xl:w-[410px]">
-                <Search
-                  strokeWidth={2.25}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#175883] pointer-events-none"
-                />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div>
+                <div className="inline-flex items-center gap-2 mb-1.5">
+                  <Image src="/website-images/globeicon.png" alt="" width={20} height={20} />
+                  <span className="font-display font-medium text-[15px] text-[#BCEB7A] tracking-wide uppercase">
+                    Interactive Atlas
+                  </span>
+                </div>
+                <h2 className="font-display text-[22px] sm:text-[26px] font-bold text-white leading-snug">
+                  Filter Destinations by Culture & Geography
+                </h2>
+              </div>
+
+              <div className="relative w-full lg:w-[340px] shrink-0">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#175883]" />
                 <input
                   type="text"
-                  placeholder="Search countries or traditions..."
+                  placeholder="Search a country or tradition..."
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
@@ -311,68 +156,68 @@ export default function ExplorePage() {
                 {searchQuery && (
                   <button
                     type="button"
+                    onClick={() => setSearchQuery("")}
                     aria-label="Clear search"
-                    onClick={() => {
-                      setSearchQuery("");
-                      setVisibleCount(INITIAL_VISIBLE_COUNT);
-                    }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4B5563] hover:text-[#175883] transition-colors cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4B5563] hover:text-[#175883] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 )}
               </div>
-
-              <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2">
-                {regions.map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => {
-                      setSelectedRegion(r);
-                      setVisibleCount(INITIAL_VISIBLE_COUNT);
-                    }}
-                    className={`h-10 px-4 rounded-xl text-[13.5px] font-display font-semibold border transition-all active:scale-95 cursor-pointer ${
-                      selectedRegion === r
-                        ? "bg-[#8AC63C] border-[#9EE042] text-white shadow-[0_4px_14px_-2px_rgba(0,0,0,0.25)]"
-                        : "bg-white/12 text-white border-white/30 hover:bg-white/22 hover:border-white/60"
-                    }`}
-                  >
-                    {r}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {/* Row 2: Full-width crisp 3-column filter selects */}
-            <div className="mt-4 pt-4 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {filterSelects.map((filter) => {
-                const isFiltered = filter.value !== filter.defaultValue;
+            <div className="relative z-10 mt-5 pt-5 border-t border-white/15 flex flex-wrap items-center gap-2">
+              {regions.map((region) => (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => {
+                    setSelectedRegion(region);
+                    setVisibleCount(INITIAL_VISIBLE_COUNT);
+                  }}
+                  className={`px-4 py-1.5 rounded-full text-[13.5px] font-display font-medium transition-all cursor-pointer ${
+                    selectedRegion === region
+                      ? "bg-[#8AC63C] text-[#0E2F45] font-bold shadow-[0_6px_16px_rgba(138,198,60,0.4)]"
+                      : "bg-white/12 text-white border border-white/25 hover:bg-white/22"
+                  }`}
+                >
+                  {region}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative z-10 mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              {filterSelects.map((f) => {
+                const isModified = f.value !== f.defaultValue;
                 return (
-                  <label
-                    key={filter.id}
+                  <div
+                    key={f.id}
                     className={`relative flex items-center h-11 rounded-xl px-3.5 border-2 shadow-[0_2px_10px_rgba(9,39,60,0.18)] transition-all cursor-pointer focus-within:ring-2 focus-within:ring-[#8AC63C]/40 ${
-                      isFiltered
+                      isModified
                         ? "bg-[#F4FAE9] border-[#8AC63C] focus-within:border-[#8AC63C]"
                         : "bg-white border-white/90 hover:border-[#BCEB7A] focus-within:border-[#8AC63C]"
                     }`}
                   >
-                    <span className="text-[11.5px] font-display font-bold uppercase tracking-wide text-[#64748B] mr-2 select-none whitespace-nowrap">
-                      {filter.label}:
-                    </span>
+                    <label
+                      htmlFor={`filter-${f.id}`}
+                      className="font-display text-[12px] font-semibold uppercase tracking-wide text-[#4B5563] shrink-0 mr-2"
+                    >
+                      {f.label}:
+                    </label>
                     <select
-                      value={filter.value}
-                      onChange={(e) => filter.onChange(e.target.value)}
+                      id={`filter-${f.id}`}
+                      value={f.value}
+                      onChange={(e) => f.onChange(e.target.value)}
                       className="flex-1 appearance-none bg-transparent pr-7 py-1 text-[13.5px] font-display font-semibold text-[#175883] focus:outline-none cursor-pointer"
                     >
-                      {filter.options.map((opt) => (
+                      {f.options.map((opt) => (
                         <option key={opt.value} value={opt.value}>
                           {opt.label}
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="w-4 h-4 text-[#175883] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
-                  </label>
+                    <ChevronDown className="w-4 h-4 text-[#175883] pointer-events-none shrink-0" />
+                  </div>
                 );
               })}
             </div>
@@ -408,9 +253,26 @@ export default function ExplorePage() {
               </button>
             )}
           </div>
+
           {displayed.length === 0 ? (
-            <div className="text-center py-16 text-gray-500 font-prose">
-              No countries match your filters.
+            <div className="max-w-md mx-auto my-10 rounded-3xl bg-white/95 border-2 border-[#175883]/20 p-8 text-center shadow-[0_18px_40px_-12px_rgba(23,88,131,0.18)]">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#8AC63C]/20 text-[#175883] flex items-center justify-center animate-float-gentle">
+                <Compass className="w-7 h-7" />
+              </div>
+              <h3 className="font-display text-[20px] font-semibold text-[#1F1F1F]">
+                No destinations match those filters
+              </h3>
+              <p className="font-prose text-[14px] text-[#5E5E5E] mt-1.5">
+                Try clearing one of your region, climate, or search filters to view the full map again.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="btn-theme mt-5 inline-flex items-center gap-2 cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Reset All Filters
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -420,7 +282,7 @@ export default function ExplorePage() {
                   revealed={gridSec.revealed}
                   delayMs={(idx % 4) * 90}
                 >
-                  <div className="flex flex-col h-full cursor-pointer">
+                  <Link href={`/explore/${country.slug}`} className="flex flex-col h-full cursor-pointer">
                     <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-[#175883]/20">
                       <Image
                         src={country.image}
@@ -451,16 +313,13 @@ export default function ExplorePage() {
 
                       <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-[#6E6E6E]">
                         <span className="font-prose">{country.posts_count} stories</span>
-                        <Link
-                          href="/submit-story"
-                          className="text-[#72B01D] hover:text-[#5B8E14] font-display font-semibold text-[13.5px] transition-colors inline-flex items-center gap-1"
-                        >
+                        <span className="text-[#72B01D] group-hover:text-[#5B8E14] font-display font-semibold text-[13.5px] transition-colors inline-flex items-center gap-1">
                           Explore
                           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                        </Link>
+                        </span>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 </InteractiveTiltCard>
               ))}
             </div>

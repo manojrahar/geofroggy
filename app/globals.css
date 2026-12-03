@@ -462,6 +462,35 @@
   animation: ellipse-orbit-y 38s cubic-bezier(0.3642, 0, 0.6358, 1) infinite;
 }
 
+@keyframes hero-slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-tag-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: hero-slide-progress 3000ms linear forwards;
+}
+
+.animate-hero-tag {
+  animation: hero-tag-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Auth & subtle surface tokens (replacing removed live_tailwind.css conflict) */
 .bg-surface {
   background-color: var(--app-surface);
