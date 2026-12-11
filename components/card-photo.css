@@ -1,0 +1,111 @@
+.photo-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.photo-motion :is(.photo-glint, .living-flame, .festival-fall, .diwali-spark) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-motion.on-screen .living-flame {
+    animation: wick 1.17s ease-in-out infinite;
+  }
+  .photo-motion.on-screen .photo-glint {
+    animation: reflection 4.4s ease-in-out infinite;
+  }
+  .photo-motion.on-screen .festival-fall {
+    animation: drift-down 6s linear infinite;
+  }
+  .photo-motion.on-screen .diwali-spark {
+    animation: spark-out 0.63s ease-out infinite;
+  }
+
+  /* Gentle, restrained speed-up on hover without adding heavy glow */
+  .group:is(:hover, :focus-within) .photo-motion.on-screen .living-flame {
+    animation-duration: 0.72s;
+  }
+  .group:is(:hover, :focus-within) .photo-motion.on-screen .photo-glint {
+    animation-duration: 2.6s;
+  }
+  .group:is(:hover, :focus-within) .photo-motion.on-screen .festival-fall {
+    animation-duration: 3.4s;
+  }
+  .group:is(:hover, :focus-within) .photo-motion.on-screen .diwali-spark {
+    animation-duration: 0.42s;
+  }
+}
+
+@keyframes wick {
+  0%,
+  100% {
+    transform: scale(0.88, 0.92) skewX(5deg);
+    opacity: 0.78;
+  }
+  30% {
+    transform: scale(1.04, 1.18) skewX(-10deg);
+    opacity: 0.98;
+  }
+  68% {
+    transform: scale(0.92, 0.82) skewX(8deg);
+    opacity: 0.68;
+  }
+  83% {
+    transform: scale(0.98, 1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes reflection {
+  0%,
+  26%,
+  100% {
+    opacity: 0;
+    transform: scale(0.1) rotate(0);
+  }
+  12% {
+    opacity: 0.82;
+    transform: scale(1) rotate(42deg);
+  }
+  24% {
+    opacity: 0;
+    transform: scale(0.15) rotate(84deg);
+  }
+}
+
+@keyframes spark-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(28px) scaleY(0.25);
+  }
+}
+
+@keyframes drift-down {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 0.82;
+  }
+  30% {
+    transform: translate(19px, 94px) rotate(130deg) scaleX(0.35);
+  }
+  68% {
+    transform: translate(-12px, 215px) rotate(305deg) scaleX(0.92);
+  }
+  88% {
+    opacity: 0.64;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, 325px) rotate(470deg) scaleX(0.2);
+  }
+}

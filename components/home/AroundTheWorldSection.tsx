@@ -1,5 +1,8 @@
 "use client";
 
+import CardPhotoMotion from "@/components/CardPhotoMotion";
+import Explorer from "@/components/Explorer";
+
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -105,7 +108,7 @@ export default function AroundTheWorldSection() {
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative">
         <div
-          className={`mb-10 transition-all duration-700 ease-out ${
+          className={`photo-heading relative mb-10 transition-all duration-700 ease-out ${
             revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -121,6 +124,7 @@ export default function AroundTheWorldSection() {
             </span>
           </div>
 
+          <Explorer scene="dispatch" className="hidden lg:block" />
           <h2 className="font-display font-semibold text-[36px] lg:text-[40px] text-[#383838] leading-tight">
             Around the World This Week
           </h2>
@@ -168,8 +172,9 @@ export default function AroundTheWorldSection() {
                       src={e.feature_image}
                       alt={e.headline}
                       fill
-                      className="object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                     />
+                    <CardPhotoMotion src={e.feature_image} />
                   </div>
 
                   <div className="p-5 relative z-10">

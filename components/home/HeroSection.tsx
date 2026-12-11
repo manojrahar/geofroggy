@@ -59,7 +59,7 @@ const floatingBubbles = [
   { src: "/website-images/contributor2.png", size: 75, top: "11%", right: "21%", name: "Kenji Sato", country: "Japan", delay: "0.5s", duration: "4.4s" },
   { src: "/website-images/contributor3.png", size: 65, top: "56%", right: "17%", name: "Elena Rostova", country: "Finland", delay: "1.1s", duration: "3.7s" },
   { src: "/website-images/contributor4.png", size: 84, top: "20%", right: "6%", name: "Amina Diallo", country: "Nigeria", delay: "0.9s", duration: "4.6s" },
-  { src: "/website-images/contributor1.png", size: 60, top: "72%", right: "8%", name: "Mateo Silva", country: "Brazil", delay: "1.4s", duration: "4.1s" },
+  { src: "/website-images/contributor1.png", size: 60, top: "46%", right: "5%", name: "Mateo Silva", country: "Brazil", delay: "1.4s", duration: "4.1s" },
   { src: "/website-images/contributor2.png", size: 52, top: "38%", right: "28%", name: "Sara Lind", country: "Norway", delay: "0.2s", duration: "3.8s" },
 ];
 
@@ -106,6 +106,7 @@ export default function HeroSection() {
 
   return (
     <section
+      id="hero-section"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="relative min-h-[740px] overflow-hidden flex items-center"

@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -212,7 +214,8 @@ export default function NewsContent() {
       {/* 2. Platform News & Updates (Plain White Background) */}
       <section className="relative bg-white py-20 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-          <div className="mb-12 text-center">
+          <div className="relative mb-12 text-center">
+            <Explorer scene="headline" className="explorer-pin hidden xl:block right-0 top-0 !w-[134px]" />
             <div className="flex items-center justify-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display text-[26px] font-medium text-secondary">
@@ -435,7 +438,8 @@ export default function NewsContent() {
       {/* 4. Culture: Cultural Spotlights & Deep Dives (Softwood Softboard Bento Grid on Clean White Background) */}
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="text-left mb-10">
+          <div className="relative text-left mb-10">
+            <Explorer scene="fieldwork" className="explorer-pin hidden lg:block right-0 bottom-0 !w-[128px]" />
             <div className="flex items-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">

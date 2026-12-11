@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -111,7 +113,8 @@ export default function GetInvolvedContent() {
 
       {/* 2. Pinned & Spiral Timeline Pathways Board */}
       <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-10 bg-white">
-        <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-12">
+        <div className="relative mx-auto max-w-3xl text-center mb-10 sm:mb-12">
+          <Explorer scene="volunteer" className="explorer-pin hidden xl:block -right-28 top-0 !w-[128px]" />
           <div className="flex items-center justify-center gap-2 mb-2">
             <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
             <span className="font-display font-medium text-[22px] sm:text-[24px] text-secondary">

@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -158,10 +160,11 @@ export default function MediaContent() {
 
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div
-            className={`text-center mb-12 transition-all duration-700 ease-out ${
+            className={`relative text-center mb-12 transition-all duration-700 ease-out ${
               assetsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
+            <Explorer scene="outreach" className="explorer-pin hidden xl:block right-0 top-0 !w-[130px]" />
             <div className="flex items-center justify-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">
@@ -474,10 +477,11 @@ export default function MediaContent() {
       <section ref={gallerySec.ref} className="py-20 sm:py-24 lg:py-28 green-patch-bg border-t border-secondary/15">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
           <div
-            className={`text-center mb-12 transition-all duration-700 ease-out ${
+            className={`relative text-center mb-12 transition-all duration-700 ease-out ${
               gallerySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
+            <Explorer scene="gallery" className="explorer-pin hidden xl:block right-0 bottom-0 !w-[136px]" />
             <div className="flex items-center justify-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">

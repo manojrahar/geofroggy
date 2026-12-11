@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +10,7 @@ import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import SpiralDiaryCard from "@/components/SpiralDiaryCard";
+import AboutBannerShowcase from "@/components/about/AboutBannerShowcase";
 import { useCountUp, useSectionReveal } from "@/lib/useSectionReveal";
 
 const stats = [
@@ -191,10 +194,11 @@ export default function AboutContent() {
 
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div
-            className={`text-center mb-14 transition-all duration-700 ease-out ${
+            className={`relative text-center mb-14 transition-all duration-700 ease-out ${
               phil.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
+            <Explorer scene="travel" className="explorer-pin hidden xl:block right-0 top-0 !w-[138px]" />
             <div className="flex items-center justify-center gap-2 mb-2.5">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[28px] text-secondary">
@@ -314,7 +318,10 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 3b. Stats Cards Section right below Our Philosophy (Rich Icon + Gradient Cards) */}
+      {/* 3b. Custom Animated Frog Banner Telling the GeoFroggy Story */}
+      <AboutBannerShowcase />
+
+      {/* 3c. Stats Cards Section right below Our Philosophy (Rich Icon + Gradient Cards) */}
       <section ref={statsSec.ref} className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 text-center">
@@ -519,6 +526,15 @@ export default function AboutContent() {
                 "radial-gradient(ellipse 58% 76% at 50% 48%, rgba(8, 34, 54, 0.84) 0%, rgba(12, 46, 72, 0.56) 52%, rgba(16, 65, 96, 0.14) 80%, transparent 100%)",
             }}
           />
+          <div className="pointer-events-none hidden xl:block absolute right-6 bottom-2 w-[156px] aspect-[420/560] animate-float-gentle z-10">
+            <Image
+              src="/explorer/about-storyteller-frog.png"
+              alt=""
+              width={420}
+              height={560}
+              className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(8,34,54,0.38)]"
+            />
+          </div>
           <div
             className={`max-w-3xl mx-auto relative z-10 transition-all duration-700 ease-out ${
               banner.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"

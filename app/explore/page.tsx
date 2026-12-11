@@ -1,5 +1,9 @@
 "use client";
 
+import CardPhotoMotion from "@/components/CardPhotoMotion";
+
+import JapanExplorer from "@/components/JapanExplorer";
+
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -288,12 +292,14 @@ export default function ExplorePage() {
                         src={country.image}
                         alt={country.name}
                         fill
-                        className="object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                       />
+                      <CardPhotoMotion src={country.image} />
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
                       />
+                      {country.code === "JP" && <JapanExplorer />}
                       <div className="pointer-events-none absolute bottom-3 left-3.5 right-3.5 z-10 flex items-center gap-2.5">
                         <TwemojiFlag code={country.code} size={22} />
                         <h3 className="font-display font-bold text-[19px] leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">

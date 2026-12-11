@@ -185,73 +185,6 @@
     radial-gradient(circle at 52% 48%, rgba(23, 88, 131, 0.06) 0%, rgba(23, 88, 131, 0) 50%) !important;
 }
 
-/* Jumping Frog Mascot Animations */
-@keyframes frog-idle-hop {
-  0%, 70%, 100% {
-    transform: translateY(0) scale(1, 1);
-  }
-  78% {
-    transform: translateY(3px) scale(1.06, 0.92);
-  }
-  86% {
-    transform: translateY(-14px) scale(0.95, 1.07);
-  }
-  94% {
-    transform: translateY(2px) scale(1.04, 0.96);
-  }
-}
-
-.animate-frog-idle-hop {
-  animation: frog-idle-hop 3.4s ease-in-out infinite;
-}
-
-@keyframes frog-shadow {
-  0%, 70%, 100% {
-    transform: scale(1, 1);
-    opacity: 0.94;
-  }
-  78% {
-    transform: scale(1.06, 1.08);
-    opacity: 1;
-  }
-  86% {
-    transform: scale(0.75, 0.72);
-    opacity: 0.45;
-  }
-  94% {
-    transform: scale(1.03, 1.04);
-    opacity: 0.98;
-  }
-}
-
-.animate-frog-shadow {
-  animation: frog-shadow 3.4s ease-in-out infinite;
-}
-
-@keyframes frog-super-hop {
-  0% { transform: translateY(0) scale(1); }
-  20% { transform: translateY(4px) scale(1.12, 0.86); }
-  50% { transform: translateY(-28px) rotate(-6deg) scale(0.94, 1.1); }
-  80% { transform: translateY(2px) scale(1.06, 0.94); }
-  100% { transform: translateY(0) scale(1); }
-}
-
-.animate-frog-super-hop {
-  animation: frog-super-hop 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Buzzing insect orbit animation */
-@keyframes fly-buzz {
-  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-  25% { transform: translate(6px, -7px) rotate(8deg); }
-  50% { transform: translate(-4px, -11px) rotate(-6deg); }
-  75% { transform: translate(5px, -3px) rotate(5deg); }
-}
-
-.animate-fly-buzz {
-  animation: fly-buzz 1.8s ease-in-out infinite;
-}
-
 /* Raindrop fall animation for Umbrella Frog */
 @keyframes rain-drop {
   0% { transform: translateY(-4px); opacity: 0; }
@@ -516,3 +449,183 @@
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
+/* Explorer scenes share artwork and timing controls, rendered purely via absolute positioning so zero layout space is added. */
+.explorer {
+  position: relative;
+  display: block;
+  width: clamp(136px, 12vw, 178px);
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+  color: #175883;
+}
+.explorer.explorer-pin {
+  position: absolute;
+  pointer-events: none;
+  z-index: 15;
+}
+.explorer-actor { display:block; transform-origin:50% 94%; filter:drop-shadow(0 5px 3px #31270926); }
+.explorer-actor > * { display:block; width:100%; height:auto; }
+.explorer-mark { position:absolute; top:8%; right:1%; width:22%; height:auto; opacity:0; fill:white; }
+.explorer-route { position:absolute; z-index:-1; width:160%; left:-30%; top:18%; overflow:visible; }
+.explorer-route path { stroke-dasharray:1; stroke-dashoffset:1; }
+.ex-invitation { position:absolute; left:max(4%,calc(50% - 570px)); bottom:10%; width:164px; }
+.ex-dispatch { position:absolute; bottom:-10px; right:0; width:136px; }
+.ex-atlas { color:#bceb7a; }
+.japan-guide { position:absolute; height:85%; bottom:0; right:1%; pointer-events:none; }
+.japan-pole { transform-origin:410px 280px; }
+.frog-card { position:relative; isolation:isolate; padding-top:clamp(130px,12vw,180px); }
+.frog-card .explorer { position:absolute; z-index:-1; top:0; right:8%; width:clamp(158px,15vw,222px); transform:translateY(19%) rotate(4deg); }
+.frog-card .ex-discover { right:18%; }
+.frog-card .ex-note { right:18%; }
+@media (prefers-reduced-motion:no-preference) {
+  .frog-card .explorer { transition:transform .6s cubic-bezier(.18,.8,.25,1.16); }
+  .frog-card:is(:hover,:focus-within) .explorer { transform:translateY(0) rotate(-4deg); }
+  @media (any-pointer:coarse) { .frog-card .playing { transform:translateY(0) rotate(-4deg); } }
+  .playing .explorer-actor { animation:var(--act,none) var(--time,2s) .15s ease-in-out both; }
+  .playing .explorer-mark { animation:card-gloss 1.8s .55s ease-in-out both; }
+  .playing .explorer-route path { animation:trace-route 2.4s .25s ease both; }
+  .ex-welcome { --act:hello-hop; }
+  .ex-listen { --act:listen-in; }
+  .ex-discover { --act:survey; --time:3.2s; }
+  .ex-note { --act:read-note; }
+  .ex-dispatch { --act:check-map; }
+  .ex-mission { --act:earth-arrival; }
+  .ex-headline { --act:news-scan; }
+  .ex-gallery { --act:focus-shot; }
+  .ex-field { --act:look-near; }
+  .ex-japan { --act:present-card; }
+  .ex-gift { --act:hug-heart; }
+  .ex-message { --act:mail-delivery; }
+  .ex-answer { --act:hear-question; }
+  .ex-author { --act:journal-open; }
+  .ex-community { --act:agree; }
+  .ex-teamwork { --act:meet-halfway; }
+  .ex-volunteer { --act:step-forward; }
+  .ex-portrait { --act:portrait-pose; }
+  .ex-login { --act:welcome-back; }
+  .ex-signup { --act:join-world; }
+  .japan-pole { animation:wave-flag 3s ease-in-out 2; }
+  a:is(:hover,:focus-visible) .japan-pole { animation:wave-flag 1.6s ease-in-out infinite; }
+}
+@keyframes hello-hop { 0%{transform:translateX(55%) rotate(14deg)} 35%{transform:translate(-8%,-12%) rotate(-7deg)} 54%{transform:scaleY(.94)} 76%{transform:rotate(5deg)} }
+@keyframes listen-in { 45%,68%{transform:rotate(-12deg) translateX(-6%)} }
+@keyframes survey { 30%{transform:perspective(300px) rotateY(-25deg) rotate(-6deg)} 73%{transform:perspective(300px) rotateY(28deg) rotate(4deg)} }
+@keyframes read-note { 30%,70%{transform:rotate(6deg) scale(.95)} }
+@keyframes check-map { 33%{transform:rotate(-7deg)} 65%{transform:rotate(3deg) scale(1.05)} }
+@keyframes earth-arrival { from{transform:translateX(-34%) rotate(-18deg)} 60%{transform:rotate(4deg)} }
+@keyframes news-scan { 20%,55%{transform:translateX(-20%) rotate(-9deg)} 75%{transform:translateX(5%)} }
+@keyframes focus-shot { 40%,63%{transform:scale(1.12)} 49%{transform:scale(1.06) rotate(2deg)} }
+@keyframes look-near { 50%{transform:translateY(-8%) scale(1.09)} }
+@keyframes present-card { from{transform:perspective(460px) rotateY(-52deg)} 55%{transform:perspective(460px) rotateY(12deg)} }
+@keyframes hug-heart { 20%,50%{transform:scale(1.08)} 35%,65%{transform:scale(.98)} }
+@keyframes mail-delivery { from{transform:translate(-65%,4%) rotate(-9deg)} 40%{transform:translate(8%,-5%)} }
+@keyframes hear-question { 26%{transform:rotate(5deg)} 56%,80%{transform:translateX(7%) rotate(10deg)} }
+@keyframes journal-open { from{transform:scale(.84)} 40%{transform:scale(1.03)} }
+@keyframes agree { 25%,65%{transform:scaleY(.9) translateY(3%)} 45%,85%{transform:scaleY(1)} }
+@keyframes meet-halfway { from{transform:translateX(55%)} 60%{transform:translateX(-8%)} }
+@keyframes step-forward { from{transform:scale(.65) rotate(8deg)} 40%{transform:scale(.88) rotate(-5deg)} 70%{transform:scale(1.04) rotate(3deg)} }
+@keyframes portrait-pose { 38%,70%{transform:rotate(-10deg) translateY(-4%)} }
+@keyframes welcome-back { from{transform:translateY(15%) rotate(-16deg)} 28%{transform:rotate(9deg)} 60%{transform:rotate(-4deg)} }
+@keyframes join-world { from{transform:perspective(300px) rotateY(60deg) scale(.7)} 62%{transform:rotateY(-12deg)} }
+@keyframes wave-flag { 25%{transform:rotate(-7deg)} 70%{transform:rotate(7deg)} }
+@keyframes trace-route { 0%{stroke-dashoffset:1} 70%{stroke-dashoffset:0} 100%{stroke-dashoffset:0} }
+@keyframes card-gloss { 0%{transform:translate(-120%,115%)} 50%{opacity:1;color:white;transform:translate(-90%,185%) rotate(100deg)} 100%{transform:translate(-60%,300%)} }
+.explorer-rig { overflow:visible; }
+
+.lens-flash,.binoc-glint,.sound-wave,.journal-spark,.wax-gleam { opacity:0; }
+.journal-entry:focus-within .ex-author { --cycle:3.2s; }
+.ex-listen,.ex-community,.ex-travel,.ex-portrait,.ex-outreach { --cycle:4.6s; }
+.ex-discover,.ex-gallery,.ex-answer,.ex-fieldwork,.ex-correspondence,.ex-note { --cycle:4.2s; }
+@media (prefers-reduced-motion:no-preference) {
+  .playing .explorer-actor {
+    animation:var(--act,none) var(--time,3.4s) .15s ease-in-out infinite;
+  }
+  .playing .explorer-rig :is(.rig-wave,.write-upper,.ink-line,.journal-spark,.camera-aim,.lens-flash,.map-study,.heart-beat,.binoc-scan,.binoc-glint,.mail-offer,.wax-gleam,.turn-earth,.listen-lean,.sound-wave) {
+    animation:var(--gesture) var(--cycle) ease-in-out infinite both;
+  }
+  .rig-wave { transform-origin:290px 176px; --gesture:wave-palm; }
+  .write-upper { transform-origin:209px 322px; --gesture:write-rock; }
+  .ink-line { stroke-dasharray:1; --gesture:draw-ink; }
+  .ink-line-2 { animation-delay:.45s !important; }
+  .journal-spark { transform-origin:216px 280px; --gesture:ink-gleam; }
+  .camera-aim { transform-origin:209px 292px; --gesture:aim-camera; }
+  .lens-flash { --gesture:expose; }
+  .map-study { transform-origin:209px 298px; --gesture:study-map; }
+  .heart-beat { transform-origin:246px 240px; --gesture:pulse-heart; }
+  .binoc-scan { transform-origin:209px 268px; --gesture:scan-horizon; }
+  .binoc-glint { --gesture:lens-gleam; }
+  .mail-offer { transform-origin:209px 292px; --gesture:offer-mail; }
+  .wax-gleam { --gesture:seal-gleam; }
+  .turn-earth { --gesture:spin-continents; }
+  .listen-lean { transform-origin:209px 295px; --gesture:cup-lean; }
+  .sound-wave { transform-origin:100px 136px; --gesture:sound-pulse; }
+}
+@keyframes wave-palm {
+  0%,58%,100% { transform:rotate(0deg); }
+  12%,34%,50% { transform:rotate(-13deg); }
+  23%,42% { transform:rotate(9deg); }
+}
+@keyframes write-rock {
+  0%,100% { transform:translate(0,0) rotate(0deg); }
+  20% { transform:translate(3px,2px) rotate(2.4deg); }
+  45% { transform:translate(-2px,1px) rotate(-1.8deg); }
+  70% { transform:translate(2.5px,2px) rotate(2deg); }
+}
+@keyframes draw-ink {
+  0%,100% { stroke-dashoffset:1; opacity:.2; }
+  35%,78% { stroke-dashoffset:0; opacity:.85; }
+}
+@keyframes aim-camera {
+  0%,100% { transform:rotate(0deg) scale(1); }
+  30% { transform:translateY(-4px) rotate(-3deg) scale(1.03); }
+  48% { transform:translateY(2px) rotate(1deg) scale(1.01); }
+  72% { transform:rotate(3.5deg) scale(1.02); }
+}
+@keyframes study-map {
+  0%,100% { transform:rotate(0deg); }
+  35% { transform:rotate(-4.5deg) translateX(-3px); }
+  70% { transform:rotate(4deg) translateX(3px); }
+}
+@keyframes pulse-heart {
+  0%,32%,100% { transform:scale(1); }
+  14%,44% { transform:scale(1.07); }
+}
+@keyframes scan-horizon {
+  0%,100% { transform:rotate(0deg) scale(1); }
+  24% { transform:rotate(-9deg) translate(-5px,-2px) scale(1.03); }
+  48% { transform:rotate(-3deg) translateY(-5px) scale(1.06); }
+  74% { transform:rotate(9.5deg) translate(5px,-2px) scale(1.03); }
+}
+@keyframes offer-mail {
+  0%,100% { transform:rotate(0deg) translateY(0); }
+  40% { transform:rotate(-4deg) translateY(-4px) scale(1.03); }
+  75% { transform:rotate(3deg) translateY(0); }
+}
+@keyframes seal-gleam {
+  0%,60%,100% { opacity:0; transform:scale(.5); }
+  30% { opacity:.45; transform:scale(1.1); }
+}
+@keyframes cup-lean {
+  0%,100% { transform:rotate(0deg) translateX(0); }
+  30%,62% { transform:rotate(-9.5deg) translate(-6px,3px) scale(1.02); }
+  46% { transform:rotate(-6deg) translate(-3px,1px); }
+}
+@keyframes lens-gleam {
+  0%,55%,100% { opacity:0; transform:scale(.9); }
+  22%,36% { opacity:.85; transform:scale(1.06); }
+}
+@keyframes sound-pulse {
+  0%,100% { opacity:0; transform:scale(.82) translateX(6px); }
+  35%,65% { opacity:.9; transform:scale(1.05) translateX(0); }
+}
+@keyframes ink-gleam {
+  0%,45%,100% { opacity:0; transform:scale(.3) rotate(0); }
+  22% { opacity:.95; transform:scale(1.1) rotate(38deg); }
+}
+@keyframes expose { 0%,36%,46%,100%{opacity:0} 38%,40%{opacity:1} }
+@keyframes spin-continents {0%,7%{transform:none} 85%,100%{transform:translateX(-350px)}}
+@media(max-width:639px) {
+  .frog-card .explorer { right:15%; width:154px; }
+}

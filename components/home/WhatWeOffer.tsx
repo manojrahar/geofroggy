@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React from "react";
 import Image from "next/image";
 import SpiralDiaryCard from "@/components/SpiralDiaryCard";
@@ -45,7 +47,7 @@ export default function WhatWeOffer() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative">
         <div
-          className={`text-center mb-14 transition-all duration-700 ease-out ${
+          className={`text-center mb-4 transition-all duration-700 ease-out ${
             revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -70,13 +72,14 @@ export default function WhatWeOffer() {
           {offers.map((offer, idx) => (
             <div
               key={offer.title}
-              className={`transition-all duration-700 ease-out ${
+              className={`frog-card transition-all duration-700 ease-out ${
                 revealed
                   ? "opacity-100 translate-y-0 scale-100"
                   : "opacity-0 translate-y-10 scale-[0.96]"
               }`}
               style={{ transitionDelay: `${idx * 130}ms` }}
             >
+              <Explorer scene={(["listen", "discover", "note"] as const)[idx]} />
               <SpiralDiaryCard
                 ringCount={8}
                 bodyClassName="pt-11 pb-10 px-7 sm:px-8 flex flex-col items-center text-center h-full"

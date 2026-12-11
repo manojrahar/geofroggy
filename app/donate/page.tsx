@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import { BookOpen, Check, ChevronDown, Gamepad2, Globe2, Heart } from "lucide-react";
@@ -423,10 +425,11 @@ export default function DonatePage() {
       <section ref={whereSec.ref} className="relative overflow-hidden py-20 sm:py-24 bg-white">
         <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
           <div
-            className={`mb-5 transition-all duration-700 ease-out ${
+            className={`relative mb-5 transition-all duration-700 ease-out ${
               whereSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
+            <Explorer scene="outreach" className="explorer-pin hidden lg:block right-0 bottom-0 !w-[128px]" />
             <div className="flex items-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[22px] text-secondary">

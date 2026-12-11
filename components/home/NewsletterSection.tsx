@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Check, LoaderCircle } from "lucide-react";
 import { playSuccessChime } from "@/lib/soundEffects";
 import ParallaxAccent from "@/components/ParallaxAccent";
+import CopediaCollageMotion from "@/components/home/CopediaCollageMotion";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -42,16 +43,10 @@ export default function NewsletterSection() {
       </ParallaxAccent>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Left: Animated Illustration */}
-          <div className="order-2 lg:order-1 flex justify-center">
-            <div className="animate-float-gentle">
-              <Image
-                src="/website-images/culture.png"
-                alt="Culture in Your Inbox"
-                width={600}
-                height={500}
-                className="w-full max-w-[540px] h-auto object-contain drop-shadow-[0_14px_28px_rgba(23,88,131,0.12)]"
-              />
+          {/* Left: Interactive Animated Illustration (Pop-Out Portraits & Living World Map) */}
+          <div className="order-2 lg:order-1 flex justify-center overflow-visible">
+            <div className="animate-float-gentle w-full flex justify-center overflow-visible">
+              <CopediaCollageMotion />
             </div>
           </div>
 

@@ -121,15 +121,7 @@ export default function StoriesBeyondBorders() {
           }`}
         >
           <div className="absolute left-0 top-0 bottom-0 w-2 bg-primary rounded-l-[14px]" />
-          <div className="absolute right-6 top-1/2 -translate-y-1/2 opacity-30 pointer-events-none">
-            <Image
-              src="/website-images/Frog.png"
-              alt=""
-              width={64}
-              height={64}
-            />
-          </div>
-          <blockquote className="px-8 py-6 pl-10 pr-24 font-quote font-bold text-[18px] sm:text-[19px] text-primary leading-7.25">
+          <blockquote className="px-8 py-6 pl-10 pr-8 font-quote font-bold text-[18px] sm:text-[19px] text-primary leading-7.25">
             To unite people by celebrating the diversity of our planet — through personal stories, cultural insight, and a shared sense of belonging.
           </blockquote>
         </div>

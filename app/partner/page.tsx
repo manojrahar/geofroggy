@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import { Check, Handshake } from "lucide-react";
@@ -392,7 +394,8 @@ export default function PartnerPage() {
             formSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="text-center mb-10">
+          <div className="relative text-center mb-10">
+            <Explorer scene="correspondence" className="explorer-pin hidden xl:block -right-28 -top-2 !w-[122px]" />
             <h2 className="font-display font-semibold text-[30px] sm:text-[36px] text-[#175883]">
               Start a Conversation
             </h2>

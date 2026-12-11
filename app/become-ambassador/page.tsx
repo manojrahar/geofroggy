@@ -1,5 +1,7 @@
 "use client";
 
+import Explorer from "@/components/Explorer";
+
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
@@ -352,7 +354,8 @@ export default function BecomeAmbassadorPage() {
             formSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="text-center mb-10">
+          <div className="relative text-center mb-10">
+            <Explorer scene="welcomeTeam" className="explorer-pin hidden xl:block -right-28 -top-2 !w-[122px]" />
             <h2 className="font-display font-semibold text-[30px] sm:text-[36px] text-[#175883]">
               Become a Geofroggy Ambassador
             </h2>
