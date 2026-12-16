@@ -5,51 +5,13 @@ import Explorer from "@/components/Explorer";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Globe2, BookOpen, Tags, Languages, Users } from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import SpiralDiaryCard from "@/components/SpiralDiaryCard";
+import StorytellerGlobe from "./StorytellerGlobe";
 import AboutBannerShowcase from "@/components/about/AboutBannerShowcase";
 import { useCountUp, useSectionReveal } from "@/lib/useSectionReveal";
-
-const stats = [
-  {
-    target: 74,
-    suffix: "+",
-    label: "Active Countries",
-    subtitle: "Across six continents",
-    Icon: Globe2,
-  },
-  {
-    target: 12000,
-    suffix: "+",
-    label: "Stories Shared Worldwide",
-    subtitle: "First-hand lived voices",
-    Icon: BookOpen,
-  },
-  {
-    target: 250,
-    suffix: "+",
-    label: "Cultural Tags",
-    subtitle: "Traditions & heritage",
-    Icon: Tags,
-  },
-  {
-    target: 30,
-    suffix: "+",
-    label: "Languages Represented",
-    subtitle: "Original & translated",
-    Icon: Languages,
-  },
-  {
-    target: 400,
-    suffix: "+",
-    label: "Community Collaborations",
-    subtitle: "Local ambassador circles",
-    Icon: Users,
-  },
-];
 
 const philosophyCircles = [
   { src: "/website-images/culture_about_3.png", title: "Shared Gatherings" },
@@ -61,7 +23,6 @@ const philosophyCircles = [
 export default function AboutContent() {
   const explore = useSectionReveal(0.14);
   const phil = useSectionReveal(0.12);
-  const statsSec = useSectionReveal(0.14);
   const mission = useSectionReveal(0.14);
   const vision = useSectionReveal(0.14);
   const banner = useSectionReveal(0.2);
@@ -79,11 +40,6 @@ export default function AboutContent() {
   }, [phil.revealed, hoveredCircle]);
 
   const explorePeopleCount = useCountUp([5000], explore.revealed)[0];
-  const statCounts = useCountUp(
-    stats.map((s) => s.target),
-    statsSec.revealed
-  );
-
   return (
     <div className="min-h-screen bg-white">
       {/* 1. Hero Header: Behind the Frog / The Heart of Geofroggy */}
@@ -318,42 +274,7 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* 3b. Custom Animated Frog Banner Telling the GeoFroggy Story */}
       <AboutBannerShowcase />
-
-      {/* 3c. Stats Cards Section right below Our Philosophy (Rich Icon + Gradient Cards) */}
-      <section ref={statsSec.ref} className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 text-center">
-            {stats.map((s, idx) => {
-              const IconComp = s.Icon;
-              return (
-                <InteractiveTiltCard
-                  key={s.label}
-                  variant="green-gradient"
-                  revealed={statsSec.revealed}
-                  delayMs={idx * 90}
-                  className="px-4 py-7 flex flex-col items-center justify-center"
-                >
-                  <div className="relative z-10 w-12 h-12 rounded-2xl bg-[#8AC63C]/20 text-[#175883] group-hover:bg-[#8AC63C] group-hover:text-white flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 shadow-2xs">
-                    <IconComp className="w-6 h-6 stroke-[2]" />
-                  </div>
-                  <div className="relative z-10 font-display font-bold text-[34px] sm:text-[38px] text-[#175883] leading-none">
-                    {statCounts[idx].toLocaleString()}
-                    <span className="text-[#8ac63c] ml-1.5 sm:ml-2">{s.suffix}</span>
-                  </div>
-                  <h3 className="relative z-10 font-display font-semibold text-[15px] text-[#1F1F1F] group-hover:text-primary transition-colors mt-3 leading-snug">
-                    {s.label}
-                  </h3>
-                  <p className="relative z-10 font-prose text-[12.5px] text-[#5E5E5E] mt-1">
-                    {s.subtitle}
-                  </p>
-                </InteractiveTiltCard>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* 4. Our Mission: Why We Exist (White section -> frog accent on LEFT only) */}
       <section
@@ -526,14 +447,8 @@ export default function AboutContent() {
                 "radial-gradient(ellipse 58% 76% at 50% 48%, rgba(8, 34, 54, 0.84) 0%, rgba(12, 46, 72, 0.56) 52%, rgba(16, 65, 96, 0.14) 80%, transparent 100%)",
             }}
           />
-          <div className="pointer-events-none hidden xl:block absolute right-6 bottom-2 w-[156px] aspect-[420/560] animate-float-gentle z-10">
-            <Image
-              src="/explorer/about-storyteller-frog.png"
-              alt=""
-              width={420}
-              height={560}
-              className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(8,34,54,0.38)]"
-            />
+          <div className="pointer-events-none hidden xl:block absolute right-6 bottom-2 w-[156px] aspect-[420/560] z-10">
+            <StorytellerGlobe />
           </div>
           <div
             className={`max-w-3xl mx-auto relative z-10 transition-all duration-700 ease-out ${

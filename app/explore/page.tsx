@@ -1,8 +1,8 @@
 "use client";
 
 import CardPhotoMotion from "@/components/CardPhotoMotion";
-
 import JapanExplorer from "@/components/JapanExplorer";
+import LoadMoreBanner from "@/components/explore/LoadMoreBanner";
 
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
@@ -332,15 +332,10 @@ export default function ExplorePage() {
           )}
 
           {displayed.length < filteredCountries.length && (
-            <div className="mt-10 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE_COUNT)}
-                className="btn-theme-blue cursor-pointer active:scale-95 shadow-[0_10px_24px_-6px_rgba(23,88,131,0.42)]"
-              >
-                Load More Countries
-              </button>
-            </div>
+            <LoadMoreBanner
+              remainingCount={filteredCountries.length - displayed.length}
+              onLoadMore={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE_COUNT)}
+            />
           )}
         </div>
       </section>

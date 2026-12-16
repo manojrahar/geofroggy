@@ -156,7 +156,7 @@ export default function GetInvolvedSection() {
         </div>
 
         {/* 4 Interactive Pathway Cards with Thematic Photo Backgrounds */}
-        <div className="relative z-30 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-4">
+        <div className="relative z-30 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9 pt-3">
           {pathways.map((card, idx) => {
             const t = tilts[idx] || { rx: 0, ry: 0, active: false };
             return (
@@ -176,7 +176,7 @@ export default function GetInvolvedSection() {
                   href={card.href}
                   onMouseMove={(e) => handleMouseMove(idx, e)}
                   onMouseLeave={() => handleMouseLeave(idx)}
-                  className="group relative bg-white rounded-tl-[28px] rounded-br-[28px] rounded-tr-[8px] rounded-bl-[8px] px-4 py-5 flex flex-col items-center text-center overflow-hidden lg:w-[222px] lg:min-h-[258px] lg:shrink-0 border-2 border-[#175883]/45 hover:border-[#8ac63c] shadow-[0_10px_26px_-4px_rgba(0,0,0,0.16)] hover:shadow-[0_24px_42px_-8px_rgba(0,0,0,0.28)] transition-all duration-200 ease-out active:scale-95"
+                  className="group relative bg-white rounded-tl-[28px] rounded-br-[28px] rounded-tr-[8px] rounded-bl-[8px] px-6 pt-8 pb-6 h-full flex flex-col items-center text-center overflow-visible lg:min-h-[258px] lg:shrink-0 border-2 border-[#175883]/45 hover:border-[#8ac63c] shadow-[0_10px_26px_-4px_rgba(0,0,0,0.16)] hover:shadow-[0_24px_42px_-8px_rgba(0,0,0,0.28)] transition-all duration-200 ease-out active:scale-95"
                   style={{
                     backgroundColor: "#ffffff",
                     backgroundImage: t.active
@@ -187,6 +187,9 @@ export default function GetInvolvedSection() {
                       : "rotateX(0deg) rotateY(0deg) translateY(0px)",
                   }}
                 >
+                  <span aria-hidden="true" className="absolute -top-3 inset-x-8 flex justify-between pointer-events-none">
+                    {[0, 1, 2, 3].map(ring => <span key={ring} className="h-5 w-2 rounded-full border-2 border-slate-500 bg-white shadow-sm" />)}
+                  </span>
                   <div className="relative z-10 w-full h-16 mb-2 shrink-0 flex items-center justify-center">
                     <Image
                       src={card.icon}
@@ -197,7 +200,7 @@ export default function GetInvolvedSection() {
                     />
                   </div>
 
-                  <h3 className="relative z-10 font-display font-semibold text-[17px] text-[#383838] group-hover:text-primary transition-colors mb-1.5 whitespace-nowrap shrink-0">
+                  <h3 className="relative z-10 font-display font-semibold text-[17px] text-[#383838] group-hover:text-primary transition-colors mb-1.5 text-balance leading-snug shrink-0">
                     {card.title}
                   </h3>
 

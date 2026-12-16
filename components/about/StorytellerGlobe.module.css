@@ -1,0 +1,8 @@
+.frog { display: block; width: 100%; height: 100%; filter: drop-shadow(0 8px 10px #08223650); }
+.land { animation: revolve 6s linear infinite; }
+@keyframes revolve { to { transform: translateX(-92px); } }
+@media (prefers-reduced-motion: reduce) {
+  .character { filter: none; }
+  .globe { display: none; }
+  .land { animation: none; }
+}

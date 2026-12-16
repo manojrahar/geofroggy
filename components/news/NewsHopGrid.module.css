@@ -1,0 +1,16 @@
+.stage { position: relative; padding-top: 52px; }
+.stage > a {
+  border: 1px solid #b1c895;
+  border-radius: 38px 9px 38px 9px;
+  background: linear-gradient(155deg, #fff 45%, #edf5df);
+  overflow: hidden;
+  box-shadow: 0 5px 16px -9px #31533855;
+}
+.stage > a:is(:hover, :focus-visible) { border-color: #66982d; }
+.stage > a:focus-visible { outline: 3px solid #175883; outline-offset: 3px; }
+.frog {
+  position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; visibility: hidden;
+  width: 64px; height: 64px;
+  background: url('/explorer/poses.png') 0 0 / 300% 300% no-repeat;
+  filter: drop-shadow(0 2px 2px #33402238);
+}

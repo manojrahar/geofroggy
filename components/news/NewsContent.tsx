@@ -1,5 +1,8 @@
 "use client";
 
+import padStyles from "./LilyPadCard.module.css";
+import LilyPadCard from "./LilyPadCard";
+import NewsHopGrid from "./NewsHopGrid";
 import Explorer from "@/components/Explorer";
 
 import React, { useState } from "react";
@@ -17,8 +20,6 @@ import {
   Users,
 } from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
-import InteractiveTiltCard from "@/components/InteractiveTiltCard";
-import CornerSpiralRing from "@/components/CornerSpiralRing";
 import SoftboardPin, { type PinColor } from "@/components/SoftboardPin";
 import PinnedPaperCard, { type NotePaperTone } from "@/components/PinnedPaperCard";
 
@@ -162,24 +163,24 @@ const rightSpotlights: CultureSpotlightItem[] = [
 
 const ambassadorMetrics = [
   {
-    title: "58+ Countries Represented",
+    value: "58+",
+    label: "Countries Represented",
     detail: "Our ambassador network spans continents — from remote villages to urban hubs.",
-    Icon: Globe2,
   },
   {
-    title: "1,200+ Stories Shared",
+    value: "1,200+",
+    label: "Stories Shared",
     detail: "Real voices and rich narratives that reflect lived culture from the ground up.",
-    Icon: PenTool,
   },
   {
-    title: "240+ Youth Ambassadors",
+    value: "240+",
+    label: "Youth Ambassadors",
     detail: "Empowering the next generation to preserve and celebrate local identity.",
-    Icon: Users,
   },
   {
-    title: "12 New Regions Added in 2025",
+    value: "12",
+    label: "New Regions Added in 2025",
     detail: "Growing our global footprint to amplify underrepresented communities.",
-    Icon: MapPin,
   },
 ];
 
@@ -215,7 +216,6 @@ export default function NewsContent() {
       <section className="relative bg-white py-20 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
           <div className="relative mb-12 text-center">
-            <Explorer scene="headline" className="explorer-pin hidden xl:block right-0 top-0 !w-[134px]" />
             <div className="flex items-center justify-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display text-[26px] font-medium text-secondary">
@@ -238,13 +238,9 @@ export default function NewsContent() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <NewsHopGrid>
             {platformNews.map((news) => (
-              <InteractiveTiltCard
-                key={news.title}
-                variant="green-gradient"
-              >
-                <Link href={news.href} className="flex h-full flex-col">
+                <Link key={news.title} href={news.href} className="group flex h-full flex-col">
                   <div className="px-3 pt-3">
                     <div className="relative aspect-[16/9] rounded-tl-[20px] rounded-br-[16px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20">
                       <Image
@@ -274,9 +270,8 @@ export default function NewsContent() {
                     </span>
                   </div>
                 </Link>
-              </InteractiveTiltCard>
             ))}
-          </div>
+          </NewsHopGrid>
         </div>
       </section>
 
@@ -316,7 +311,7 @@ export default function NewsContent() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 pt-2">
             {buzzingStories.map((story) => {
               const isExpanded = Boolean(expandedStories[story.title]);
               const maxChars = 104;
@@ -326,34 +321,25 @@ export default function NewsContent() {
                 : story.description;
 
               return (
-                <InteractiveTiltCard
-                  key={story.title}
-                  allowOverflow
-                >
-                  {/* Punches cleanly through top-left corner of both card border & photo */}
-                  <CornerSpiralRing className="left-4" />
-                  <div className="flex flex-col sm:flex-row items-stretch h-full p-3 gap-4 sm:gap-5">
-                    <div className="relative w-full sm:w-[202px] aspect-[248/329] shrink-0 self-start rounded-tl-[18px] rounded-br-[16px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20">
-                      <Image
-                        src={story.image}
-                        alt={story.alt}
-                        fill
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
+                <LilyPadCard key={story.title}>
+                  <div className={padStyles.featuredStory}>
+                    <div className={padStyles.storyPhoto}>
+                      <Image src={story.image} alt={story.alt} fill className="object-cover"
+                        sizes="(min-width: 768px) 320px, 60vw" />
                     </div>
-                    <div className="relative z-10 flex flex-1 flex-col py-1.5 pr-2">
+                    <div className="flex flex-col">
                       <div className="mb-2">
-                        <span className="inline-block w-fit max-w-full font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] px-3 py-1 rounded-full sm:whitespace-nowrap shadow-sm">
+                        <span className="inline-block w-fit max-w-full font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] px-3 py-1 rounded-full  shadow-sm">
                           {story.badge}
                         </span>
                       </div>
                       <p className="font-display text-[12.5px] font-semibold text-primary tracking-wide mb-0.5">
                         {story.hashtag}
                       </p>
-                      <h3 className="mb-2 font-display text-[18.5px] sm:text-[19px] font-semibold leading-snug text-[#1F1F1F] group-hover:text-primary transition-colors">
+                      <h3 className="mb-2 font-display text-[18.5px] sm:text-[19px] font-semibold leading-snug text-[#383838] group-hover:text-primary transition-colors">
                         {story.title}
                       </h3>
-                      <p className="mb-3 font-prose text-[13.5px] leading-[20.5px] text-[#4B4B4B] flex-1">
+                      <p className="mb-3 font-prose text-[13.5px] leading-[20.5px] text-[#383838] flex-1">
                         {isExpanded || !isLong ? story.description : `${previewText}... `}
                         {isLong && (
                           <button
@@ -364,13 +350,13 @@ export default function NewsContent() {
                                 [story.title]: !isExpanded,
                               }))
                             }
-                            className="inline font-display font-semibold text-primary hover:text-[#5B8E14] underline underline-offset-2 ml-1 cursor-pointer"
+                            className="inline font-display font-semibold text-primary hover:text-[#476b18] underline underline-offset-2 ml-1 cursor-pointer"
                           >
                             {isExpanded ? "Show less" : "Read more"}
                           </button>
                         )}
                       </p>
-                      <div className="pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] font-prose text-[#6E6E6E]">
+                      <div className="pt-2.5 border-t border-white/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] font-prose text-[#52594d]">
                         <span className="inline-flex items-center gap-1.5">
                           <Eye className="w-4 h-4 text-primary shrink-0" />
                           {story.views}
@@ -382,7 +368,7 @@ export default function NewsContent() {
                       </div>
                     </div>
                   </div>
-                </InteractiveTiltCard>
+                </LilyPadCard>
               );
             })}
           </div>
@@ -392,13 +378,9 @@ export default function NewsContent() {
             {communityHighlights.map((item) => {
               const IconComp = item.Icon;
               return (
-                <InteractiveTiltCard
-                  key={item.eyebrow}
-                  allowOverflow
-                >
-                  <CornerSpiralRing />
-                  <div className="pt-8 px-5 pb-5 flex flex-col h-full">
-                    <div className={`inline-flex items-center gap-2 font-display text-[14px] font-semibold mb-3 ${item.eyebrowColor}`}>
+                <LilyPadCard key={item.eyebrow}>
+                  <div className="flex flex-col">
+                    <div className={`inline-flex items-center gap-2 font-display text-[14px] font-semibold mb-3 text-primary`}>
                       <IconComp className="w-4 h-4" />
                       <span>{item.eyebrow}</span>
                     </div>
@@ -407,28 +389,28 @@ export default function NewsContent() {
                         <p className="font-prose italic text-[14.5px] text-[#383838] leading-relaxed mb-3 flex-1">
                           {item.quote}
                         </p>
-                        <p className="font-display font-semibold text-[13px] text-[#5B8E14]">
+                        <p className="font-display font-semibold text-[13px] text-primary">
                           {item.attribution}
                         </p>
-                        <p className="font-prose text-[12px] text-[#6E6E6E] mt-1">
+                        <p className="font-prose text-[12px] text-[#52594d] mt-1">
                           {item.footer}
                         </p>
                       </>
                     ) : (
                       <>
-                        <h3 className="font-display font-semibold text-[18px] text-[#1F1F1F] leading-snug mb-1">
+                        <h3 className="font-display font-semibold text-[18px] text-[#383838] leading-snug mb-1">
                           {item.title}
                         </h3>
-                        <p className="font-display font-semibold text-[13.5px] text-[#5B8E14] mb-2">
+                        <p className="font-display font-semibold text-[13.5px] text-primary mb-2">
                           {item.metric}
                         </p>
-                        <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-relaxed flex-1">
+                        <p className="font-prose text-[13.5px] text-[#383838] leading-relaxed flex-1">
                           {item.description}
                         </p>
                       </>
                     )}
                   </div>
-                </InteractiveTiltCard>
+                </LilyPadCard>
               );
             })}
           </div>
@@ -561,123 +543,58 @@ export default function NewsContent() {
         </div>
       </section>
 
-      {/* 5. Ambassador Highlights: Global Voices in Action (Green Frog Pattern PNG Background) */}
-      <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
-        <div className="absolute inset-0 pointer-events-none">
-          <Image
-            src="/website-images/contributor-bgpattern.png"
-            alt=""
-            fill
-            loading="eager"
-            className="object-cover opacity-90"
-          />
-        </div>
-
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-          {/* Centered Top Header: green Ambassador Highlights eyebrow + black Global Voices in Action */}
-          <div className="text-center mb-7 sm:mb-8">
-            <div className="flex items-center justify-center gap-2 mb-1.5">
-              <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
-              <span className="font-display text-[25px] font-medium text-secondary">
-                Ambassador Highlights
-              </span>
-            </div>
-            <h2 className="font-display text-[34px] font-semibold leading-tight text-[#383838] lg:text-[40px]">
-              Global Voices in Action
-            </h2>
-            <div className="mt-2 flex justify-center">
-              <Image
-                src="/website-images/moreimages/Vector-4.png"
-                alt=""
-                width={212}
-                height={14}
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-            {/* Left Column: Intro copy + ONE unified card containing all 4 highlights with frog silhouette watermarks */}
-            <div className="lg:col-span-5">
-              <p className="font-prose text-[15px] sm:text-[15.5px] text-[#4B4B4B] leading-[24px] mb-4">
+      <section aria-labelledby="ambassador-highlights" className="relative isolate w-full overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
+        <Image src="/website-images/contributor-bgpattern.png" alt="" fill sizes="100vw"
+          className="pointer-events-none -z-10 object-cover opacity-90" />
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+          <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div>
+              <div className="flex items-center gap-2 mb-1.5">
+                <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
+                <span className="font-display text-[27px] font-medium text-secondary">Ambassador Highlights</span>
+              </div>
+              <h2 id="ambassador-highlights" className="font-display text-[40px] font-semibold leading-tight text-[#383838] lg:text-[50px]">
+                Global Voices in Action
+              </h2>
+              <Image src="/website-images/moreimages/Vector-4.png" alt="" width={212} height={14} className="mt-2 mb-5" />
+              <p className="font-prose text-[17px] sm:text-[18px] text-[#4B4B4B] leading-[28px] mb-4">
                 Geofroggy Ambassadors are the heart of our global platform — cultural connectors who bring local stories to the world. From organizing story circles to mentoring youth contributors, these passionate individuals help build a more connected, compassionate planet.
               </p>
-
-              <div className="relative overflow-hidden rounded-tl-[26px] rounded-br-[26px] rounded-tr-[10px] rounded-bl-[10px] bg-white/95 backdrop-blur-xs border-2 border-[#175883]/30 hover:border-[#8AC63C] shadow-[0_12px_30px_-6px_rgba(23,88,131,0.16)] hover:shadow-[0_20px_38px_-8px_rgba(23,88,131,0.22)] p-3.5 sm:p-4 transition-all duration-300">
-                {/* Pure frog silhouette watermark overlays (full unclipped silhouette outline only, no facial features) */}
-                <FrogSilhouette className="absolute top-3 right-3.5 w-[96px] h-[84px] -rotate-[12deg] text-[#8AC63C] opacity-[0.14] z-0" />
-                <FrogSilhouette className="absolute bottom-2.5 right-10 w-[72px] h-[64px] rotate-[14deg] text-[#175883] opacity-[0.07] z-0" />
-
-                <div className="relative z-10 divide-y divide-[#175883]/10">
-                  {ambassadorMetrics.map((m) => {
-                    const IconComp = m.Icon;
-                    return (
-                      <div
-                        key={m.title}
-                        className="group flex items-center gap-3 py-2.5 px-2 first:pt-1 last:pb-1 rounded-xl hover:bg-[#f4fae8]/85 transition-all duration-200"
-                      >
-                        <div className="w-9 h-9 rounded-xl bg-[#8ac63c]/20 text-[#175883] group-hover:bg-gradient-to-b group-hover:from-[#8AC63C] group-hover:to-[#5B8E14] group-hover:text-white group-hover:scale-105 group-hover:-rotate-6 flex items-center justify-center shrink-0 shadow-2xs transition-all duration-300 ease-out">
-                          <IconComp className="w-[18px] h-[18px]" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-display font-semibold text-[15px] text-[#1F1F1F] group-hover:text-primary transition-colors leading-tight">
-                            {m.title}
-                          </h3>
-                          <p className="font-prose text-[12.5px] sm:text-[13px] text-[#5E5E5E] leading-snug mt-0.5">
-                            {m.detail}
-                          </p>
-                        </div>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#8AC63C] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shrink-0" />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <Link href="/become-ambassador" className="btn-theme animate-btn-shake active:scale-95">Become an Ambassador</Link>
             </div>
 
-            {/* Right Column: Enlarged animated Ambassadors holding continents PNG with background shadows & motion */}
-            <div className="lg:col-span-7 flex flex-col items-center justify-center relative py-2">
-              {/* Ambient animated background shadow halo */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-6 bottom-6 rounded-full blur-2xl animate-aura-drift"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 68% 60% at 50% 52%, rgba(23, 88, 131, 0.22) 0%, rgba(138, 198, 60, 0.20) 52%, transparent 80%)",
-                }}
-              />
-              {/* Subtle slowly orbiting dashed ring accent behind figures */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute w-[76%] max-w-[460px] aspect-square rounded-full border border-dashed border-[#175883]/18 animate-[spin_32s_linear_infinite]"
-              />
-
-              <div className="relative z-10 w-full max-w-[650px] animate-ambassador-float hover:scale-[1.025] transition-transform duration-500 ease-out">
-                <Image
-                  src="/website-images/group-business-people-1.png"
-                  alt="GeoFroggy Ambassadors holding world map continents"
-                  width={1278}
-                  height={940}
-                  loading="eager"
-                  className="w-full h-auto object-contain drop-shadow-[0_22px_28px_rgba(12,38,62,0.28)] drop-shadow-[0_6px_14px_rgba(91,142,20,0.18)]"
-                />
-              </div>
-
-              {/* Dynamic synced floor shadow underneath the base oval */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none w-[74%] max-w-[470px] h-6 -mt-4 rounded-full bg-[#0f3d5c]/30 blur-md animate-ambassador-shadow"
-              />
+            <div className="relative aspect-[720/355]">
+              <Image src="/website-images/ambassador-world-map.svg" alt="" width={720} height={300} className="absolute top-0 w-full" />
+              <svg viewBox="0 0 720 355" aria-hidden="true" className="absolute inset-0 h-full w-full">
+                <path d="M212 160C242 228 306 122 376 148S397 207 410 226" fill="none" stroke="#78ac42" strokeWidth="3" strokeDasharray="1 8" strokeLinecap="round" />
+                <path d="M376 148L376 138 M410 226Q458 261 504 256" fill="none" stroke="#78ac42" strokeWidth="2" strokeDasharray="2 6" />
+              </svg>
+              {[
+                { name: "Mateo Silva, Colombia", photo: "ambassador_testimonoal2.png", x: 29.4, y: 45 },
+                { name: "Amina Diallo, Nigeria", photo: "ambassador_testimonoal3.png", x: 52.2, y: 39 },
+                { name: "Zanele Khoza, South Africa", photo: "ambassador_testimonoal1.png", x: 70, y: 72 },
+              ].map(({ name, photo, x, y }) => (
+                <div key={name} className="absolute w-[12%] aspect-[98/150] -translate-x-1/2 -translate-y-full" style={{ left: x + "%", top: y + "%" }}>
+                  <Image src={`/website-images/${photo}`} alt={name} fill sizes="(min-width: 1024px) 76px, 12vw" className="rounded-full border-[3px] border-white bg-white object-contain shadow-md" />
+                  <span aria-hidden="true" className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 h-3 w-3 rounded-full border-2 border-white bg-[#83b942]" />
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Centered Become an Ambassador CTA across the full section */}
-          <div className="mt-7 sm:mt-8 flex justify-center">
-            <Link
-              href="/become-ambassador"
-              className="btn-theme animate-btn-shake active:scale-95"
-            >
-              Become an Ambassador
-            </Link>
+          <div className="relative mt-8 pb-16 lg:pb-0 lg:pr-24">
+            <ul aria-label="Ambassador highlights" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {ambassadorMetrics.map(({ value, label, detail }) => (
+                <li key={label} className="rounded-[24px_7px_24px_7px] border border-[#c7d9b6] border-t-[3px] border-t-[#8ac63c] bg-[#f5faed] px-4 py-5 shadow-sm">
+                  <h3 className="font-display font-semibold leading-tight text-[#214a32]">
+                    <span className="block text-[32px] lg:text-[38px]">{value}</span>
+                    <span className="mt-1 block text-[16px]">{label}</span>
+                  </h3>
+                  <p className="mt-2 font-prose text-[14px] leading-snug text-[#505b50]">{detail}</p>
+                </li>
+              ))}
+            </ul>
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-[-12px] right-0 w-20 lg:w-28 aspect-square bg-[url('/explorer/poses.png')] bg-[length:300%_300%] bg-left-top bg-no-repeat" />
           </div>
         </div>
       </section>

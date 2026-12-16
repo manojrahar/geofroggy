@@ -21,6 +21,7 @@ import {
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
+import MediaAboutJournal from "@/components/media/MediaAboutJournal";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
 
@@ -127,24 +128,7 @@ export default function MediaContent() {
       )}
 
       {/* 2. About Geofroggy */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-6 sm:px-10 text-center relative z-10">
-          <h2 className="font-display font-semibold text-[34px] sm:text-[40px] lg:text-[42px] text-[#383838] leading-tight">
-            About Geofroggy
-          </h2>
-          <div className="mt-2 flex justify-center">
-            <Image
-              src="/website-images/moreimages/Vector-4.png"
-              alt=""
-              width={212}
-              height={14}
-            />
-          </div>
-          <p className="mt-6 font-prose text-[16px] sm:text-[17px] text-[#4B4B4B] leading-[1.8]">
-            Geofroggy is a global storytelling platform that brings geography to life through cultural experiences, personal stories, and human connection. We empower contributors from around the world to share insights that transcend borders, spark empathy, and celebrate the beauty of our shared humanity. From everyday voices to extraordinary journeys, Geofroggy is where culture becomes connection — one story at a time.
-          </p>
-        </div>
-      </section>
+      <MediaAboutJournal />
 
       {/* 3. Official Brand Assets (Rectangle-19.png backdrop) */}
       <section ref={assetsSec.ref} className="py-20 sm:py-24 bg-white relative overflow-hidden">

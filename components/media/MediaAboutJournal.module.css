@@ -1,0 +1,49 @@
+.sectionStage {
+  background-color: #ffffff;
+}
+
+.routePath {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.routeDrawn .routePath {
+  stroke-dashoffset: 0;
+}
+
+.frogRigWrap :global(.turn-earth) {
+  animation: gentle-earth-drift 28s ease-in-out infinite alternate;
+}
+
+.frogRigWrap {
+  transition: transform 0.35s ease;
+}
+
+.frogRigWrap:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes gentle-earth-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routePath {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .frogRigWrap :global(.turn-earth) {
+    animation: none;
+  }
+
+  .frogRigWrap:hover {
+    transform: none;
+  }
+}

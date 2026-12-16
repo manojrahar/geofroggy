@@ -1,0 +1,28 @@
+.frog { display: block; width: 100%; overflow: hidden; }
+.letter { --cycle: 3.4s; }
+.cover { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .wave { transform-origin: 140px 86px; animation: wave 3s ease-in-out infinite; }
+  .lift { transform-origin: 111px 98px; animation: lift 4s ease-in-out infinite; }
+  .write { transform-origin: 57px 139px; animation: write 4s ease-in-out infinite; }
+  .cover { transform-origin: 128px 148px; animation: closeBook 4s ease-in-out infinite; }
+}
+@keyframes wave {
+  0%, 58%, 100% { transform: rotate(0); }
+  12%, 36% { transform: rotate(-18deg); }
+  24%, 48% { transform: rotate(12deg); }
+}
+@keyframes lift {
+  0%, 16%, 90%, 100% { transform: translateY(24px) scaleY(.77); }
+  36%, 69% { transform: none; }
+}
+@keyframes write {
+  0%, 20%, 40%, 100% { transform: none; }
+  10%, 30%, 50% { transform: rotate(-7deg); }
+  64%, 83% { transform: rotate(-12deg); }
+}
+@keyframes closeBook {
+  0%, 52%, 100% { opacity: 0; transform: skewY(0) scaleX(1); }
+  56%, 94% { opacity: 1; transform: skewY(0) scaleX(1); }
+  72%, 82% { opacity: 1; transform: skewY(17deg) scaleX(-1); }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import Explorer from "@/components/Explorer";
+import OfferFrog from "./OfferFrog";
 
 import React from "react";
 import Image from "next/image";
@@ -79,7 +79,7 @@ export default function WhatWeOffer() {
               }`}
               style={{ transitionDelay: `${idx * 130}ms` }}
             >
-              <Explorer scene={(["listen", "discover", "note"] as const)[idx]} />
+              <OfferFrog index={idx} />
               <SpiralDiaryCard
                 ringCount={8}
                 bodyClassName="pt-11 pb-10 px-7 sm:px-8 flex flex-col items-center text-center h-full"

@@ -1,6 +1,6 @@
 "use client";
 
-import Explorer from "@/components/Explorer";
+import OfferFrog from "./OfferFrog";
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -42,7 +42,7 @@ export default function ReadyToShareBanner() {
         />
       </div>
 
-      <Explorer scene="invitation" className="hidden lg:block" />
+      <OfferFrog index={3} className="hidden lg:block" />
       <div
         className={`relative z-10 py-14 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center transition-all duration-700 ease-out ${
           revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"

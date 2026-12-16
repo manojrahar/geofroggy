@@ -1,3 +1,4 @@
+import FrogCursor from "@/components/FrogCursor";
 import type { Metadata } from "next";
 import { Poppins, Inter, Roboto, Philosopher, Yellowtail, Averia_Serif_Libre } from "next/font/google";
 import "./globals.css";
@@ -89,6 +90,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased min-h-screen w-full overflow-x-hidden flex flex-col bg-white text-[#383838]">
+        <FrogCursor />
         <SoundManager />
         <Navbar />
         <main className="flex-grow w-full min-w-0">{children}</main>

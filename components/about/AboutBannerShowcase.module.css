@@ -1,0 +1,39 @@
+.section {
+  --frog-width: clamp(176px, 18vw, 260px);
+  padding: clamp(24px, 3vw, 48px) clamp(16px, 2.5vw, 48px) clamp(36px, 4vw, 64px);
+  background: radial-gradient(ellipse at center, #e9f2ef, #f7fafe 72%);
+}
+.mascot { position: relative; z-index: 1; width: var(--frog-width); margin: 0 auto calc(var(--frog-width) * -.097); pointer-events: none; }
+.mascot > svg { display: block; width: 100%; }
+.scroll {
+  position: relative;
+  background: linear-gradient(180deg, #dfc292, #fff4d9 8%, #fff9e9 50%, #f6e8c9 94%, #e1c597);
+  border-block: 1px solid #c5a774;
+  box-shadow: 0 13px 24px -17px #755735;
+}
+.scroll::before, .scroll::after {
+  content: ""; position: absolute; top: -5px; bottom: -5px; width: clamp(10px, 1.3vw, 22px);
+  border: 1px solid #bfa476; border-radius: 40% / 3px;
+  background: linear-gradient(90deg, #bd9964, #fdf1cd 43%, #e6cda2 78%, #b3976b);
+}
+.scroll::before { left: -2px; } .scroll::after { right: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .greeting { transform-origin: 113.5px 124px; animation: greet 4.8s ease-in-out infinite; }
+}
+@keyframes greet {
+  0%, 88%, 100% { transform: none; }
+  26% { transform: skewX(-3deg) scaleY(.985); }
+  59% { transform: skewX(3deg) scaleY(1.025); }
+}
+.metrics { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); padding: max(40px, calc(var(--frog-width) * .23)) 2.2% 30px; margin: 0; list-style: none; }
+.metrics li { text-align: center; padding: 0 clamp(8px,1.3vw,24px); }
+.metrics li + li { border-left: 1px solid #ad8e533e; }
+.metrics svg { margin: 0 auto 10px; color: #547b3b; }
+.metrics strong { display: block; color: #175883; font-size: clamp(28px,3vw,48px); line-height: 1.1; }
+.metrics h3 { color: #393322; font-size: clamp(14px,1.2vw,20px); line-height: 1.25; font-weight: 600; margin-top: 8px; text-wrap: balance; }
+.metrics p { color: #625444; font-size: 14px; margin-top: 5px; }
+@media (max-width: 760px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 46px 16px 18px; row-gap: 20px; }
+  .metrics li:nth-child(odd) { border-left: none; }
+  .metrics li:last-child { grid-column: 1 / -1; }
+}

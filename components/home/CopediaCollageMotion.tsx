@@ -94,6 +94,13 @@ export default function CopediaCollageMotion() {
                   />
                 </path>
               ))}
+              <path id="copedia-flight" d="M352 306 Q383 260 438 292" fill="none" stroke="#175883" strokeWidth="1.8" strokeDasharray="3 5" />
+              <g className="motion-reduce:hidden">
+                <path d="M11 0 L-7 -7 L-5 -2 L-10 0 L-5 2 L-7 7Z" fill="#175883" stroke="#fff5dd" strokeWidth="1.2" strokeLinejoin="round" />
+                <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" keyPoints="0;0;1;1" keyTimes="0;.08;.88;1" calcMode="linear">
+                  <mpath href="#copedia-flight" />
+                </animateMotion>
+              </g>
             </g>
           </svg>
         </div>
