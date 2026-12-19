@@ -1,0 +1,99 @@
+.studio {
+  display: grid;
+  grid-template-columns: 28% 35% 1fr;
+  align-items: center;
+  padding-block: 1rem;
+  isolation: isolate;
+}
+.frog {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.frog > span:first-child {
+  display: block;
+  filter: drop-shadow(0 10px 6px #442d1426);
+}
+.frog svg { width: 100%; }
+.snap {
+  display: inline-block;
+  padding: .5rem 1rem;
+  border-radius: 2rem;
+  background: #175883;
+  color: white;
+  font-weight: 600;
+  font-size: clamp(.75rem, 1.2vw, 1rem);
+}
+.frog:hover .snap { background: #426b15; }
+.print {
+  position: relative;
+  padding: 4%;
+  background: #fffef9;
+  box-shadow: 0 12px 32px #1b401526, 0 2px 6px #1b401519;
+  transform: rotate(-5deg);
+  border-radius: 4px;
+}
+.print::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 33%;
+  height: 9%;
+  background: #f3dc9bcc;
+  top: -4%;
+  left: 34%;
+  transform: rotate(8deg);
+}
+.picture { position: relative; aspect-ratio: 1.35; overflow: hidden; }
+.print figcaption {
+  text-align: center;
+  color: #175883;
+  font-size: clamp(.8rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  padding-top: 5%;
+}
+.album { padding-left: 14%; }
+.thumb {
+  position: relative;
+  width: min(6vw, 64px);
+  aspect-ratio: 1;
+  border: 3px solid white;
+  box-shadow: 0 3px 8px #112d1926;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.thumb[aria-pressed=true] { outline: 3px solid #85bb36; }
+@media (max-width: 767px) {
+  .studio { grid-template-columns: 40% 60%; }
+  .album { grid-column: 1 / -1; text-align: center; padding: 2rem 0 0; }
+  .thumb { width: min(14vw, 60px); }
+  .snap { padding-inline: .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio[data-visible=true] .frog :global(.camera-aim) {
+    transform-origin: 209px 292px;
+    animation: aim .95s ease-in-out both;
+  }
+  .studio[data-visible=true] .frog :global(.lens-flash) {
+    animation: shutter .34s .33s ease-out both;
+  }
+  .studio[data-visible=true] .print { animation: develop 1.2s both; }
+  .frog:hover svg { transform: rotate(-4deg); }
+  .frog svg, .thumb { transition: transform .3s; }
+  .thumb:hover { transform: translateY(-5px); }
+}
+@keyframes aim {
+  35%, 50% { transform: rotate(6deg) translateY(4px); }
+  65% { transform: rotate(-2deg); }
+}
+@keyframes shutter {
+  0%, 100% { opacity: 0; }
+  24% { opacity: 1; }
+}
+@keyframes develop {
+  0%, 32% { opacity: 0; transform: translate(-80%, -6%) scale(.12) rotate(18deg); }
+  48% { opacity: 1; filter: brightness(1.6) saturate(.2); }
+  78% { transform: translate(2%, -4%) rotate(-8deg); }
+  100% { transform: rotate(-5deg); }
+}

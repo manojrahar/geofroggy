@@ -1,0 +1,52 @@
+.stage { position: relative; width: 100%; max-width: 740px; margin: auto; }
+.stage svg[viewBox="0 0 1536 1024"] { display:block; width:100%; }
+.photo {
+  position:absolute;
+  width:15%;
+  min-width:42px;
+  translate:-50% -50%;
+  background:white;
+  padding:.65% .65% 1.7%;
+  border-radius:3px;
+  box-shadow:0 5px 13px #17362244;
+  transform-origin:50% -30%;
+  transition:scale .25s, box-shadow .25s;
+}
+.photo img { width:100%; aspect-ratio:1.08; object-fit:cover; object-position:center 30%; }
+.photo::before,.photo::after { content:''; position:absolute; left:49%; background:#fff; width:2px; height:40%; bottom:100%; box-shadow:1px 1px 3px #17362280; }
+.photo::after { width:8%; left:46%; background:#175883; height:19%; bottom:91%; border-radius:2px; }
+.photo:is(:hover,:focus-visible) { z-index:2; scale:1.15; box-shadow:0 0 0 4px #8ac63c,0 8px 20px #17588355; }
+.water { opacity:0 }
+@media(prefers-reduced-motion:no-preference) {
+  .wait { visibility:hidden }
+  .play .pour { transform-origin:1340px 687px; animation:pour 3.7s ease-in-out both }
+  .play .water { animation:water 3.7s ease both }
+  .play .water path { animation:flow .4s linear 10 }
+  .play .grow { animation:grow 2.5s .85s ease-in-out both; transform-origin:480px 930px }
+  .play .flower { animation:bloom .6s both }
+  .play .photo { animation:hang .95s both }
+  .play .photo:focus-visible { animation:none }
+  .play .fly { animation:fly 5s ease-in-out both }
+  .play .wings { animation:flap .32s ease-in-out 25 alternate }
+}
+@keyframes pour { 22%,75% { transform:rotate(-10deg) } }
+@keyframes water { 0%,22%,78%,100% {opacity:0} 26%,74% {opacity:1} }
+@keyframes flow { to { stroke-dashoffset:-66 } }
+@keyframes grow {
+  0% {clip-path:ellipse(12% 4% at 31% 92%); transform:scale(.45)}
+  46% {clip-path:ellipse(28% 46% at 31% 92%); transform:scale(.92)}
+  100% {clip-path:ellipse(67% 105% at 31% 92%); transform:scale(1)}
+}
+@keyframes bloom { from {transform:scale(0)} }
+@keyframes hang { 0% {opacity:0; transform:translateY(-45%) rotate(-12deg)} 53% {opacity:1;transform:rotate(9deg)} 80% {transform:rotate(-4deg)} 100% {transform:rotate(0)} }
+@keyframes fly { 0% {opacity:0;transform:translate(-42px,115px)} 30% {opacity:1;transform:translate(72px,-38px)} 70% {transform:translate(-26px,-95px)} 100% {transform:translate(0,0)} }
+@keyframes flap { to {transform:scaleX(.18)} }
+.sprout { opacity:0; transform-origin:670px 927px; }
+@media(prefers-reduced-motion:no-preference) {
+  .play .sprout { animation:sprout 2.3s ease-out both; }
+}
+@keyframes sprout {
+  0%,34% { opacity:0; transform:scale(.05); }
+  56%,80% { opacity:1; transform:scale(1); }
+  100% { opacity:0; transform:scale(1.08); }
+}

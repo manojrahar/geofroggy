@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { Pause, Play } from "lucide-react";
 import Link from "next/link";
 
 const slides = [
@@ -75,6 +76,12 @@ export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+  }, []);
+
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
@@ -84,11 +91,12 @@ export default function HeroSection() {
   };
 
   useEffect(() => {
+    if (paused) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 3000);
+    }, 6000);
     return () => clearInterval(timer);
-  }, [currentSlide]);
+  }, [currentSlide, paused]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -98,6 +106,7 @@ export default function HeroSection() {
     if (touchStartX.current === null) return;
     const diff = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
     if (Math.abs(diff) > 45) {
+      setPaused(true);
       if (diff > 0) prevSlide();
       else nextSlide();
     }
@@ -107,6 +116,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero-section"
+      data-festival={currentSlide}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="relative min-h-[740px] overflow-hidden flex items-center"
@@ -213,10 +223,10 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Location Caption, 3-Second Progress Countdown & Slide Indicators */}
+        {/* Location Caption, Progress Countdown & Slide Indicators */}
         <div className="relative z-20 mt-2 sm:mt-0 sm:absolute sm:inset-x-0 sm:bottom-5 flex flex-col items-center gap-2 px-4">
           <p
-            key={`loc-${currentSlide}`}
+            aria-live={paused ? "polite" : "off"}
             className="animate-hero-tag font-display text-[13.5px] sm:text-[14.5px] font-medium tracking-wide text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
           >
             {slides[currentSlide].location}
@@ -227,27 +237,32 @@ export default function HeroSection() {
             className="w-44 sm:w-56 h-[3px] rounded-full bg-white/25 overflow-hidden"
           >
             <div
-              key={`bar-${currentSlide}`}
+              key={`bar-${currentSlide}-${paused}`}
               className="h-full w-full rounded-full animate-hero-progress"
               style={{
+                animationDuration: "6s",
+                animationPlayState: paused ? "paused" : "running",
                 background: "linear-gradient(90deg, #8AC63C 0%, #BCEB7A 100%)",
               }}
             />
           </div>
 
-          <div className="flex justify-center gap-2 pt-0.5">
+          <div className="flex items-center sm:gap-1 rounded-full bg-black/55 px-2 text-white backdrop-blur-sm">
+            <button type="button" aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+              onClick={() => setPaused(!paused)} className="grid size-9 place-items-center rounded-full hover:text-[#BCEB7A]">
+              {paused ? <Play size={16} /> : <Pause size={16} />}
+            </button>
             {slides.map((slide, idx) => (
               <button
                 key={slide.id}
                 type="button"
-                onClick={() => setCurrentSlide(idx)}
-                aria-label={`Slide ${idx + 1}: ${slide.location}`}
-                className={`rounded-full transition-all duration-300 border border-white cursor-pointer ${
-                  idx === currentSlide
-                    ? "w-8 h-2.5 bg-white"
-                    : "w-2.5 h-2.5 bg-white/40 hover:bg-white/70"
-                }`}
-              />
+                onClick={() => { setCurrentSlide(idx); setPaused(true); }}
+                aria-label={slide.location}
+                aria-current={idx === currentSlide}
+                className="grid h-10 w-6 place-items-center rounded-full"
+              >
+                <span className={`h-2 rounded-full transition-all ${idx === currentSlide ? "w-5 bg-[#BCEB7A]" : "w-2 bg-white/75"}`} />
+              </button>
             ))}
           </div>
         </div>

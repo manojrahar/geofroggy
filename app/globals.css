@@ -631,10 +631,9 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-  html, body { cursor: var(--frog-cursor, url("/cursors/frog-pointer.svg")) 10 12, auto; }
   a[href], button:enabled, summary, select:enabled, [role="button"], .cursor-pointer,
   input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"]):enabled {
-    cursor: var(--frog-cursor, url("/cursors/frog-pointer.svg")) 10 12, pointer;
+    cursor: pointer;
   }
   input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="url"], [type="tel"], [type="number"]), textarea, [contenteditable="true"] { cursor: text; }
   :is(button, input, select, textarea):disabled { cursor: not-allowed; }

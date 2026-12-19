@@ -1,23 +1,25 @@
 "use client";
 
-import Explorer from "@/components/Explorer";
+import ExplorerRig from "@/components/ExplorerRig";
+import styles from "./PhotoJourney.module.css";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
-import SpiralDiaryCard from "@/components/SpiralDiaryCard";
+import CampfireJournal from "./CampfireJournal";
 import StorytellerGlobe from "./StorytellerGlobe";
 import AboutBannerShowcase from "@/components/about/AboutBannerShowcase";
+import StoryTree from "./StoryTree";
 import { useCountUp, useSectionReveal } from "@/lib/useSectionReveal";
 
 const philosophyCircles = [
-  { src: "/website-images/culture_about_3.png", title: "Shared Gatherings" },
-  { src: "/website-images/around-the-world-2.jpg", title: "Living Heritage" },
-  { src: "/website-images/hero/mardi_gras.png", title: "Vibrant Festivals" },
-  { src: "/website-images/around-the-world-1.jpg", title: "Cultural Expression" },
+  { src: "/website-images/culture_about_3.png", title: "Shared Gatherings", prompt: "What dish brings everyone to your table?" },
+  { src: "/website-images/around-the-world-2.jpg", title: "Living Heritage", prompt: "What skill did someone in your family teach you?" },
+  { src: "/website-images/hero/mardi_gras.png", title: "Vibrant Festivals", prompt: "What sound tells you a celebration has begun?" },
+  { src: "/website-images/around-the-world-1.jpg", title: "Cultural Expression", prompt: "Which local artist captures the spirit of your town?" },
 ];
 
 export default function AboutContent() {
@@ -27,17 +29,9 @@ export default function AboutContent() {
   const vision = useSectionReveal(0.14);
   const banner = useSectionReveal(0.2);
 
-  const [spotlightIdx, setSpotlightIdx] = useState(0);
-  const [hoveredCircle, setHoveredCircle] = useState<number | null>(null);
-  const [circleTilt, setCircleTilt] = useState({ rx: 0, ry: 0 });
-
-  useEffect(() => {
-    if (!phil.revealed || hoveredCircle !== null) return;
-    const timer = setInterval(() => {
-      setSpotlightIdx((prev) => (prev + 1) % philosophyCircles.length);
-    }, 2200);
-    return () => clearInterval(timer);
-  }, [phil.revealed, hoveredCircle]);
+  const [shot, setShot] = useState(0);
+  const selected = shot % philosophyCircles.length;
+  const photo = philosophyCircles[selected];
 
   const explorePeopleCount = useCountUp([5000], explore.revealed)[0];
   return (
@@ -154,7 +148,7 @@ export default function AboutContent() {
               phil.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <Explorer scene="travel" className="explorer-pin hidden xl:block right-0 top-0 !w-[138px]" />
+
             <div className="flex items-center justify-center gap-2 mb-2.5">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[28px] text-secondary">
@@ -185,91 +179,44 @@ export default function AboutContent() {
             </div>
           </div>
 
-          {/* 4 Editorial Cultural Medallions (clean photos at rest; centered bold title over black backdrop on hover) */}
-          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10 mt-14">
-            {philosophyCircles.map((c, i) => {
-              const isHovered = hoveredCircle === i;
-              const isSpotlit = hoveredCircle === null ? spotlightIdx === i : isHovered;
-              return (
-                <div
-                  key={c.title}
-                  className={`flex flex-col items-center justify-center transition-all duration-700 ease-out ${
-                    phil.revealed
-                      ? "opacity-100 translate-y-0 scale-100"
-                      : "opacity-0 translate-y-10 scale-90"
-                  }`}
-                  style={{ transitionDelay: `${i * 120}ms`, perspective: "900px" }}
-                >
-                  <div
-                    onMouseMove={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const x = (e.clientX - rect.left) / rect.width;
-                      const y = (e.clientY - rect.top) / rect.height;
-                      setHoveredCircle(i);
-                      setCircleTilt({
-                        rx: (0.5 - y) * 12,
-                        ry: (x - 0.5) * 12,
-                      });
-                    }}
-                    onMouseLeave={() => {
-                      setHoveredCircle(null);
-                      setCircleTilt({ rx: 0, ry: 0 });
-                    }}
-                    className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full overflow-hidden transition-all duration-500 ease-out cursor-pointer"
-                    style={{
-                      borderWidth: "4px",
-                      borderStyle: "solid",
-                      borderColor: isSpotlit ? "#8AC63C" : "rgba(255, 255, 255, 0.95)",
-                      boxShadow: isSpotlit
-                        ? "0 22px 44px -8px rgba(138, 198, 60, 0.35), 0 14px 26px -6px rgba(0, 0, 0, 0.26)"
-                        : "0 12px 28px -6px rgba(0, 0, 0, 0.18)",
-                      transform: isHovered
-                        ? `rotateX(${circleTilt.rx.toFixed(2)}deg) rotateY(${circleTilt.ry.toFixed(2)}deg) translateY(-10px) scale(1.03)`
-                        : isSpotlit
-                        ? "translateY(-8px) scale(1.02)"
-                        : "translateY(0px) scale(1)",
-                    }}
+          <div className={styles.studio} data-visible={phil.revealed}>
+            <button
+              type="button"
+              className={styles.frog}
+              onClick={() => setShot(shot + 1)}
+              aria-label="Take the next photo with GeoFroggy"
+            >
+              <span key={shot} aria-hidden="true"><ExplorerRig pose={2} /></span>
+              <span className={styles.snap}>Snap a photo</span>
+            </button>
+            <figure key={shot} className={styles.print}>
+              <div className={styles.picture}>
+                <Image src={photo.src} alt={photo.title} fill sizes="(max-width: 700px) 55vw, 350px" className="object-cover" />
+              </div>
+              <figcaption className="font-display">{photo.title}</figcaption>
+            </figure>
+            <div className={styles.album}>
+              <div className="flex gap-3 justify-center md:justify-start">
+                {philosophyCircles.map((item, i) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    aria-label={item.title}
+                    aria-pressed={i === selected}
+                    onClick={() => setShot(shot - selected + philosophyCircles.length + i)}
+                    className={styles.thumb}
                   >
-                    <Image
-                      src={c.src}
-                      alt={c.title}
-                      fill
-                      className={`object-cover transition-all duration-300 ease-out ${
-                        isHovered ? "scale-105 brightness-[0.65] saturate-[0.82]" : "scale-100 brightness-100"
-                      }`}
-                    />
-
-                    {/* Dark black backdrop overlay on hover so photo steps back and centered title pops */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out"
-                      style={{
-                        opacity: isHovered ? 1 : 0,
-                        background:
-                          "radial-gradient(circle at center, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.52) 100%)",
-                      }}
-                    />
-
-                    {/* Centered bold heading with deep black shadow (strictly visible on hover) */}
-                    <div
-                      className={`pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center transition-all duration-300 ease-out ${
-                        isHovered ? "opacity-100 scale-100" : "opacity-0 scale-95"
-                      }`}
-                    >
-                      <span
-                        className="font-display font-bold text-[17px] sm:text-[19px] leading-snug text-white tracking-wide"
-                        style={{
-                          textShadow:
-                            "0 2px 10px rgba(0, 0, 0, 0.95), 0 4px 22px rgba(0, 0, 0, 0.85)",
-                        }}
-                      >
-                        {c.title}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+                    <Image src={item.src} alt="" fill sizes="64px" className="object-cover" />
+                  </button>
+                ))}
+              </div>
+              <p aria-live="polite" className="mt-5 font-display font-semibold text-xl text-[#175883]">
+                {photo.prompt}
+              </p>
+              <Link href="/submit-story" className="inline-block mt-4 font-semibold text-[#43731b] underline underline-offset-4">
+                Share your story →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -397,16 +344,7 @@ export default function AboutContent() {
             </div>
           </div>
 
-          {/* Featured Quote Card: Straight Top-Spiral Diary Page (equally rounded, stationary) */}
-          <div
-            className={`max-w-[920px] mx-auto mt-16 transition-all duration-700 delay-150 ${
-              vision.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            <SpiralDiaryCard
-              ringCount={14}
-              bodyClassName="pt-11 sm:pt-12 pb-9 sm:pb-11 px-7 sm:px-14"
-            >
+          <CampfireJournal>
               <div className="flex items-start gap-5">
                 <svg
                   aria-hidden="true"
@@ -425,10 +363,11 @@ export default function AboutContent() {
                   </p>
                 </div>
               </div>
-            </SpiralDiaryCard>
-          </div>
+          </CampfireJournal>
         </div>
       </section>
+
+      <StoryTree />
 
       {/* 6. Join Our Global Movement Banner (static uncorrupted bg_global_movement.png + centered text scrim, no hover zoom or pointer glow) */}
       <section ref={banner.ref} className="bg-white py-20 lg:py-24 px-6 sm:px-10 lg:px-12">

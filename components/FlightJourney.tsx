@@ -75,15 +75,62 @@ function drawWavingHeroFrog(
   feetY: number,
   charH: number,
   time: number,
+  elapsed: number,
 ) {
-  const drawW = (charH * heroWaveImg.width) / heroWaveImg.height;
-  const sway = Math.sin(time * 0.005) * 0.035;
-  const bounceY = Math.abs(Math.sin(time * 0.0025)) * 3;
+  // Artwork coordinates in the waving pose. Overlap the wrist inside the palm.
+  const scale = charH / 330;
+  const progress = clamp(elapsed / 680);
+  const hop = 4 * progress * (1 - progress);
+  const wave = Math.sin(elapsed * 0.014) * (elapsed < 1850 ? 0.29 * Math.sin(Math.PI * elapsed / 1850) : 0);
+  ctx.save();
+  ctx.translate(feetX, feetY - hop * charH * 0.28);
+  ctx.rotate(Math.sin(time * 0.003) * 0.023 - hop * 0.09);
+  ctx.scale(scale, scale);
+  ctx.translate(-108, -330);
 
   ctx.save();
-  ctx.translate(feetX, feetY - bounceY);
-  ctx.rotate(sway);
-  ctx.drawImage(heroWaveImg, -drawW / 2, -charH, drawW, charH);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(216, 0);
+  ctx.lineTo(216, 65);
+  ctx.lineTo(161, 65);
+  ctx.lineTo(154, 110);
+  ctx.quadraticCurveTo(185, 101, 182, 130);
+  ctx.lineTo(216, 147);
+  ctx.lineTo(216, 330);
+  ctx.lineTo(0, 330);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(heroWaveImg, 0, 0, 216, 330);
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(173, 116);
+  ctx.rotate(wave);
+  ctx.translate(-173, -116);
+  ctx.beginPath();
+  ctx.moveTo(162, 63);
+  ctx.lineTo(216, 63);
+  ctx.lineTo(216, 127);
+  ctx.lineTo(177, 126);
+  ctx.quadraticCurveTo(157, 129, 161, 105);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(heroWaveImg, 0, 0, 216, 330);
+  ctx.restore();
+
+  if (elapsed < 1500) {
+    ctx.strokeStyle = "#d5ff80";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.globalAlpha = Math.sin(Math.PI * elapsed / 1500);
+    for (const x of [174, 192, 210]) {
+      ctx.beginPath();
+      ctx.moveTo(x, 59);
+      ctx.lineTo(x + (x - 184) * 0.42, 46 - 9 * hop);
+      ctx.stroke();
+    }
+  }
   ctx.restore();
 }
 
@@ -192,6 +239,8 @@ export default function FlightJourney() {
     const flightTakeoffEnd = isHome ? 940 : 0;
     let disposed = false;
     let journeyReady = false;
+    let lastFestival: string | undefined;
+    let greetingStart = 0;
     let heroWaveReady = false;
     let rafId = 0;
     let width = 0;
@@ -416,9 +465,13 @@ export default function FlightJourney() {
 
       if (isHome && storyScroll < flightTakeoffEnd) {
         // --- HOMEPAGE OPENING STORY: Wave (No Bag) -> Pick Up Bag -> Walk Down -> Sit -> Takeoff ---
-        const charH = mobile ? 96 : tablet ? 128 : clamp(width * 0.11, 138, 168);
-        const heroFrogX = mobile ? width - 54 : Math.min(width - 92, width * 0.89);
-        const heroFrogY = heroBottomDocY - (mobile ? 12 : 16);
+        const walkingHeight = mobile ? 96 : tablet ? 128 : clamp(width * 0.11, 138, 168);
+        const charH = mix(mobile ? 112 : tablet ? 140 : clamp(width * 0.16, 184, 244), walkingHeight, ease(storyScroll / 180));
+        const heroFrogX = mobile ? width - 54 : tablet ? width - 66 : Math.min(width - 92, width * 0.89);
+        // Clear the fixed footer badge during the greeting, then return to the runway.
+        const ground = heroBottomDocY - (mobile ? 12 : 16);
+        const clearance = clamp(ground - (height - 82), 0, mobile ? 54 : 82);
+        const heroFrogY = ground - clearance * (1 - ease(storyScroll / 205));
 
         const bagRestX = heroFrogX - (mobile ? 88 : tablet ? 140 : 178);
         const bagRestY = heroBottomDocY - (mobile ? 10 : 14);
@@ -530,8 +583,12 @@ export default function FlightJourney() {
             walkFacingLeft = true;
             const frogVpY = heroFrogY - window.scrollY;
             if (frogVpY > -160 && frogVpY < height + 160) {
+              if (lastFestival !== heroEl?.dataset.festival) {
+                lastFestival = heroEl?.dataset.festival;
+                greetingStart = now;
+              }
               drawShadow(ctx, heroFrogX, frogVpY + 4, charH * 0.34, 0.34);
-              drawWavingHeroFrog(ctx, heroWaveImg, heroFrogX, frogVpY, charH, now);
+              drawWavingHeroFrog(ctx, heroWaveImg, heroFrogX, frogVpY, charH, now, now - greetingStart);
             }
           } else {
             let frogX = heroFrogX;

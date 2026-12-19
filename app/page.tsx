@@ -1,3 +1,6 @@
+import CulturalGlobe from "@/components/home/CulturalGlobe";
+import StorySuitcase from "@/components/home/StorySuitcase";
+import FlightJourney from "@/components/FlightJourney";
 import HeroSection from "@/components/home/HeroSection";
 import StoriesBeyondBorders from "@/components/home/StoriesBeyondBorders";
 import WhatWeOffer from "@/components/home/WhatWeOffer";
@@ -15,6 +18,7 @@ export default function HomePage() {
 
       {/* 2. Stories Beyond Borders narrative & photo gallery */}
       <StoriesBeyondBorders />
+      <StorySuitcase />
 
       {/* 3. What We Offer 3 leaf-bordered cards */}
       <WhatWeOffer />
@@ -24,6 +28,7 @@ export default function HomePage() {
 
       {/* 5. Around the World This Week 3 event cards */}
       <AroundTheWorldSection />
+      <CulturalGlobe />
 
       {/* 6. Get Involved with Geofroggy 4 pathways & celebration photo */}
       <GetInvolvedSection />
@@ -33,6 +38,7 @@ export default function HomePage() {
 
       {/* 8. Ready to Share Your World CTA banner */}
       <ReadyToShareBanner />
+      <FlightJourney />
     </div>
   );
 }

@@ -1,0 +1,67 @@
+.hop {
+  grid-row:1;
+  position:relative;
+  width:min(100%, 288px);
+  aspect-ratio:617/596;
+  border-radius:45% 45% 12% 12%;
+  container-type:inline-size;
+  color:#175883;
+}
+@media(min-width:1024px){.hop{grid-column:2}}
+.hop:focus-visible {outline:3px solid white;outline-offset:6px}
+.actor {
+  position:absolute;
+  inset:0;
+  filter:drop-shadow(0 7px 6px #05284455);
+  transform-origin:50% 84%;
+}
+.actor svg {display:block;width:100%}
+.nod {transform-origin:309px 318px}
+.label {
+  position:absolute;
+  inset:65% 10% 10%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2cqw;
+  font-size:8cqw;
+  font-weight:700;
+}
+.label svg {width:9cqw;height:9cqw}
+.hop:is(:hover,:focus-visible) .label {color:#427314}
+@media(prefers-reduced-motion:no-preference) {
+  .visible .actor {animation:arrive .85s ease-out, lift 5s .85s infinite}
+  .visible .nod {animation:tip 5s ease-in-out infinite}
+  .visible .label svg {animation:point 2.5s ease-in-out infinite}
+  .hop:is(:hover,:focus-visible) .nod {animation:hello 1.6s ease-in-out infinite}
+  .hop[data-jumping=true] .actor {animation:launch .94s ease-in-out both}
+}
+@keyframes arrive {
+  from {transform:translateY(24%) rotate(-7deg);opacity:0}
+  60% {transform:translateY(-4%) rotate(2deg);opacity:1}
+}
+@keyframes lift {
+  24%,70% {transform:translateY(2%)}
+  46% {transform:translateY(-2%) rotate(-1.5deg)}
+}
+@keyframes tip {
+  15%,32% {transform:rotate(-8deg)}
+  43% {transform:translateY(9px) scaleY(.96)}
+  58%,74% {transform:rotate(6deg)}
+}
+@keyframes hello {
+  24% {transform:rotate(-10deg)}
+  43%,73% {transform:rotate(-5deg) scaleY(.91)}
+  58% {transform:rotate(-6deg)}
+}
+@keyframes point {
+  15%,42% {transform:translateY(-24%)}
+  30%,55% {transform:none}
+}
+@keyframes launch {
+  17% {transform:translateY(6%) scale(1.05,.87)}
+  42% {transform:translateY(-8%) scale(.98,1.04) rotate(-4deg)}
+  64% {transform:translateY(-115%) rotate(4deg);opacity:0}
+  65% {transform:translateY(10%);opacity:0}
+  100% {transform:none;opacity:1}
+}

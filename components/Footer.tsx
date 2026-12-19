@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import FooterHop from "./FooterHop";
 import { Check, LoaderCircle } from "lucide-react";
 
 // Social Icons matching the live site
@@ -107,28 +108,29 @@ export default function Footer() {
       />
 
       <div className="relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
           
           {/* Top row: Big Logo + Newsletter Postcard box */}
-          <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 mb-10 lg:mb-14">
-            <div className="shrink-0">
+          <div className="grid justify-items-center items-center lg:grid-cols-[1fr_28%_1fr] gap-y-7 mb-10 lg:mb-14">
+            <div className="lg:justify-self-start">
               <Image
                 src="/website-images/footer-logo.png"
                 alt="GeoFroggy — Got Culture"
                 width={220}
                 height={160}
-                className="w-auto h-[140px] lg:h-[160px]"
+                className="w-auto max-h-[140px] lg:max-h-[160px] object-contain"
                 priority={false}
               />
             </div>
-            <div className="relative w-full max-w-[504px] aspect-[504/138]">
+            <FooterHop />
+            <div className="relative w-full max-w-[504px] aspect-[504/138] lg:justify-self-end">
               <Image
                 src="/website-images/footer_newsletter_outline.png"
                 alt=""
                 fill
                 className="object-contain"
               />
-              <div className="relative h-full flex flex-col justify-center px-5 sm:px-12 py-5 sm:py-6">
+              <div className="relative h-full flex flex-col justify-center px-5 sm:px-12 lg:px-7 py-5 sm:py-6 lg:py-3">
                 <h4 className="font-display font-semibold text-[18px] sm:text-[22px] text-white mb-2">
                   Newsletter:
                 </h4>

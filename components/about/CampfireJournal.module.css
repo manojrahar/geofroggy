@@ -1,0 +1,57 @@
+.camp { display:grid; grid-template-columns:56% 44%; align-items:center; scroll-margin-top:110px; }
+.scene {position:relative; isolation:isolate; padding:42px 2% 10px; }
+.sky {position:absolute; inset:0 -5% 13% 0; border-radius:48% 48% 28% 28%; background:linear-gradient(#175883,#8bc3df 55%,#fff); z-index:-1; overflow:hidden; transition:background-color .75s;}
+.sky::before {content:""; position:absolute; inset:0; background:linear-gradient(#0b2844,#175883); opacity:0; transition:opacity .7s}
+.camp[data-night=true] .sky::before {opacity:1}
+.sky i {position:absolute; width:3px; height:3px; border-radius:50%; background:white; box-shadow:0 0 6px white; opacity:.25}
+.stars {position:absolute;top:6%;left:32%;width:23%;pointer-events:none;overflow:visible;filter:drop-shadow(0 1px 2px #082037) drop-shadow(0 0 3px #89d5ff)}
+.art {position:relative; display:block; width:100%; pointer-events:none;filter:drop-shadow(0 9px 7px #173d5426)}
+.leaf,.meteor,.ember {opacity:0}
+.tools,.navigation {display:flex; align-items:center; justify-content:center; gap:10px; color:#175883; font-weight:600; font-size:14px}
+.tools {margin-top:16px}
+.camp button {cursor:pointer}
+.tools button,.navigation button {border:1px solid #17588344; border-radius:24px; min-width:42px; min-height:42px; background:white; align-items:center; justify-content:center; gap:8px}
+.tools button:first-child,.navigation button {display:inline-flex}
+.tools button:first-child {padding-inline:16px}
+.tools button:last-child svg {margin:auto}
+.tools button:hover,.navigation button:hover {background:#175883;color:white}
+.lantern {position:absolute; left:20%; top:52%; width:11%; height:20%; min-width:44px; border-radius:50%}
+.lantern:hover,.lantern:focus-visible {box-shadow:0 0 20px #ffe18a}
+.journal {position:relative; z-index:1}
+.navigation {justify-content:space-between; gap:4px; border-top:1px dashed #17588340;padding-top:14px}
+.pages {perspective:900px;min-height:240px}
+.reader {transform-origin:1130px 402px}
+.heat {transform-origin:641px 749px}
+.leaf {transform-origin:1033px 524px}
+@media(max-width:900px){
+  .camp {grid-template-columns:1fr;max-width:560px;gap:16px;margin:auto}
+  .sky {right:0}
+  .scene {padding-top:28px}
+  .pages {min-height:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .reader {animation:read 5s ease-in-out infinite}
+  .heat {animation:flicker .54s ease-in-out infinite alternate}
+  .lamp {animation:shine 2s ease-in-out infinite alternate}
+  .ember {animation:rise 3s linear infinite}
+  .firefly {animation:float 5.7s ease-in-out infinite alternate}
+  .leaf {animation:flip .95s ease-in-out both}
+  .page {animation:open .55s ease-out; transform-origin:top}
+  .camp[data-night=true] .sky i {animation:shine 1.3s ease-in-out infinite alternate}
+  .camp[data-night=true] .meteor {position:absolute; top:3%;right:22%;width:18%; height:2px; background:linear-gradient(90deg,white,transparent);animation:shoot 5s infinite}
+  .stars polyline {stroke-dasharray:1;animation:trace 1.15s ease-in-out backwards}
+  .stars path {animation:ignite .38s ease-out backwards}
+  .camp[data-paused=true] .leaf {animation:none}
+  .camp[data-paused=true] .scene * {animation-play-state:paused!important}
+  .camp[data-paused=true] .stars * {animation:none}
+}
+@keyframes read {35%,60%{transform:translateY(7px) rotate(-4deg)} 80%{transform:rotate(1deg)}}
+@keyframes flicker {0%{opacity:.38;transform:skewX(6deg) scaleY(.84)} 65%{opacity:.8;transform:skewX(-4deg) scaleY(1.17)} 100%{opacity:.52}}
+@keyframes rise {15%{opacity:1} 58%{transform:translate(-23px,-143px)} 100%{transform:translate(33px,-254px);opacity:0}}
+@keyframes float {0%{opacity:.2;transform:translate(-30px,36px)} 50%{opacity:1;transform:translate(40px,-32px)} 100%{opacity:.38;transform:translate(6px,-86px)}}
+@keyframes shine {from{opacity:.2}to{opacity:1}}
+@keyframes shoot {0%{transform:rotate(-24deg)} 8%{opacity:1} 24%,100%{opacity:0;transform:translate(-210%,4900%) rotate(-24deg)}}
+@keyframes flip {0%{transform:scale(1,.12)} 25%{opacity:1} 50%{transform:scale(.07,1.15)} 75%{opacity:1} 100%{opacity:0;transform:scale(-.92,.4)}}
+@keyframes open {from{opacity:0;transform:rotateX(-25deg)}}
+@keyframes trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ignite {from{opacity:0}65%{filter:drop-shadow(0 0 4px white)}}
