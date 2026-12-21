@@ -2,23 +2,68 @@
 .letter { --cycle: 3.4s; }
 .cover { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .wave { transform-origin: 140px 86px; animation: wave 3s ease-in-out infinite; }
-  .lift { transform-origin: 111px 98px; animation: lift 4s ease-in-out infinite; }
-  .write { transform-origin: 57px 139px; animation: write 4s ease-in-out infinite; }
+  .sway { transform-origin: 104px 141px; animation: sway 3s ease-in-out infinite; }
+  .shoulder { transform-origin: 128px 91px; animation: greet 3s ease-in-out infinite; }
+  .elbow { transform-origin: 142px 87px; animation: swing 3s ease-in-out infinite; }
+  .wave { transform-origin: 155px 71px; animation: wave 3s ease-in-out infinite; }
+  .lean, .chin, .lift, .leftSleeve, .rightSleeve, .leftArm, .rightArm {
+    animation: reach 4s ease-in-out infinite;
+  }
+  .lean { animation-name: balance; transform-origin: 210px 270px; --rest: translateY(4px) rotate(4deg); }
+  .chin { transform-origin: 210px 173px; --rest: translateY(-5px) rotate(-7deg); }
+  .lift { --rest: translateY(47px); }
+  .leftSleeve { transform-origin: 183px 182px; --rest: translateY(9px) rotate(-48deg); }
+  .rightSleeve { transform-origin: 258px 184px; --rest: translateY(9px) rotate(55deg); }
+  .leftArm { transform-origin: 151px 129px; --rest: rotate(-15deg); }
+  .rightArm { transform-origin: 308px 129px; --rest: rotate(16deg); }
+  .reader { transform-origin: 102px 153px; animation: nod 4s ease-in-out infinite; }
+  .writingShoulder { transform-origin: 72px 112px; animation: guide 4s ease-in-out infinite; }
+  .write { transform-origin: 63px 140px; animation: write 4s ease-in-out infinite; }
   .cover { transform-origin: 128px 148px; animation: closeBook 4s ease-in-out infinite; }
+}
+@keyframes sway {
+  0%, 75%, 100% { transform: none; }
+  14%, 40% { transform: rotate(-4deg); }
+  27%, 55% { transform: rotate(2deg); }
+}
+@keyframes greet {
+  0%, 68%, 100% { transform: rotate(13deg); }
+  12%, 36% { transform: rotate(-6deg); }
+  25%, 49% { transform: rotate(3deg); }
+}
+@keyframes swing {
+  0%, 67%, 100% { transform: rotate(12deg); }
+  11%, 35% { transform: rotate(-4deg); }
+  23%, 47% { transform: rotate(9deg); }
 }
 @keyframes wave {
   0%, 58%, 100% { transform: rotate(0); }
-  12%, 36% { transform: rotate(-18deg); }
+  12%, 36% { transform: rotate(-14deg); }
   24%, 48% { transform: rotate(12deg); }
 }
-@keyframes lift {
-  0%, 16%, 90%, 100% { transform: translateY(24px) scaleY(.77); }
+@keyframes balance {
+  0%, 13%, 92%, 100% { transform: var(--rest); }
+  35%, 67% { transform: none; }
+  51% { transform: rotate(-2deg) translateY(-2px); }
+}
+@keyframes reach {
+  0%, 16%, 90%, 100% { transform: var(--rest); }
   36%, 69% { transform: none; }
+}
+@keyframes nod {
+  0%, 100% { transform: none; }
+  23% { transform: rotate(2deg) translateY(1px); }
+  49% { transform: rotate(4deg) translateY(2px); }
+  70%, 82% { transform: rotate(-2deg) translateY(-1px); }
+}
+@keyframes guide {
+  0%, 100% { transform: rotate(3deg); }
+  48% { transform: rotate(-5deg); }
+  65%, 82% { transform: rotate(4deg); }
 }
 @keyframes write {
   0%, 20%, 40%, 100% { transform: none; }
-  10%, 30%, 50% { transform: rotate(-7deg); }
+  10%, 30%, 50% { transform: rotate(-4deg); }
   64%, 83% { transform: rotate(-12deg); }
 }
 @keyframes closeBook {
