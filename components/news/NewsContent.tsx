@@ -3,8 +3,8 @@
 import Explorer from "../Explorer";
 import NewsHopGrid, { NewsPeek } from "./NewsHopGrid";
 import NewsLetterFrog from "./NewsLetterFrog";
-import padStyles from "./LilyPadCard.module.css";
-import LilyPadCard from "./LilyPadCard";
+import notebookStyles from "./FieldNotebook.module.css";
+import FieldNotebook from "./FieldNotebook";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -74,6 +74,18 @@ const buzzingStories = [
   {
     badge: "Community Movement",
     hashtag: "#MigrationDiaries",
+    letter: {
+      name: "Leila Benali",
+      location: "Marseille, France",
+      paragraphs: [
+        "Dear Mama,",
+        "This morning I found the little blue notebook you packed when we left Oran. On the first page, in your handwriting, is the address of our apartment in Marseille. Underneath it, in mine, are the directions to the bakery.",
+        "I remember how you let me lead the way that first Saturday. I was eight. We turned left at the pharmacy, crossed the square and followed the smell of warm bread. I got us lost twice. You bought me a pastry anyway.",
+        "Yesterday I took my daughter along the same route. The pharmacy is a flower shop now, but the baker still wraps the bread in brown paper. On the way home she asked if she could draw the map.",
+        "I left the next page blank for her.",
+        "With love,",
+      ],
+    },
     title: "Migration Diaries Series Goes Global",
     description:
       "Over 40 contributors from 18 nations contributed personal letters documenting generational family migrations, tracing the paths that shaped modern cultural crossroads.",
@@ -187,6 +199,7 @@ const ambassadorMetrics = [
 
 export default function NewsContent() {
   const submitStory = React.useRef<HTMLAnchorElement>(null);
+  const migrationButton = React.useRef<HTMLButtonElement>(null);
   const [expandedStories, setExpandedStories] = useState<Record<string, boolean>>({});
 
   return (
@@ -310,54 +323,84 @@ export default function NewsContent() {
                 : story.description;
 
               return (
-                <LilyPadCard key={story.title}>
-                  <div className={padStyles.featuredStory}>
-                    <div className={padStyles.storyPhoto}>
-                      <Image src={story.image} alt={story.alt} fill className="object-cover"
-                        sizes="(min-width: 768px) 320px, 60vw" />
-                    </div>
-                    <div className="flex flex-col">
-                      <div className="mb-2">
-                        <span className="inline-block w-fit max-w-full font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] px-3 py-1 rounded-full  shadow-sm">
-                          {story.badge}
-                        </span>
-                      </div>
-                      <p className="font-display text-[12.5px] font-semibold text-primary tracking-wide mb-0.5">
-                        {story.hashtag}
-                      </p>
-                      <h3 className="mb-2 font-display text-[18.5px] sm:text-[19px] font-semibold leading-snug text-[#383838] group-hover:text-primary transition-colors">
-                        {story.title}
+                <FieldNotebook key={story.title} expanded={isExpanded}>
+                  {story.letter && isExpanded ? (
+                    <section className={notebookStyles.letter} aria-label="Migration Diaries">
+                      <button
+                        type="button"
+                        className="font-semibold text-primary underline underline-offset-4"
+                        onClick={() => {
+                          setExpandedStories(prev => ({ ...prev, [story.title]: false }));
+                          requestAnimationFrame(() => migrationButton.current?.focus());
+                        }}
+                      >
+                        ← Back to story
+                      </button>
+                      <p className="mt-5 text-sm text-[#675b45]">Migration Diaries · Fictional sample</p>
+                      <h3
+                        tabIndex={-1}
+                        ref={heading => heading?.focus()}
+                        className="font-display text-2xl font-semibold text-primary"
+                      >
+                        {story.letter.name}
                       </h3>
-                      <p className="mb-3 font-prose text-[13.5px] leading-[20.5px] text-[#383838] flex-1">
-                        {isExpanded || !isLong ? story.description : `${previewText}... `}
-                        {isLong && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedStories((prev) => ({
-                                ...prev,
-                                [story.title]: !isExpanded,
-                              }))
-                            }
-                            className="inline font-display font-semibold text-primary hover:text-[#476b18] underline underline-offset-2 ml-1 cursor-pointer"
-                          >
-                            {isExpanded ? "Show less" : "Read more"}
-                          </button>
-                        )}
-                      </p>
-                      <div className="pt-2.5 border-t border-white/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] font-prose text-[#52594d]">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Eye className="w-4 h-4 text-primary shrink-0" />
-                          {story.views}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <MessageSquare className="w-4 h-4 text-secondary shrink-0" />
-                          {story.comments}
-                        </span>
+                      <p className="text-sm text-[#675b45]">{story.letter.location}</p>
+                      <div className="mt-5 space-y-3 font-prose text-base leading-7">
+                        {story.letter.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                      </div>
+                      <p className="font-script text-3xl text-primary mt-1">{story.letter.name}</p>
+                    </section>
+                  ) : (
+                    <div className={notebookStyles.featuredStory}>
+                      <div className={notebookStyles.storyPhoto}>
+                        <Image src={story.image} alt={story.alt} fill className="object-cover"
+                          sizes="(min-width: 1200px) 480px, (min-width: 768px) 42vw, 85vw" />
+                      </div>
+                      <div className="flex flex-col">
+                        <div className="mb-2">
+                          <span className="inline-block w-fit max-w-full font-display text-[12.5px] xl:text-[13px] font-bold text-white bg-gradient-to-b from-[#6FA523] to-[#4E7E0F] px-3 py-1 rounded-full  shadow-sm">
+                            {story.badge}
+                          </span>
+                        </div>
+                        <p className="font-display text-[12.5px] font-semibold text-primary tracking-wide mb-0.5">
+                          {story.hashtag}
+                        </p>
+                        <h3 className="mb-2 font-display text-[18.5px] sm:text-[19px] font-semibold leading-snug text-[#383838] group-hover:text-primary transition-colors">
+                          {story.title}
+                        </h3>
+                        <p className="mb-3 font-prose text-[13.5px] leading-[20.5px] text-[#383838] flex-1">
+                          {isExpanded || !isLong ? story.description : `${previewText}... `}
+                          {isLong && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedStories((prev) => ({
+                                  ...prev,
+                                  [story.title]: !isExpanded,
+                                }))
+                              }
+                              ref={story.letter ? migrationButton : undefined}
+                              aria-expanded={isExpanded}
+                              className="inline font-display font-semibold text-primary hover:text-[#476b18] underline underline-offset-2 ml-1 cursor-pointer"
+                            >
+                              {isExpanded ? "Show less" : "Read more"}
+                            </button>
+                          )}
+                        </p>
+                        <div className="pt-2.5 border-t border-[#c7b894] flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] font-prose text-[#52594d]">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Eye className="w-4 h-4 text-primary shrink-0" />
+                            {story.views}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <MessageSquare className="w-4 h-4 text-secondary shrink-0" />
+                            {story.comments}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </LilyPadCard>
+                  )}
+                </FieldNotebook>
               );
             })}
           </div>
@@ -367,7 +410,7 @@ export default function NewsContent() {
             {communityHighlights.map((item) => {
               const IconComp = item.Icon;
               return (
-                <LilyPadCard key={item.eyebrow}>
+                <FieldNotebook key={item.eyebrow}>
                   <div className="flex flex-col">
                     <div className={`inline-flex items-center gap-2 font-display text-[14px] font-semibold mb-3 text-primary`}>
                       <IconComp className="w-4 h-4" />
@@ -399,7 +442,7 @@ export default function NewsContent() {
                       </>
                     )}
                   </div>
-                </LilyPadCard>
+                </FieldNotebook>
               );
             })}
           </div>

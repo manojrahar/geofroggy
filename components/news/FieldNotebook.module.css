@@ -1,0 +1,116 @@
+@property --fold-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 23px;
+}
+
+.notebook {
+  display: grid;
+  min-width: 0;
+  --fold-size: 23px;
+  filter: drop-shadow(0 2px 1px #533b1920) drop-shadow(0 7px 8px #533b191c);
+}
+
+.page {
+  position: relative;
+  min-width: 0;
+  padding: 26px 24px 52px 42px;
+  border: 1px solid #d9c8a7;
+  border-radius: 5px 9px 4px 5px;
+  background:
+    linear-gradient(90deg, transparent 29px, #c98f7866 29px 30px, transparent 30px),
+    linear-gradient(105deg, #eadfc5, #fffdf4 12%, #faf4e3);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - var(--fold-size)),
+    calc(100% - var(--fold-size)) 100%, 0 100%
+  );
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 9px auto 9px 7px;
+  width: 16px;
+  background:
+    radial-gradient(circle at center, #907e61 0 2px, #cbb99b 3px, transparent 4px) center top / 16px 26px,
+    linear-gradient(90deg, transparent 2px, #77836e 3px, #cacbb8 5px, #67745f 7px, transparent 8px) center top / 16px 26px;
+  mask: repeating-linear-gradient(transparent 0 10px, black 10px 16px, transparent 16px 26px);
+}
+
+.featuredStory {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.storyPhoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.5;
+  overflow: hidden;
+  border: 5px solid white;
+  border-radius: 3px;
+  box-shadow: 0 2px 5px #45331738;
+}
+
+.stamp {
+  position: absolute;
+  right: 49px;
+  bottom: 10px;
+  width: 37px;
+  height: 37px;
+  border: 3px double currentColor;
+  border-radius: 50%;
+  color: #48734a;
+  opacity: .82;
+  transform: rotate(18deg);
+  display: grid;
+  place-items: center;
+}
+
+.print {
+  width: 23px;
+  height: 23px;
+  background: currentColor;
+  clip-path: polygon(48% 100%, 35% 91%, 32% 75%, 15% 65%, 0 55%, 5% 43%, 17% 45%, 22% 54%, 33% 55%, 23% 30%, 16% 22%, 18% 12%, 28% 10%, 35% 17%, 34% 27%, 45% 44%, 45% 15%, 41% 8%, 47% 0, 56% 0, 62% 8%, 56% 16%, 56% 44%, 68% 27%, 67% 16%, 76% 10%, 85% 17%, 85% 25%, 77% 31%, 67% 57%, 83% 48%, 92% 48%, 100% 57%, 93% 66%, 82% 66%, 66% 78%, 61% 93%);
+}
+
+.corner {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: var(--fold-size);
+  height: var(--fold-size);
+  pointer-events: none;
+  filter: drop-shadow(-2px -2px 2px #6f502c33);
+}
+
+.corner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fdf9ed 0%, #fffdf6 23%, #e7d9bd 43%, #cdbb97 50%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  border-top-left-radius: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    transform-origin: left center;
+    animation: openLetter .55s ease-out;
+  }
+
+  @keyframes openLetter {
+    from { transform: perspective(1000px) rotateY(55deg); opacity: 0; }
+    to { transform: perspective(1000px) rotateY(0); opacity: 1; }
+  }
+
+  .notebook[data-expanded="true"] {
+    animation: turn .65s ease-in-out;
+  }
+
+  @keyframes turn {
+    45% { --fold-size: 37px; }
+  }
+}
