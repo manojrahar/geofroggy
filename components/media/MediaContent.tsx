@@ -1,6 +1,5 @@
 "use client";
 
-import Explorer from "@/components/Explorer";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -148,7 +147,6 @@ export default function MediaContent() {
               assetsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <Explorer scene="outreach" className="explorer-pin hidden xl:block right-0 top-0 !w-[130px]" />
             <div className="flex items-center justify-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">
@@ -465,7 +463,6 @@ export default function MediaContent() {
               gallerySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <Explorer scene="gallery" className="explorer-pin hidden xl:block right-0 bottom-0 !w-[136px]" />
             <div className="flex items-center justify-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">

@@ -1,16 +1,124 @@
-.stage { position: relative; padding-top: 52px; }
+.stage { position: relative; padding-top: 84px; }
 .stage > a {
   border: 1px solid #b1c895;
   border-radius: 38px 9px 38px 9px;
   background: linear-gradient(155deg, #fff 45%, #edf5df);
-  overflow: hidden;
+  position: relative;
   box-shadow: 0 5px 16px -9px #31533855;
 }
 .stage > a:is(:hover, :focus-visible) { border-color: #66982d; }
 .stage > a:focus-visible { outline: 3px solid #175883; outline-offset: 3px; }
-.frog {
-  position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; visibility: hidden;
-  width: 64px; height: 64px;
-  background: url('/explorer/poses.png') 0 0 / 300% 300% no-repeat;
-  filter: drop-shadow(0 2px 2px #33402238);
+.peek {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 96px;
+  height: 82px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  background: url('/explorer/about-banner-frog.png') center top / 144px auto no-repeat;
+  transform: translateY(100%);
+}
+
+.lid {
+  position: absolute;
+  top: 35px;
+  left: 23px;
+  width: 15px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(#65902b, #b3d849);
+  box-shadow: inset 0 -2px #40521c;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.lid + .lid { left: 58px; }
+
+.grip {
+  position: absolute;
+  bottom: -11px;
+  left: 7px;
+  width: 25px;
+  height: 17px;
+  border-radius: 55% 55% 45% 45%;
+  background: radial-gradient(ellipse at 50% 18%, #b9d851, #72982b 64%, transparent 67%);
+  filter: drop-shadow(0 1px 1px #30461955);
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.grip::before,
+.grip::after,
+.grip > span {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 9px;
+  height: 12px;
+  border-radius: 55% 55% 60% 60%;
+  background: radial-gradient(ellipse at 37% 31%, #eff9a5, #b5d94c 36%, #85ac2c 65%, #436619);
+  transform: rotate(12deg);
+}
+
+.grip::after {
+  left: 16px;
+  transform: rotate(-12deg);
+}
+
+.grip > span {
+  left: 8px;
+  height: 14px;
+  transform: none;
+  z-index: 1;
+}
+
+.grip + .grip {
+  left: auto;
+  right: 7px;
+}
+
+.stage > a:is(:hover, :focus-visible) .grip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stage > a:is(:hover, :focus-visible) .face { transform: translateY(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .grip { transition: opacity .12s .18s, transform .15s .18s; }
+  .face { transition: transform .26s ease-in; }
+  .stage > a:is(:hover, :focus-visible) .grip {
+    transition-delay: 0s;
+    animation: grip .32s ease-out;
+  }
+  .stage > a:is(:hover, :focus-visible) .face {
+    transition: transform .44s .1s cubic-bezier(.22,.8,.26,1.15);
+  }
+  .stage > a:is(:hover, :focus-visible) .lid {
+    animation: blink 3s .54s infinite;
+  }
+}
+
+@keyframes grip {
+  0% { transform: translateY(-9px); }
+  55% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 7%, 100% { transform: scaleY(0); }
+  3%, 4% { transform: scaleY(1); }
 }

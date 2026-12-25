@@ -195,7 +195,7 @@ export default function StorySuitcase() {
             point.current = null;
             if (paused || reduced) wake.current();
           }}
-          aria-label={`GeoFroggy opens a miniature ${place}, ${country}, inside a leather suitcase. ${detail}`}>
+          aria-label={`A miniature ${place}, ${country}, inside a leather suitcase. ${detail}`}>
         </canvas>
         {failed && <p className={styles.fallback}>{country} · {title}</p>}
       </div>

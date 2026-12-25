@@ -1,7 +1,6 @@
 "use client";
 
 import CardPhotoMotion from "@/components/CardPhotoMotion";
-import Explorer from "@/components/Explorer";
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -124,7 +123,6 @@ export default function AroundTheWorldSection() {
             </span>
           </div>
 
-          <Explorer scene="dispatch" className="hidden lg:block" />
           <h2 className="font-display font-semibold text-[36px] lg:text-[40px] text-[#383838] leading-tight">
             Around the World This Week
           </h2>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Camera, Check, Flame, Flower2, Globe2, Leaf, Mic, Palette, Pyramid, Sailboat, Scissors, Trees, Utensils, X } from "lucide-react";
 import styles from "./ExplorerPassport.module.css";
@@ -42,28 +42,11 @@ export function usePassport() {
   return { earned, recent, temporary, collect };
 }
 
-function Officer() {
-  const id = useId().replace(/:/g,"");
-  return (
-    <svg className={styles.officer} viewBox="0 0 1312 1199" aria-hidden="true">
-      <defs>
-        <image id={id+"-officer"} href="/explorer/passport.png" width="1312" height="1199"/>
-        <clipPath id={id+"-hand"}><path d="M274 469H520L619 552V680L556 713L606 877Q485 988 294 900L302 780L353 762L276 728Z"/></clipPath>
-        <clipPath id={id+"-body"}><path fillRule="evenodd" clipRule="evenodd" d="M0 0H1312V1199H0ZM280 490H505L567 544V690L554 701L590 880Q477 978 302 891L310 783L367 757L280 731Z"/></clipPath>
-      </defs>
-      <use href={"#"+id+"-officer"} clipPath={"url(#"+id+"-body)"}/>
-      <path fill="#f4dfba" d="M313 768L561 797L578 888Q459 954 309 895Z"/>
-      <g className={styles.arm}><use href={"#"+id+"-officer"} clipPath={"url(#"+id+"-hand)"}/></g>
-    </svg>
-  );
-}
-
 type Passport = ReturnType<typeof usePassport>;
 export function StampReceipt({ passport, name }: { passport: Passport; name: string }) {
   const Icon = stamps.find(s => s.name === name)?.icon ?? Globe2;
   const fresh = passport.recent === name;
   return <div className={styles.receipt} role="status">
-    {fresh && <Officer/>}
     <span className={fresh ? styles.ink : ""}><Icon size={23}/></span>
     <div>{fresh ? "Passport stamped!" : "Stamp collected"}<small>{name} · {passport.earned.length} of {stamps.length}</small></div>
   </div>;
@@ -74,13 +57,12 @@ export function ExplorerPassport({ passport, home = false }: { passport: Passpor
   const count = passport.earned.length;
   return <>
     <button type="button" aria-haspopup="dialog" onClick={()=>book.current?.showModal()} className={styles.trigger}>
-      <Officer/>
       <span>My explorer passport<small>{count} of {stamps.length} stamps</small></span>
       <ArrowRight size={17}/>
     </button>
     <dialog ref={book} aria-labelledby="passport-title" className={styles.book}>
       <button type="button" className={styles.close} aria-label="Close passport" onClick={()=>book.current?.close()}><X size={20}/></button>
-      <header><Officer/><div><h3 id="passport-title">My explorer passport</h3>
+      <header><div><h3 id="passport-title">My explorer passport</h3>
         <p>{count === stamps.length ? "All 11 stamps collected!" : `${count} of ${stamps.length} stamps collected`}</p></div>
       </header>
       <div className={styles.spread}>

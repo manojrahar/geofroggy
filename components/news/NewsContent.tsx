@@ -1,9 +1,10 @@
 "use client";
 
+import Explorer from "../Explorer";
+import NewsHopGrid, { NewsPeek } from "./NewsHopGrid";
+import NewsLetterFrog from "./NewsLetterFrog";
 import padStyles from "./LilyPadCard.module.css";
 import LilyPadCard from "./LilyPadCard";
-import NewsHopGrid from "./NewsHopGrid";
-import Explorer from "@/components/Explorer";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -184,21 +185,8 @@ const ambassadorMetrics = [
   },
 ];
 
-function FrogSilhouette({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="-8 10 128 108"
-      fill="currentColor"
-      className={`pointer-events-none select-none ${className}`}
-    >
-      {/* Pure tree-frog silhouette (outer contour only, no internal eyes or facial features) */}
-      <path d="M58 18 C64 18 69 22 70 28 C76 26 83 28 87 34 C94 31 101 27 104 23 C106 20 110 21 110 24 C110 28 106 31 102 33 C107 34 111 37 110 40 C109 43 105 43 100 41 C103 45 104 49 101 51 C98 53 94 49 91 44 C88 47 84 52 80 57 C86 64 95 72 95 82 C95 90 88 95 81 95 C85 99 88 104 85 107 C82 110 77 107 74 102 C73 107 70 111 66 111 C62 111 60 105 62 98 C65 92 72 88 78 84 C77 77 72 72 67 68 C63 72 58 75 53 75 C48 75 43 72 39 68 C34 72 29 77 28 84 C34 88 41 92 44 98 C46 105 44 111 40 111 C36 111 33 107 32 102 C29 107 24 110 21 107 C18 104 21 99 25 95 C18 95 11 90 11 82 C11 72 20 64 26 57 C22 52 18 47 15 44 C12 49 8 53 5 51 C2 49 3 45 6 41 C1 43 -3 43 -4 40 C-5 37 -1 34 4 33 C0 31 -4 28 -4 24 C-4 21 0 20 2 23 C5 27 12 31 19 34 C23 28 30 26 36 28 C37 22 42 18 48 18 C51 14 55 14 58 18 Z" />
-    </svg>
-  );
-}
-
 export default function NewsContent() {
+  const submitStory = React.useRef<HTMLAnchorElement>(null);
   const [expandedStories, setExpandedStories] = useState<Record<string, boolean>>({});
 
   return (
@@ -241,6 +229,7 @@ export default function NewsContent() {
           <NewsHopGrid>
             {platformNews.map((news) => (
                 <Link key={news.title} href={news.href} className="group flex h-full flex-col">
+                  <NewsPeek />
                   <div className="px-3 pt-3">
                     <div className="relative aspect-[16/9] rounded-tl-[20px] rounded-br-[16px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/20">
                       <Image
@@ -420,8 +409,8 @@ export default function NewsContent() {
       {/* 4. Culture: Cultural Spotlights & Deep Dives (Softwood Softboard Bento Grid on Clean White Background) */}
       <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="relative text-left mb-10">
-            <Explorer scene="fieldwork" className="explorer-pin hidden lg:block right-0 bottom-0 !w-[128px]" />
+          <div className="relative text-left mb-10 pr-24 sm:pr-40">
+            <Explorer scene="fieldwork" className="explorer-pin right-0 top-1/2 -translate-y-1/2 !w-[96px] sm:!w-[148px]" />
             <div className="flex items-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[26px] text-secondary">
@@ -582,7 +571,7 @@ export default function NewsContent() {
             </div>
           </div>
 
-          <div className="relative mt-8 pb-16 lg:pb-0 lg:pr-24">
+          <div className="relative mt-8">
             <ul aria-label="Ambassador highlights" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {ambassadorMetrics.map(({ value, label, detail }) => (
                 <li key={label} className="rounded-[24px_7px_24px_7px] border border-[#c7d9b6] border-t-[3px] border-t-[#8ac63c] bg-[#f5faed] px-4 py-5 shadow-sm">
@@ -594,7 +583,6 @@ export default function NewsContent() {
                 </li>
               ))}
             </ul>
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-[-12px] right-0 w-20 lg:w-28 aspect-square bg-[url('/explorer/poses.png')] bg-[length:300%_300%] bg-left-top bg-no-repeat" />
           </div>
         </div>
       </section>
@@ -636,8 +624,6 @@ export default function NewsContent() {
             />
           </div>
 
-          {/* Subtle GeoFroggy silhouette watermark in clean negative space */}
-          <FrogSilhouette className="pointer-events-none absolute bottom-3 left-[50%] w-28 h-28 text-white/10 rotate-[14deg] hidden lg:block" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 text-center lg:text-left text-white">
@@ -669,6 +655,7 @@ export default function NewsContent() {
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                 <Link
+                  ref={submitStory}
                   href="/submit-story"
                   className="btn-theme-blue shadow-[0_10px_24px_-6px_rgba(14,55,83,0.48)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                 >
@@ -684,14 +671,14 @@ export default function NewsContent() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative lg:col-span-5 flex justify-center lg:justify-end">
+              <NewsLetterFrog target={submitStory} />
               <div className="group relative w-[250px] sm:w-[290px] lg:w-[315px] aspect-square rounded-tl-[36px] rounded-br-[36px] rounded-tr-[14px] rounded-bl-[14px] bg-gradient-to-br from-[#FFFDF8] via-[#F7FBEF] to-[#EBF6DA] border-2 border-white/85 shadow-[0_24px_48px_-14px_rgba(22,52,8,0.42)] flex items-center justify-center p-5 overflow-hidden transition-transform duration-500 hover:-translate-y-1">
                 {/* Warm cream-gold backdrop glow so vintage parchment, books & quill ink outlines pop */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#FEF3C7]/65 via-[#F7FDE8]/35 to-transparent"
                 />
-                <FrogSilhouette className="pointer-events-none absolute -bottom-3 -right-3 w-20 h-20 text-[#5B8E14]/10 -rotate-12" />
 
                 <div className="relative z-10 w-full h-full animate-ambassador-float">
                   <Image

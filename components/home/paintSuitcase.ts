@@ -81,81 +81,6 @@ function latch(c: Pen, x: number, unlock: number) {
   c.restore();
 }
 
-function explorer(c: Pen, kit: HTMLImageElement, props: HTMLImageElement, id: number,
-  t: number, open: number, arrive: number, front: boolean) {
-  const present = ease((open-.66)/.31);
-  const reach = ease((open-.13)/.45);
-  const step = Math.abs(sin(arrive*PI*3)) * 24;
-  c.save();
-  c.translate(1045 + (1-arrive)*632, -76 - step);
-  c.scale(-.78,.78);
-  if (!front) {
-    // The sleeve overlaps each arm pivot so a rotation never opens a seam.
-    c.save();
-    c.beginPath();
-    c.moveTo(0,110); c.lineTo(570,110); c.lineTo(570,453);
-    c.lineTo(470,453); c.lineTo(458,524); c.lineTo(451,530); c.lineTo(450,584);
-    c.lineTo(451,656); c.lineTo(538,668); c.lineTo(538,1086);
-    c.lineTo(5,1086); c.lineTo(5,660); c.lineTo(179,658);
-    c.lineTo(144,556); c.lineTo(144,538); c.lineTo(144,486); c.lineTo(5,485);
-    c.closePath(); c.clip();
-    c.drawImage(kit,0,0);
-    c.restore();
-
-    // Rotate the gripping hand and the attachment point together. Gravity keeps
-    // the hanging object vertical while the wrist lifts it into view.
-    const angle = -.63 * (1-present) + .16 * present + .035 * sin(t*2);
-    c.save();
-    c.translate(162,590); c.rotate(angle); c.translate(-162,-590);
-    if (present > 0) {
-      c.save();
-      // Hang each piece by its actual eyelet, with the cord disappearing
-      // behind the curled fingers. The lamp needs clearance above its flame.
-      c.translate(80,545);
-      c.rotate(-angle + .065*sin(2.7*t));
-      c.scale(-present,present);
-      const box = charms[id];
-      const w = [197, 118, 146, 124, 156, 145][id];
-      const h = w * box[3] / box[2];
-      const drop = [18, 24, 92, 62, 68, 60][id];
-      const x = id === 1 ? -w*.635 : -w/2;
-      if (id === 0 || id === 2) glow(c,0,drop+h*.48,140+8*sin(t*4),"#ffbc4688");
-      const cord = new Path2D();
-      if (id === 2 || id === 4) {
-        const side = id === 2 ? .425 : .39;
-        const end = drop + h * (id === 2 ? .52 : .34);
-        cord.moveTo(-w*side,end);
-        cord.lineTo(0,0);
-        cord.lineTo(w*side,end);
-      } else {
-        cord.moveTo(0,0);
-        cord.lineTo(0,drop+h*.08);
-      }
-      c.lineCap = "round";
-      c.strokeStyle = "#70360e"; c.lineWidth = 5; c.stroke(cord);
-      c.strokeStyle = "#eeb44f"; c.lineWidth = 2; c.stroke(cord);
-      c.drawImage(props,...box,x,drop,w,h);
-      c.restore();
-    }
-    c.drawImage(kit,12,493,170,158,12,493,170,158);
-    c.restore();
-  } else {
-    c.translate(441,584);
-    c.rotate(1.18*(1-reach)-.22*reach);
-    // Reach over the rolled leather rim while keeping the elbow inside the cuff.
-    c.scale(1+.18*reach,1);
-    c.translate(-441,-584);
-    c.beginPath();
-    c.moveTo(419,578); c.lineTo(484,456); c.lineTo(582,456);
-    c.lineTo(582,645); c.lineTo(421,645); c.closePath(); c.clip();
-    c.shadowColor = "rgba(62, 26, 4, .38)";
-    c.shadowOffsetY = 4*reach;
-    c.shadowBlur = 6*reach;
-    c.drawImage(kit,0,0);
-  }
-  c.restore();
-}
-
 function waterfall(c: Pen, t: number, amount: number, id: number) {
   if (!amount) return;
   c.save();
@@ -258,33 +183,20 @@ function activity(c: Pen, props: HTMLImageElement, id: number, t: number) {
   }
 }
 
+// Center the 720-unit case in the 1120-unit scene.
+const caseOffset = (1120 - 720) / 2;
+
 export function paintSuitcase(c: Pen, [kit, places, props]: HTMLImageElement[], id: number, ms: number, open: number) {
   const t=ms/1000;
-  const arrive=ease(ms/1170);
-  const setDown=ease((ms-630)/620);
   const unfold=ease((open-.31)/.53);
   const hinge=ease((open-.12)/.46);
   c.setTransform(c.canvas.width/1120,0,0,c.canvas.height/880,0,0);
   c.clearRect(0,0,1120,880);
-  oval(c,818+(1-arrive)*632,742,200,20,"#743f1018");
-  explorer(c,kit,props,id,t,open,arrive,false);
   c.save();
-  const carry = 1-setDown;
-  const step = 24*Math.abs(sin(3*PI*arrive));
-  c.translate(360+(1-arrive)*632+249*carry,756-117*carry-step*carry);
-  c.rotate(-.06*carry); c.scale(1-.43*carry,1-.43*carry); c.translate(-360,-756);
+  c.translate(caseOffset, 0);
   oval(c,360,760,344,24,"#6f421426");
   c.drawImage(kit,541,735,700,316,10,504,700,267);
   lid(c,kit,hinge*1.68);
-  if (carry>0) {
-    c.strokeStyle="#834317"; c.lineWidth=13;
-    c.beginPath();
-    c.moveTo(287,548);
-    c.quadraticCurveTo(287,548-165*carry,320,548-165*carry);
-    c.lineTo(400,548-165*carry);
-    c.quadraticCurveTo(433,548-165*carry,433,548);
-    c.stroke();
-  }
   if(unfold>0){
     c.save();
     c.translate(360,625);
@@ -331,7 +243,6 @@ export function paintSuitcase(c: Pen, [kit, places, props]: HTMLImageElement[], 
     c.restore();
   }
   c.restore();
-  explorer(c,kit,props,id,t,open,arrive,true);
 }
 
 // Keep the lens in the same design coordinates and timebase as activity().
@@ -347,7 +258,7 @@ export function paintLens(c: Pen, id: number, ms: number, point: number[] | null
     [361 - 33 * near, 531 + 27 * near],
     [594 - 186 * (t % 22) / 22, 572],
   ];
-  const [focusX, y] = point ?? tracks[id];
+  const [focusX, y] = point ?? [tracks[id][0] + caseOffset, tracks[id][1]];
   const x = Math.max(166, focusX);
   const scale = c.canvas.width / 1120;
   c.save();

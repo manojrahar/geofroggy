@@ -1,4 +1,3 @@
-import CulturalGlobe from "@/components/home/CulturalGlobe";
 import StorySuitcase from "@/components/home/StorySuitcase";
 import FlightJourney from "@/components/FlightJourney";
 import HeroSection from "@/components/home/HeroSection";
@@ -28,7 +27,6 @@ export default function HomePage() {
 
       {/* 5. Around the World This Week 3 event cards */}
       <AroundTheWorldSection />
-      <CulturalGlobe />
 
       {/* 6. Get Involved with Geofroggy 4 pathways & celebration photo */}
       <GetInvolvedSection />

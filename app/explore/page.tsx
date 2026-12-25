@@ -1,8 +1,6 @@
 "use client";
 
 import CardPhotoMotion from "@/components/CardPhotoMotion";
-import JapanExplorer from "@/components/JapanExplorer";
-import LoadMoreBanner from "@/components/explore/LoadMoreBanner";
 
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
@@ -299,7 +297,6 @@ export default function ExplorePage() {
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
                       />
-                      {country.code === "JP" && <JapanExplorer />}
                       <div className="pointer-events-none absolute bottom-3 left-3.5 right-3.5 z-10 flex items-center gap-2.5">
                         <TwemojiFlag code={country.code} size={22} />
                         <h3 className="font-display font-bold text-[19px] leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
@@ -332,10 +329,11 @@ export default function ExplorePage() {
           )}
 
           {displayed.length < filteredCountries.length && (
-            <LoadMoreBanner
-              remainingCount={filteredCountries.length - displayed.length}
-              onLoadMore={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE_COUNT)}
-            />
+            <div className="mt-10 text-center">
+              <button type="button" className="btn-theme" onClick={() => setVisibleCount(prev => prev + INITIAL_VISIBLE_COUNT)}>
+                Load more countries
+              </button>
+            </div>
           )}
         </div>
       </section>

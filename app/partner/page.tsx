@@ -1,6 +1,5 @@
 "use client";
 
-import Explorer from "@/components/Explorer";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -395,7 +394,6 @@ export default function PartnerPage() {
           }`}
         >
           <div className="relative text-center mb-10">
-            <Explorer scene="correspondence" className="explorer-pin hidden xl:block -right-28 -top-2 !w-[122px]" />
             <h2 className="font-display font-semibold text-[30px] sm:text-[36px] text-[#175883]">
               Start a Conversation
             </h2>

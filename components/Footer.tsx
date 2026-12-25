@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import FooterHop from "./FooterHop";
 import { Check, LoaderCircle } from "lucide-react";
 
 // Social Icons matching the live site
@@ -111,7 +110,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
           
           {/* Top row: Big Logo + Newsletter Postcard box */}
-          <div className="grid justify-items-center items-center lg:grid-cols-[1fr_28%_1fr] gap-y-7 mb-10 lg:mb-14">
+          <div className="grid justify-items-center items-center lg:grid-cols-2 gap-y-7 mb-10 lg:mb-14">
             <div className="lg:justify-self-start">
               <Image
                 src="/website-images/footer-logo.png"
@@ -122,7 +121,6 @@ export default function Footer() {
                 priority={false}
               />
             </div>
-            <FooterHop />
             <div className="relative w-full max-w-[504px] aspect-[504/138] lg:justify-self-end">
               <Image
                 src="/website-images/footer_newsletter_outline.png"

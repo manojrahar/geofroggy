@@ -1,6 +1,5 @@
 "use client";
 
-import Explorer from "@/components/Explorer";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -429,7 +428,6 @@ export default function DonatePage() {
               whereSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            <Explorer scene="outreach" className="explorer-pin hidden lg:block right-0 bottom-0 !w-[128px]" />
             <div className="flex items-center gap-2 mb-2">
               <Image src="/website-images/globeicon.png" alt="" width={22} height={22} />
               <span className="font-display font-medium text-[22px] text-secondary">

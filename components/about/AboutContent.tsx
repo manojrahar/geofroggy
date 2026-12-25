@@ -1,6 +1,5 @@
 "use client";
 
-import ExplorerRig from "@/components/ExplorerRig";
 import styles from "./PhotoJourney.module.css";
 
 import React, { useState } from "react";
@@ -10,7 +9,7 @@ import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import CampfireJournal from "./CampfireJournal";
-import StorytellerGlobe from "./StorytellerGlobe";
+
 import AboutBannerShowcase from "@/components/about/AboutBannerShowcase";
 import StoryTree from "./StoryTree";
 import { useCountUp, useSectionReveal } from "@/lib/useSectionReveal";
@@ -179,23 +178,14 @@ export default function AboutContent() {
             </div>
           </div>
 
-          <div className={styles.studio} data-visible={phil.revealed}>
-            <button
-              type="button"
-              className={styles.frog}
-              onClick={() => setShot(shot + 1)}
-              aria-label="Take the next photo with GeoFroggy"
-            >
-              <span key={shot} aria-hidden="true"><ExplorerRig pose={2} /></span>
-              <span className={styles.snap}>Snap a photo</span>
-            </button>
-            <figure key={shot} className={styles.print}>
+          <div className="grid md:grid-cols-2 items-center gap-6 max-w-4xl mx-auto" data-visible={phil.revealed}>
+            <figure key={shot} className="max-w-md w-full mx-auto text-center font-semibold">
               <div className={styles.picture}>
                 <Image src={photo.src} alt={photo.title} fill sizes="(max-width: 700px) 55vw, 350px" className="object-cover" />
               </div>
               <figcaption className="font-display">{photo.title}</figcaption>
             </figure>
-            <div className={styles.album}>
+            <div className="text-center md:text-left">
               <div className="flex gap-3 justify-center md:justify-start">
                 {philosophyCircles.map((item, i) => (
                   <button
@@ -386,9 +376,6 @@ export default function AboutContent() {
                 "radial-gradient(ellipse 58% 76% at 50% 48%, rgba(8, 34, 54, 0.84) 0%, rgba(12, 46, 72, 0.56) 52%, rgba(16, 65, 96, 0.14) 80%, transparent 100%)",
             }}
           />
-          <div className="pointer-events-none hidden xl:block absolute right-6 bottom-2 w-[156px] aspect-[420/560] z-10">
-            <StorytellerGlobe />
-          </div>
           <div
             className={`max-w-3xl mx-auto relative z-10 transition-all duration-700 ease-out ${
               banner.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"

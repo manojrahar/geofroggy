@@ -1,6 +1,5 @@
 "use client";
 
-import Explorer from "@/components/Explorer";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -353,7 +352,6 @@ export default function ContactPage() {
 
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12 relative z-10">
           <div className="relative text-center max-w-2xl mx-auto mb-10">
-            <Explorer scene="message" className="explorer-pin hidden xl:block -right-40 top-0 !w-[126px]" />
             <div className="flex items-center justify-center gap-2 mb-1.5">
               <Image src="/website-images/globeicon.png" alt="" width={20} height={20} />
               <span className="font-display font-medium text-[20px] sm:text-[22px] text-secondary">
