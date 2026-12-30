@@ -45,10 +45,10 @@ const slides = [
 ];
 
 const content = {
-  title: "Our Window, Your World",
-  subtitle: "Engage! Share! Cultivate",
+  title: "Stories Beyond Borders",
+  subtitle: "Discover cultures through the people who live them.",
   description:
-    "Welcome to Geofroggy—a unique platform where the power of geography unites people from every corner of the world. Here, we believe that every place has a story to tell.",
+    "Read personal stories from around the world, explore local traditions, and share a memory from your own community.",
 };
 
 const floatingBubbles = [
@@ -56,12 +56,10 @@ const floatingBubbles = [
   { src: "/website-images/contributor2.png", size: 60, top: "60%", left: "4%", name: "Luca Romano", country: "Italy", delay: "0.7s", duration: "3.6s" },
   { src: "/website-images/contributor3.png", size: 88, top: "24%", left: "17%", name: "Anaya Patel", country: "India", delay: "1.2s", duration: "4.8s" },
   { src: "/website-images/contributor4.png", size: 68, top: "70%", left: "14%", name: "Diego Rojas", country: "Mexico", delay: "0.3s", duration: "4.0s" },
-  { src: "/website-images/contributor1.png", size: 55, top: "45%", left: "26%", name: "Zanele Khoza", country: "South Africa", delay: "1.6s", duration: "3.9s" },
-  { src: "/website-images/contributor2.png", size: 75, top: "11%", right: "21%", name: "Kenji Sato", country: "Japan", delay: "0.5s", duration: "4.4s" },
-  { src: "/website-images/contributor3.png", size: 65, top: "56%", right: "17%", name: "Elena Rostova", country: "Finland", delay: "1.1s", duration: "3.7s" },
-  { src: "/website-images/contributor4.png", size: 84, top: "20%", right: "6%", name: "Amina Diallo", country: "Nigeria", delay: "0.9s", duration: "4.6s" },
-  { src: "/website-images/contributor1.png", size: 60, top: "46%", right: "5%", name: "Mateo Silva", country: "Brazil", delay: "1.4s", duration: "4.1s" },
-  { src: "/website-images/contributor2.png", size: 52, top: "38%", right: "28%", name: "Sara Lind", country: "Norway", delay: "0.2s", duration: "3.8s" },
+  { src: "/website-images/faces1.png", size: 55, top: "45%", left: "26%", name: "Zanele Khoza", country: "South Africa", delay: "1.6s", duration: "3.9s" },
+  { src: "/website-images/faces2.png", size: 75, top: "11%", right: "21%", name: "Kenji Sato", country: "Japan", delay: "0.5s", duration: "4.4s" },
+  { src: "/website-images/faces3.png", size: 65, top: "56%", right: "17%", name: "Elena Rostova", country: "Finland", delay: "1.1s", duration: "3.7s" },
+  { src: "/website-images/faces4.png", size: 84, top: "20%", right: "6%", name: "Amina Diallo", country: "Nigeria", delay: "0.9s", duration: "4.6s" },
 ];
 
 const avatars = [
@@ -69,7 +67,7 @@ const avatars = [
   "/website-images/contributor2.png",
   "/website-images/contributor3.png",
   "/website-images/contributor4.png",
-  "/website-images/contributor1.png",
+  "/website-images/faces1.png",
 ];
 
 export default function HeroSection() {
@@ -197,10 +195,13 @@ export default function HeroSection() {
         {/* CTA Button and Avatars */}
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 mb-6">
           <Link
-            href="/signup"
-            className="btn-theme animate-btn-shake !text-[17px] sm:!text-[18px] !px-9 !py-3 active:scale-95"
+            href="/explore"
+            className="btn-theme !text-[17px] sm:!text-[18px] !px-9 !py-3 active:scale-95"
           >
-            Join Now
+            Explore Stories
+          </Link>
+          <Link href="/submit-story" className="inline-flex items-center justify-center rounded-full border-2 border-white bg-[#0b304d66] px-7 py-3 font-display font-semibold text-white hover:bg-white hover:text-primary transition-colors">
+            Share Your Story
           </Link>
 
           <div className="flex items-center">

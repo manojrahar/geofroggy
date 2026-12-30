@@ -1,9 +1,12 @@
 "use client";
 
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BookOpen, Check, ChevronDown, Gamepad2, Globe2, Heart } from "lucide-react";
+import ExplorerRig from "@/components/ExplorerRig";
+import { contributorsData } from "@/lib/contributorsData";
+import styles from "./Donate.module.css";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import CornerSpiralRing from "@/components/CornerSpiralRing";
@@ -11,7 +14,12 @@ import SpiralDiaryCard from "@/components/SpiralDiaryCard";
 import { useCountUp, useSectionReveal } from "@/lib/useSectionReveal";
 import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
 
-const amounts = [10, 25, 50, 100];
+const gifts = [
+  { amount: 10, outcome: "Translate a local dispatch" },
+  { amount: 25, outcome: "Equip a village storyteller with a field kit" },
+  { amount: 50, outcome: "Publish a regional photo essay" },
+  { amount: 100, outcome: "Sponsor a full country spotlight" },
+];
 const frequencies = ["One - Time", "Monthly", "Quarterly", "Annually"];
 const paymentMethods = ["Credit/Debit Card", "PayPal", "Bank Transfer"];
 const countries = [
@@ -29,9 +37,9 @@ const countries = [
 ];
 
 const whyHighlights = [
-  { value: "58+", label: "Countries Represented" },
-  { value: "20+", label: "Local Languages" },
-  { value: "100%", label: "Free Public Archive" },
+  { value: "58+", label: "Countries Represented", caption: "Local voices" },
+  { value: "20+", label: "Local Languages", caption: "Reviewed by locals" },
+  { value: "100%", label: "Free Public Archive", caption: "No paywalls ever" },
 ];
 
 const smallGiftsNotes = [
@@ -39,6 +47,7 @@ const smallGiftsNotes = [
     title: "Enhance the Geofroggy experience",
     description:
       "We're improving our design and navigation to make exploring global stories more intuitive, accessible, and joyful for everyone.",
+    outcome: "Help readers find stories by language and region.",
     Icon: Globe2,
     tiltDeg: -0.7,
     bg: "#FFFDF5",
@@ -48,6 +57,7 @@ const smallGiftsNotes = [
     title: "Build age-appropriate learning journeys",
     description:
       "From curious kids to lifelong learners, we're designing culturally rich content and timelines tailored to different ages and stages.",
+    outcome: "Help teachers build a cultural timeline for their class.",
     Icon: BookOpen,
     tiltDeg: 0.65,
     bg: "#F3FAE8",
@@ -57,6 +67,7 @@ const smallGiftsNotes = [
     title: "Spark engagement through interactivity",
     description:
       "We're developing story-based games, global scavenger hunts, and creative challenges that bring geography to life through play.",
+    outcome: "Help develop a geography scavenger hunt.",
     Icon: Gamepad2,
     tiltDeg: -0.5,
     bg: "#FEF9E2",
@@ -66,14 +77,19 @@ const smallGiftsNotes = [
 
 const ORBIT_DURATION_SEC = 38;
 
-const communityFaces = [
-  { src: "/website-images/faces4.png", alt: "Global storyteller", angle: 0, size: "w-16 h-16 lg:w-20 lg:h-20" },
-  { src: "/website-images/faces5.png", alt: "Community contributor", angle: 60, size: "w-16 h-16 lg:w-20 lg:h-20" },
-  { src: "/website-images/faces6.png", alt: "Cultural ambassador", angle: 120, size: "w-16 h-16 lg:w-20 lg:h-20" },
-  { src: "/website-images/faces3.png", alt: "Story curator", angle: 180, size: "w-16 h-16 lg:w-20 lg:h-20" },
-  { src: "/website-images/faces2.png", alt: "Regional voice", angle: 240, size: "w-16 h-16 lg:w-20 lg:h-20" },
-  { src: "/website-images/faces1.png", alt: "Local writer", angle: 300, size: "w-16 h-16 lg:w-20 lg:h-20" },
-];
+const communityFaces = contributorsData.slice(2).map((person, index) => ({
+  ...person,
+  angle: index * 60,
+}));
+
+function Portrait({ person }: { person: (typeof communityFaces)[number] }) {
+  return (
+    <div className={styles.portrait} tabIndex={0}>
+      <Image src={person.avatar} alt={person.name} fill className="object-cover rounded-full" />
+      <span className={styles.tooltip}>{person.name} · {person.country}</span>
+    </div>
+  );
+}
 
 const movementStats = [
   { target: 82, suffix: "", label: "countries represented" },
@@ -97,6 +113,7 @@ const waysToGive = [
       "Join our circle of monthly givers to globalize storytelling year-round. Your ongoing support keeps voices alive.",
     icon: "/website-images/give_2.png",
     freq: "Monthly",
+    badge: "Most Popular",
     restingTiltDeg: 1.3,
   },
   {
@@ -105,8 +122,9 @@ const waysToGive = [
       "Fund focused cultural coverage from a place that matters to you. Help bring regional stories to light.",
     icon: "/website-images/give_3.png",
     freq: "Quarterly",
+    badge: "Direct Country",
     restingTiltDeg: -1.2,
-    },
+  },
   {
     title: "Corporate Giving",
     description:
@@ -145,8 +163,8 @@ function TiltedSpiralCard({
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: (0.5 - y) * 10,
-      ry: (x - 0.5) * 10,
+      rx: (0.5 - y) * 16,
+      ry: (x - 0.5) * 16,
       active: true,
     });
   };
@@ -164,6 +182,7 @@ function TiltedSpiralCard({
     >
       <div
         role="button"
+        aria-pressed={selected}
         tabIndex={0}
         onClick={onClick}
         onKeyDown={(e) => {
@@ -174,7 +193,7 @@ function TiltedSpiralCard({
         }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="group relative h-full cursor-pointer rounded-2xl bg-gradient-to-b from-[#FFFFFF] via-[#F9FDF4] to-[#EFF8E1] px-5 py-7 flex flex-col items-center text-center transition-all duration-300 ease-out focus:outline-none"
+        className="group relative h-full cursor-pointer rounded-2xl bg-gradient-to-b from-[#FFFFFF] via-[#F9FDF4] to-[#EFF8E1] px-5 py-7 flex flex-col items-center text-center transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-primary"
         style={{
           borderWidth: "2px",
           borderStyle: "dashed",
@@ -191,6 +210,7 @@ function TiltedSpiralCard({
         }}
       >
         <CornerSpiralRing />
+        {selected && <span className={styles.planRipple} aria-hidden="true" />}
         {children}
       </div>
     </div>
@@ -207,6 +227,9 @@ export default function DonatePage() {
   const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [reaction, setReaction] = useState(0);
+  const scrollTimer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(scrollTimer.current), []);
 
   const whySec = useSectionReveal(0.14);
   const giveSec = useSectionReveal(0.12);
@@ -221,6 +244,7 @@ export default function DonatePage() {
   );
 
   const finalAmount = selectedAmount !== null ? selectedAmount : Number(customAmount) || 0;
+  const milestone = gifts.filter(gift => gift.amount <= finalAmount).pop();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -232,13 +256,16 @@ export default function DonatePage() {
   };
 
   const scrollToForm = () => {
-    document.getElementById("donate-form")?.scrollIntoView({ behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("donate-form")?.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
   };
 
   const selectGivingWay = (freq: string) => {
     setSelectedGivingWay(freq);
     setFrequency(freq);
-    scrollToForm();
+    clearTimeout(scrollTimer.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) scrollToForm();
+    else scrollTimer.current = setTimeout(scrollToForm, 520);
   };
 
   return (
@@ -304,11 +331,12 @@ export default function DonatePage() {
                 Geofroggy exists to unite people through personal stories, shared culture, and geographic curiosity. With your support, we fund contributors in underserved regions, translate stories into local languages, and grow a global archive rooted in empathy.
               </p>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {whyHighlights.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-tl-[16px] rounded-br-[16px] rounded-tr-[6px] rounded-bl-[6px] border border-[#175883]/20 bg-[#F4F9FC] px-3.5 py-3 text-center shadow-2xs"
+                    tabIndex={0}
+                    className={`${styles.tile} rounded-tl-[16px] rounded-br-[16px] rounded-tr-[6px] rounded-bl-[6px] border border-[#175883]/20 bg-[#F4F9FC] px-3.5 py-3 text-center shadow-2xs`}
                   >
                     <div className="font-display font-bold text-[22px] text-primary leading-none">
                       {item.value}
@@ -316,25 +344,24 @@ export default function DonatePage() {
                     <div className="font-prose text-[11.5px] font-medium text-[#525252] mt-1">
                       {item.label}
                     </div>
+                    <span className={styles.caption}>{item.caption}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className={`lg:col-span-6 ${styles.quote}`}>
+              <span className={styles.heartFrog} aria-hidden="true">
+                <ExplorerRig pose={4} />
+                <span className={styles.eye} />
+                <span className={styles.eye} />
+              </span>
               <SpiralDiaryCard
                 ringCount={10}
                 bodyClassName="pt-10 pb-8 px-7 sm:px-9"
               >
                 <div className="relative">
-                  <Image
-                    src="/website-images/Frog.png"
-                    alt=""
-                    width={52}
-                    height={52}
-                    className="pointer-events-none absolute -top-2 right-0 opacity-20"
-                  />
-                  <p className="font-quote text-[19px] sm:text-[21px] font-bold leading-8 text-primary pr-10">
+                  <p className="font-quote text-[19px] sm:text-[21px] font-bold leading-8 text-primary">
                     “When I shared my story, I didn&apos;t just write history — I felt seen.”
                   </p>
                   <div className="mt-5 flex items-center gap-3.5">
@@ -390,7 +417,8 @@ export default function DonatePage() {
                 delayMs={idx * 100}
                 onClick={() => selectGivingWay(card.freq)}
               >
-                <div className="relative z-10 mb-4 h-16 w-16 rounded-full bg-[#8AC63C]/22 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                {card.badge && <span className={styles.ink}>{card.badge}</span>}
+                <div className="relative z-10 mt-3 mb-4 h-16 w-16 rounded-full bg-[#8AC63C]/22 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[24deg] transition-all duration-500 shadow-2xs">
                   <Image
                     src={card.icon}
                     alt=""
@@ -408,11 +436,11 @@ export default function DonatePage() {
                 <span
                   className={`relative z-10 mt-4 inline-flex items-center px-3.5 py-1 rounded-full font-display text-[12px] font-semibold transition-colors ${
                     selectedGivingWay === card.freq
-                      ? "bg-[#175883] text-white"
+                      ? styles.chosen
                       : "bg-[#175883]/10 text-[#175883] group-hover:bg-[#175883] group-hover:text-white"
                   }`}
                 >
-                  Select {card.freq}
+                  {selectedGivingWay === card.freq ? "✓ Chosen Plan" : `Select ${card.freq}`}
                 </span>
               </TiltedSpiralCard>
             ))}
@@ -421,7 +449,7 @@ export default function DonatePage() {
       </section>
 
       {/* 4. Where Money Goes: Small Gifts. Big Ripples. (Donation Box + Enlarged Image + Quote Below + Centered CTA) */}
-      <section ref={whereSec.ref} className="relative overflow-hidden py-20 sm:py-24 bg-white">
+      <section ref={whereSec.ref} className={`relative overflow-hidden py-20 sm:py-24 bg-white ${styles.ripples}`}>
         <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
           <div
             className={`relative mb-5 transition-all duration-700 ease-out ${
@@ -469,14 +497,15 @@ export default function DonatePage() {
 
                 {/* 3 Points Inside as Sticky Note Slips */}
                 <div className="flex-1 flex flex-col justify-between p-4 sm:p-5 gap-3.5">
-                  {smallGiftsNotes.map(({ title, description, Icon, tiltDeg, bg, border }) => (
+                  {smallGiftsNotes.map(({ title, description, outcome, Icon, tiltDeg, bg, border }) => (
                     <div
                       key={title}
-                      className="group rounded-xl p-4 shadow-[0_6px_16px_-4px_rgba(23,88,131,0.14)] hover:shadow-[0_14px_28px_-6px_rgba(23,88,131,0.22)] transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-0.5 flex items-start gap-3.5"
+                      tabIndex={0}
+                      className={`group ${styles.slip} rounded-xl p-4 shadow-[0_6px_16px_-4px_rgba(23,88,131,0.14)] hover:shadow-[0_14px_28px_-6px_rgba(23,88,131,0.22)] transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-0.5 flex items-start gap-3.5`}
                       style={{
                         backgroundColor: bg,
                         border: `1.5px solid ${border}`,
-                        transform: `rotate(${tiltDeg}deg)`,
+                        rotate: `${tiltDeg}deg`,
                       }}
                     >
                       <span className="w-9 h-9 rounded-lg bg-white border border-[#175883]/20 text-[#175883] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs group-hover:scale-105 group-hover:bg-[#175883] group-hover:text-white transition-all">
@@ -489,6 +518,7 @@ export default function DonatePage() {
                         <p className="font-prose text-[13.5px] text-[#444444] leading-relaxed">
                           {description}
                         </p>
+                        <span className={styles.caption}>{outcome}</span>
                       </div>
                     </div>
                   ))}
@@ -503,7 +533,7 @@ export default function DonatePage() {
                   aria-hidden="true"
                   className="absolute inset-2 rounded-tl-[32px] rounded-br-[32px] rounded-tr-[14px] rounded-bl-[14px] bg-[#8AC63C] rotate-[2.2deg] shadow-md"
                 />
-                <div className="relative w-full h-full min-h-[340px] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] overflow-hidden border-2 border-white shadow-[0_24px_48px_-12px_rgba(23,88,131,0.3)] -rotate-[1deg] hover:rotate-0 transition-transform duration-500">
+                <div className={`${styles.volunteer} relative w-full h-full min-h-[340px] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] overflow-hidden border-2 border-white shadow-[0_24px_48px_-12px_rgba(23,88,131,0.3)] -rotate-[1deg] hover:rotate-0 transition-transform duration-500`}>
                   <Image
                     src="/website-images/small_gifts_volunteer.jpg"
                     alt="Geofroggy volunteers collaborating"
@@ -527,7 +557,11 @@ export default function DonatePage() {
               showTearLine={false}
               bodyClassName="pt-8 pb-6 px-6 sm:px-9"
             >
-              <blockquote className="border-l-4 border-[#8AC63C] pl-4 sm:pl-5 font-prose text-[15px] sm:text-[16px] text-[#3F3F3F] leading-relaxed">
+              <div className={styles.pond} aria-hidden="true">
+                <span className={styles.water} />
+                <ExplorerRig pose={0} />
+              </div>
+              <blockquote className="sm:pr-36 border-l-4 border-[#8AC63C] pl-4 sm:pl-5 font-prose text-[15px] sm:text-[16px] text-[#3F3F3F] leading-relaxed">
                 Every contribution helps us grow with integrity—and when we have more than we need, we give back. Our long-term goal is to fund cultural education, support young storytellers, and keep the world a little more connected.
               </blockquote>
             </SpiralDiaryCard>
@@ -538,7 +572,7 @@ export default function DonatePage() {
             <button
               type="button"
               onClick={scrollToForm}
-              className="btn-theme animate-btn-shake gap-2 active:scale-95 cursor-pointer"
+              className={`btn-theme gap-2 active:scale-95 cursor-pointer ${styles.donateNow}`}
             >
               <Heart className="w-4 h-4 fill-current" />
               Donate Now
@@ -548,7 +582,7 @@ export default function DonatePage() {
       </section>
 
       {/* 5. Compact "Make Your Gift" Form with Rectangle-19 backdrop */}
-      <section id="donate-form" ref={formSec.ref} className="relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-white border-t border-secondary/15">
+      <section id="donate-form" ref={formSec.ref} className="scroll-mt-16 relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-white border-t border-secondary/15">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -599,7 +633,8 @@ export default function DonatePage() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="relative space-y-4">
+                <span key={reaction} className={styles.mascot} aria-hidden="true" />
                 {/* Frequency Selector */}
                 <div>
                   <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
@@ -610,7 +645,7 @@ export default function DonatePage() {
                       <button
                         key={freq}
                         type="button"
-                        onClick={() => setFrequency(freq)}
+                        onClick={() => { setFrequency(freq); setSelectedGivingWay(null); }}
                         className={`h-10 py-1.5 px-3 rounded-full text-[13px] font-display font-semibold border-2 transition-all cursor-pointer active:scale-95 ${
                           frequency === freq
                             ? "bg-primary border-primary text-white shadow-xs"
@@ -629,11 +664,15 @@ export default function DonatePage() {
                     Select Amount (USD)
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                    {amounts.map((amt) => (
+                    {gifts.map(({ amount: amt }) => (
                       <button
                         key={amt}
                         type="button"
+                        aria-pressed={selectedAmount === amt}
+                        onPointerEnter={() => setReaction(value => value + 1)}
+                        onFocus={() => setReaction(value => value + 1)}
                         onClick={() => {
+                          setReaction(value => value + 1);
                           setSelectedAmount(amt);
                           setCustomAmount("");
                         }}
@@ -740,11 +779,23 @@ export default function DonatePage() {
                   />
                 </div>
 
+                <div className={styles.unlock} aria-live="polite">
+                  <span key={finalAmount} className={styles.giftStamp}>
+                    <Heart size={18} fill="currentColor" />
+                  </span>
+                  <div>
+                    <p className="font-display font-semibold text-primary">What Your Gift Unlocks</p>
+                    <p className="text-sm">
+                      {milestone ? `Example: ${milestone.outcome}` : "Your gift supports community storytelling."}
+                    </p>
+                  </div>
+                </div>
+
                 {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={finalAmount <= 0}
-                  className="btn-theme animate-btn-shake w-full !py-3.5 !text-[15.5px] disabled:opacity-50 gap-2 active:scale-95 cursor-pointer"
+                  className="btn-theme w-full !py-3.5 !text-[15.5px] disabled:opacity-50 gap-2 active:scale-95 cursor-pointer"
                 >
                   <Heart className="w-5 h-5 fill-current" />
                   Give ${finalAmount} {frequency === "One - Time" ? "Now" : `(${frequency})`}
@@ -762,7 +813,7 @@ export default function DonatePage() {
             facesSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="relative flex items-center justify-center w-full md:h-[456px] lg:h-[505px] xl:h-[500px] [--orbit-rx:315px] [--orbit-ry:185px] lg:[--orbit-rx:420px] lg:[--orbit-ry:200px] xl:[--orbit-rx:510px] xl:[--orbit-ry:195px]">
+          <div className={`${styles.orbit} relative flex items-center justify-center w-full md:h-[456px] lg:h-[505px] xl:h-[500px] [--orbit-rx:315px] [--orbit-ry:185px] lg:[--orbit-rx:420px] lg:[--orbit-ry:200px] xl:[--orbit-rx:510px] xl:[--orbit-ry:195px]`}>
             {/* Faint Concentric Elliptical Orbit Track Rings (Desktop/Tablet) */}
             <div
               aria-hidden="true"
@@ -775,15 +826,14 @@ export default function DonatePage() {
 
             {/* Continuously Revolving Elliptical Portraits (Never Pauses on Hover; Portraits Stay Circular & Upright) */}
             <div
-              aria-hidden="true"
-              className="pointer-events-none hidden md:block absolute inset-0"
+              className="pointer-events-none hidden md:block absolute inset-0 z-20"
             >
               {communityFaces.map((face) => {
                 const xDelay = -((face.angle / 360) * ORBIT_DURATION_SEC);
                 const yDelay = -((((face.angle + 90) % 360) / 360) * ORBIT_DURATION_SEC);
 
                 return (
-                  <div key={face.src} className="absolute left-1/2 top-1/2">
+                  <div key={face.avatar} className="absolute left-1/2 top-1/2">
                     <div
                       className="animate-ellipse-x"
                       style={{ animationDelay: `${xDelay.toFixed(3)}s` }}
@@ -793,17 +843,7 @@ export default function DonatePage() {
                         style={{ animationDelay: `${yDelay.toFixed(3)}s` }}
                       >
                         <div className="-translate-x-1/2 -translate-y-1/2">
-                          <div
-                            className={`pointer-events-auto relative ${face.size} rounded-full overflow-hidden border-[3px] border-white ring-2 ring-[#8AC63C]/45 shadow-[0_10px_24px_-6px_rgba(23,88,131,0.3)] hover:scale-110 transition-transform duration-300`}
-                          >
-                            <Image
-                              src={face.src}
-                              alt={face.alt}
-                              fill
-                              loading="eager"
-                              className="object-cover"
-                            />
-                          </div>
+                          <Portrait person={face} />
                         </div>
                       </div>
                     </div>
@@ -836,20 +876,9 @@ export default function DonatePage() {
               </p>
 
               {/* Mobile Portrait Cluster */}
-              <div className="flex flex-wrap items-center justify-center gap-3.5 mt-8 md:hidden">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-10 mt-8 md:hidden">
                 {communityFaces.map((face) => (
-                  <div
-                    key={face.src}
-                    className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white ring-2 ring-[#8AC63C]/45 shadow-md animate-float-gentle"
-                  >
-                    <Image
-                      src={face.src}
-                      alt={face.alt}
-                      fill
-                      loading="eager"
-                      className="object-cover"
-                    />
-                  </div>
+                  <Portrait key={face.avatar} person={face} />
                 ))}
               </div>
             </div>
@@ -864,7 +893,8 @@ export default function DonatePage() {
             {movementStats.map((stat, idx) => (
               <div
                 key={stat.label}
-                className={`rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] bg-white border border-[#175883]/18 px-5 py-6 text-center shadow-[0_8px_22px_-8px_rgba(23,88,131,0.14)] hover:-translate-y-1 hover:border-[#8AC63C] transition-all duration-700 ease-out ${
+                tabIndex={0}
+                className={`${styles.stat} rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] bg-white border border-[#175883]/18 px-5 py-6 text-center shadow-[0_8px_22px_-8px_rgba(23,88,131,0.14)] hover:-translate-y-1 hover:border-[#8AC63C] transition-all duration-700 ease-out ${
                   statsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                 }`}
                 style={{ transitionDelay: `${idx * 90}ms` }}

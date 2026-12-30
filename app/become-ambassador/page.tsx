@@ -1,8 +1,10 @@
 "use client";
 
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
+import ApplicationGuide from "./ApplicationGuide";
+import styles from "./ApplicationGuide.module.css";
 import { Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
@@ -96,6 +98,8 @@ export default function BecomeAmbassadorPage() {
     whyAmbassador: "",
     agreed: false,
   });
+  const [activeStep, setActiveStep] = useState(0);
+  const [validEmail, setValidEmail] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
@@ -103,21 +107,27 @@ export default function BecomeAmbassadorPage() {
   const voicesSec = useSectionReveal(0.12);
   const formSec = useSectionReveal(0.12);
 
-  const completionPct = useMemo(() => {
-    const checks = [
-      formData.name.trim().length > 0,
-      formData.country.trim().length > 0,
-      formData.email.trim().length > 0,
-      formData.briefIntroduction.trim().length > 0,
-      formData.whyAmbassador.trim().length > 0,
-      formData.agreed,
-    ];
-    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
-  }, [formData]);
+  const checks = [
+    Boolean(formData.name.trim()),
+    Boolean(formData.country.trim()),
+    validEmail,
+    Boolean(formData.briefIntroduction.trim()),
+    Boolean(formData.whyAmbassador.trim()),
+    formData.agreed,
+  ];
+
+  function updateDetails(field: "name" | "country" | "email", input: HTMLInputElement) {
+    const next = { ...formData, [field]: input.value };
+    const emailOK = field === "email" ? input.validity.valid : validEmail;
+    setFormData(next);
+    setValidEmail(emailOK);
+    if (next.name.trim() && next.country.trim() && emailOK) setActiveStep(1);
+    else setActiveStep(0);
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.name && formData.email && formData.country && formData.agreed) {
+    if (checks.every(Boolean)) {
       unlockAudio();
       playSuccessChime();
       setSubmitted(true);
@@ -127,7 +137,7 @@ export default function BecomeAmbassadorPage() {
   const currentVoice = testimonials[activeTestimonial];
 
   return (
-    <div className="min-h-screen bg-white overflow-hidden">
+    <div className={`min-h-screen bg-white ${styles.trackerPage}`}>
       {/* 1. Hero Header */}
       <PageHeroBanner
         image="/website-images/ambassador_hero_bg.png"
@@ -376,33 +386,21 @@ export default function BecomeAmbassadorPage() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Interactive completion bar */}
-                <div>
-                  <div className="flex items-center justify-between font-display text-[12px] font-semibold text-[#175883] mb-1.5">
-                    <span>Application Progress</span>
-                    <span>{completionPct}%</span>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-[#EDF4E3] overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500 ease-out"
-                      style={{
-                        width: `${completionPct}%`,
-                        background: "linear-gradient(90deg, #175883 0%, #8AC63C 100%)",
-                      }}
-                    />
-                  </div>
-                </div>
+              <form onSubmit={handleSubmit} className="space-y-5 [&_input]:scroll-mt-[265px] [&_textarea]:scroll-mt-[265px]">
+                <ApplicationGuide checks={checks} active={activeStep} />
 
                 <div>
-                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                  <label htmlFor="name" className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                     Full Name *
                   </label>
                   <input
                     type="text"
                     required
+                    pattern=".*\S.*"
+                    id="name"
+                    onFocus={() => setActiveStep(0)}
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={event => updateDetails("name", event.target)}
                     placeholder="e.g. Amina Diallo"
                     className="w-full h-11 px-4 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                   />
@@ -410,28 +408,33 @@ export default function BecomeAmbassadorPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                    <label htmlFor="country" className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                       Country or Region *
                     </label>
                     <input
                       type="text"
                       required
+                      pattern=".*\S.*"
+                      id="country"
+                      onFocus={() => setActiveStep(0)}
                       value={formData.country}
-                      onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                      onChange={event => updateDetails("country", event.target)}
                       placeholder="e.g. Senegal"
                       className="w-full h-11 px-4 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                    <label htmlFor="email" className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                       Email Address *
                     </label>
                     <input
                       type="email"
                       required
+                      id="email"
+                      onFocus={() => setActiveStep(0)}
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={event => updateDetails("email", event.target)}
                       placeholder="amina@example.com"
                       className="w-full h-11 px-4 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                     />
@@ -439,11 +442,13 @@ export default function BecomeAmbassadorPage() {
                 </div>
 
                 <div>
-                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                  <label htmlFor="optionalLinks" className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                     Social Profile or Portfolio Links (Optional)
                   </label>
                   <input
                     type="text"
+                    id="optionalLinks"
+                    onFocus={() => setActiveStep(1)}
                     value={formData.optionalLinks}
                     onChange={(e) => setFormData({ ...formData, optionalLinks: e.target.value })}
                     placeholder="Instagram, LinkedIn, or writing sample"
@@ -452,28 +457,38 @@ export default function BecomeAmbassadorPage() {
                 </div>
 
                 <div>
-                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                  <label htmlFor="briefIntroduction" className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                     Brief Introduction & Community Background *
                   </label>
                   <textarea
                     rows={3}
                     required
+                    id="briefIntroduction"
+                    onFocus={() => setActiveStep(1)}
                     value={formData.briefIntroduction}
-                    onChange={(e) => setFormData({ ...formData, briefIntroduction: e.target.value })}
+                    onChange={event => {
+                      setFormData({ ...formData, briefIntroduction: event.target.value });
+                      setActiveStep(event.target.value.trim() ? 2 : 1);
+                    }}
                     placeholder="Tell us about yourself and your connection to your local culture..."
                     className="w-full p-3.5 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
+                  <label htmlFor="whyAmbassador" className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
                     What Stories From Your Region Need to Be Heard? *
                   </label>
                   <textarea
                     rows={3}
                     required
+                    id="whyAmbassador"
+                    onFocus={() => setActiveStep(2)}
                     value={formData.whyAmbassador}
-                    onChange={(e) => setFormData({ ...formData, whyAmbassador: e.target.value })}
+                    onChange={event => {
+                      setFormData({ ...formData, whyAmbassador: event.target.value });
+                      setActiveStep(event.target.value.trim() ? 3 : 2);
+                    }}
                     placeholder="Traditions, voices, or local scenes you hope to spotlight..."
                     className="w-full p-3.5 rounded-xl border-2 border-[#175883]/20 bg-white font-prose text-[14.5px] text-[#1F1F1F] focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all"
                   />
@@ -483,6 +498,8 @@ export default function BecomeAmbassadorPage() {
                   <input
                     type="checkbox"
                     required
+                    id="agreed"
+                    onFocus={() => setActiveStep(3)}
                     checked={formData.agreed}
                     onChange={(e) => setFormData({ ...formData, agreed: e.target.checked })}
                     className="mt-1 w-4 h-4 accent-[#175883] rounded border-gray-300"
@@ -494,7 +511,7 @@ export default function BecomeAmbassadorPage() {
 
                 <button
                   type="submit"
-                  className="btn-theme animate-btn-shake w-full !py-3.5 active:scale-95 cursor-pointer"
+                  className="btn-theme w-full !py-3.5 active:scale-95 cursor-pointer"
                 >
                   Submit Ambassador Application
                 </button>

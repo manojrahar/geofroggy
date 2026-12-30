@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   scroll-margin-top: 84px;
-  z-index: 31;
+  z-index: 1;
   overflow: hidden;
   color: #0c192d;
 }
@@ -38,7 +38,7 @@
 .hint { margin-top: 1em; color: #146239; font-weight: 600; }
 .fallback { position: absolute; right: 15%; }
 @media(max-width: 800px) {
-  .inner { padding-block: 42px; display: grid; text-align: center; }
+  .inner { padding-block: 42px 128px; display: grid; text-align: center; }
   .copy { display: contents; }
   .eyebrow { font-size: 19px; }
   .tagline { font-size: 16px; }
@@ -50,5 +50,28 @@
 }
 .lens {display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:42px;padding:8px 16px;border-radius:24px;border:1px solid #658a6d;color:#104c2a;font-size:15px;font-weight:600;justify-self:center}
 .lens:hover,.lens[aria-pressed=true] {background:#104c2a;color:white}
-.tip {margin-top:8px;max-width:32ch;font-size:15px;color:#175883;justify-self:center}
+.tip {margin-top:8px;max-width:32ch;font-size:15px;color:#175883}
 .scene[data-zoom=true] {cursor:crosshair}
+
+.copy > button[aria-haspopup="dialog"] {
+  display: flex;
+  scroll-margin-bottom: 88px;
+  width: fit-content;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 10px 16px;
+  border: 1px solid #17588355;
+  border-radius: 16px;
+  background: #ffffff9e;
+  color: #175883;
+  text-align: left;
+}
+.copy > button[aria-haspopup="dialog"]:hover {
+  background: #eef6fc;
+  border-color: #175883;
+}
+.copy > button[aria-haspopup="dialog"] svg { flex-shrink: 0; }
+@media (max-width: 800px) {
+  .tip { justify-self: center; }
+  .copy > button[aria-haspopup="dialog"] { justify-self: center; }
+}

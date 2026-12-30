@@ -2,6 +2,10 @@
 
 
 import React, { useState } from "react";
+import ExplorerRig from "../ExplorerRig";
+import { NewsPeek } from "../news/NewsHopGrid";
+import { Curator, MediaInquiries, PressKit } from "./MediaExtras";
+import styles from "./MediaExtras.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,10 +14,8 @@ import {
   BookOpen,
   Briefcase,
   Camera,
-  Check,
   Download,
   FileText,
-  Mail,
   Megaphone,
   Newspaper,
 } from "lucide-react";
@@ -22,7 +24,7 @@ import ParallaxAccent from "@/components/ParallaxAccent";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import MediaAboutJournal from "@/components/media/MediaAboutJournal";
 import { useSectionReveal } from "@/lib/useSectionReveal";
-import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
+
 
 const pressKitHighlights = [
   { label: "Company Overview PDF", Icon: FileText },
@@ -34,8 +36,8 @@ const pressKitHighlights = [
 const brandAssets = [
   {
     title: "Primary Brand Logos",
-    format: "PNG, SVG, WebP",
-    desc: "Horizontal lockups, isolated frog icon, and monochrome versions for light and dark backgrounds.",
+    format: "PNG",
+    desc: "Official GeoFroggy logo for digital use.",
     icon: "/website-images/brand_asset_icon1.png",
   },
   {
@@ -52,7 +54,7 @@ const brandAssets = [
   },
   {
     title: "Brand Voice & Standards",
-    format: "PDF (12 MB)",
+    format: "Guide",
     desc: "Our ethos, editorial guidelines, interview principles, and community storytelling values.",
     icon: "/website-images/brand_asset_icon4.png",
   },
@@ -95,18 +97,11 @@ const partnerHighlights = [
 ];
 
 export default function MediaContent() {
-  const [downloadedPack, setDownloadedPack] = useState<string | null>(null);
+  const [shot, setShot] = useState<number | null>(null);
   const assetsSec = useSectionReveal(0.12);
   const pressKitSec = useSectionReveal(0.12);
   const mentionsSec = useSectionReveal(0.12);
   const gallerySec = useSectionReveal(0.12);
-
-  const handleDownloadTrigger = (packName: string) => {
-    unlockAudio();
-    playSuccessChime();
-    setDownloadedPack(packName);
-    setTimeout(() => setDownloadedPack(null), 3200);
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -117,14 +112,6 @@ export default function MediaContent() {
         badge="Geofroggy Media Hub"
         title="Assets to Amplify Geofroggy."
       />
-
-      {/* Download toast feedback */}
-      {downloadedPack && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 bg-[#175883] text-white px-5 py-3 rounded-full shadow-2xl border-2 border-[#8ac63c] font-display text-[14px]">
-          <Check className="w-4 h-4 text-[#8ac63c]" />
-          <span>Prepared download: {downloadedPack}</span>
-        </div>
-      )}
 
       {/* 2. About Geofroggy */}
       <MediaAboutJournal />
@@ -165,7 +152,7 @@ export default function MediaContent() {
               />
             </div>
             <p className="font-prose text-[16.5px] text-[#4B4B4B] max-w-2xl mx-auto mt-4">
-              Download high-resolution logos, brand guidelines, color palettes, and typography packages.
+              Download the logo or request a guide from the press team.
             </p>
           </div>
 
@@ -173,17 +160,15 @@ export default function MediaContent() {
             {/* Left: 4 Cleanly Outlined Mac/Desktop Folders */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {brandAssets.map((asset, i) => (
-                <button
+                <a
                   key={asset.title}
-                  type="button"
-                  onClick={() => handleDownloadTrigger(asset.title)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  className={`group relative block w-full text-left min-h-[214px] cursor-pointer select-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 transition-all duration-700 ease-out ${
+                  href={i === 0 ? "/website-images/main-logo.png" : `mailto:press@geofroggy.com?subject=${encodeURIComponent(asset.title)}`}
+                  download={i === 0 ? "GeoFroggy-logo.png" : undefined}
+                  className={`group ${styles.folder} relative block w-full text-left min-h-[214px] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary transition-all duration-700 ease-out ${
                     assetsSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}
                   style={{
                     transitionDelay: `${i * 90}ms`,
-                    outline: "none",
                     WebkitTapHighlightColor: "transparent",
                   }}
                 >
@@ -201,7 +186,7 @@ export default function MediaContent() {
                       width="126"
                       height="25"
                       viewBox="0 0 126 25"
-                      className="pointer-events-none absolute top-0 left-0 text-[#16537C] group-hover:text-[#1D699B] transition-colors duration-300"
+                      className={`${styles.tab} pointer-events-none absolute top-0 left-0 text-[#16537C] group-hover:text-[#1D699B] transition-colors duration-300`}
                     >
                       <path
                         fill="currentColor"
@@ -216,11 +201,9 @@ export default function MediaContent() {
                       />
                     </svg>
 
-                    {/* Peeking White Paper File Tucked Inside Folder */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-[29px] left-[18px] right-[18px] h-6 rounded-t-[7px] bg-white border border-[#0E3B5A]/30 shadow-[0_-1px_4px_rgba(12,44,68,0.12)] transition-transform duration-300 group-hover:-translate-y-1"
-                    />
+                    <div className={styles.sheet} aria-hidden="true">
+                      <Image src={asset.icon} alt="" width={23} height={23} />
+                    </div>
 
                     {/* Folder Front Pocket (Uniform Outline + Inner White Highlight Rim) */}
                     <div
@@ -258,18 +241,18 @@ export default function MediaContent() {
 
                       <div className="pt-2.5 mt-2 border-t border-[#175883]/15 flex items-center justify-between">
                         <span className="inline-flex items-center gap-1.5 text-[12.5px] font-display font-bold text-[#124263] group-hover:text-[#082236] transition-colors">
-                          <Download className="w-3.5 h-3.5" /> Download Pack
+                          {i === 0 ? <><Download size={15} /> Download logo</> : <>Request guide <ArrowUpRight size={15} /></>}
                         </span>
                       </div>
                     </div>
                   </div>
-                </button>
+                </a>
               ))}
             </div>
 
             {/* Right: Enlarged Floating Laptop Mockup Shifted Right */}
             <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[780px] lg:w-[118%] lg:max-w-none aspect-[16/11] animate-float-gentle lg:translate-x-8 xl:translate-x-12">
+              <div className={`${styles.laptop} relative w-full max-w-[780px] aspect-[16/11]`}>
                 <Image
                   src="/website-images/laptop_mockup.png"
                   alt="Geofroggy on laptop"
@@ -277,6 +260,7 @@ export default function MediaContent() {
                   loading="eager"
                   className="object-contain drop-shadow-[0_22px_40px_rgba(23,88,131,0.24)]"
                 />
+                <Curator />
               </div>
             </div>
           </div>
@@ -333,7 +317,7 @@ export default function MediaContent() {
                 {pressKitHighlights.map(({ label, Icon }) => (
                   <div
                     key={label}
-                    className="flex items-center gap-3 rounded-xl bg-white border border-[#175883]/20 px-3.5 py-2.5 shadow-2xs"
+                    className={`${styles.chip} flex items-center gap-3 rounded-xl bg-white border border-[#175883]/20 px-3.5 py-2.5 shadow-2xs`}
                   >
                     <span className="w-8 h-8 rounded-lg bg-[#8AC63C]/18 text-[#5B8E14] flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" />
@@ -345,32 +329,8 @@ export default function MediaContent() {
                 ))}
               </div>
 
-              <div className="p-4 bg-white rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] border border-[#175883]/20 shadow-xs flex items-center gap-4 mb-6">
-                <div className="w-11 h-11 rounded-full bg-secondary/20 flex items-center justify-center text-secondary shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-display font-semibold text-[15.5px] text-[#1F1F1F]">
-                    Direct Media Inquiries
-                  </h4>
-                  <a
-                    href="mailto:press@geofroggy.com"
-                    className="font-prose text-[14px] text-primary hover:underline font-medium"
-                  >
-                    press@geofroggy.com
-                  </a>
-                </div>
-              </div>
-
-              <div>
-                <button
-                  type="button"
-                  onClick={() => handleDownloadTrigger("Complete Press Kit (45 MB)")}
-                  className="btn-theme gap-2 active:scale-95 cursor-pointer"
-                >
-                  <Download className="w-4 h-4" /> Download Complete Press Kit (45 MB)
-                </button>
-              </div>
+              <MediaInquiries />
+              <PressKit />
             </div>
           </div>
         </div>
@@ -419,14 +379,17 @@ export default function MediaContent() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-20">
             {mediaCoverage.map((m, i) => (
               <InteractiveTiltCard
                 key={m.title}
+                allowOverflow
                 revealed={mentionsSec.revealed}
                 delayMs={i * 120}
               >
-                <Link href={m.href} className="p-4 flex flex-col h-full relative z-10">
+                <Link href={m.href} className={`p-4 flex flex-col h-full relative z-10 ${styles.clipping}`}>
+                  {i === 0 && <NewsPeek />}
+                  <span className={styles.fold} aria-hidden="true" />
                   <div className="relative aspect-[16/10] w-full rounded-tl-[18px] rounded-br-[18px] rounded-tr-[8px] rounded-bl-[8px] overflow-hidden border border-[#175883]/15 mb-4">
                     <Image
                       src={m.image}
@@ -436,14 +399,15 @@ export default function MediaContent() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                     />
                   </div>
+                  {i === 0 && <span className={styles.ribbon}>Headline Clipping</span>}
                   <h3 className="font-display font-semibold text-[18px] text-primary group-hover:text-[#5B8E14] transition-colors leading-snug mb-4 flex-1 px-1">
                     {m.title}
                   </h3>
-                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-3 px-1">
+                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-3 pl-1 pr-5">
                     <span className="text-[13px] font-display font-semibold text-[#175883]">
                       {m.outlet}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#6FA523] group-hover:bg-[#5B8E14] px-3 py-1.5 text-[12px] font-display font-semibold text-white shadow-xs transition-colors shrink-0">
+                    <span className={styles.articleLink}>
                       Read article
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
@@ -485,43 +449,56 @@ export default function MediaContent() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 pt-20">
             {galleryImages.map((img, idx) => (
               <div
                 key={img.src}
-                className={`group rounded-tl-[24px] rounded-br-[24px] rounded-tr-[10px] rounded-bl-[10px] overflow-hidden bg-white border-2 border-[#175883]/35 hover:border-[#8AC63C] shadow-[0_12px_28px_-6px_rgba(23,88,131,0.16)] hover:shadow-[0_22px_40px_-8px_rgba(23,88,131,0.26)] transition-all duration-500 ease-out flex flex-col ${
-                  gallerySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-                style={{ transitionDelay: `${idx * 80}ms` }}
+                className="relative"
+                onPointerEnter={() => setShot(idx)}
+                onFocus={() => setShot(idx)}
+                onPointerLeave={() => setShot(null)}
+                onBlur={() => setShot(null)}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#175883]/15">
-                  <Image
-                    src={img.src}
-                    alt={img.caption}
-                    fill
-                    loading="eager"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                  />
-                </div>
-
-                <div className="p-4 flex items-center justify-between gap-3 flex-1">
-                  <div>
-                    <h3 className="font-display font-semibold text-[14.5px] text-[#1F1F1F] leading-snug">
-                      {img.caption}
-                    </h3>
-                    <p className="font-prose text-[11.5px] text-[#6E6E6E] mt-0.5">
-                      Press Editorial · High-Res JPG
-                    </p>
+                {(shot === idx || (shot === null && idx === 2)) && (
+                  <div className={styles.photographer} data-active={shot === idx} aria-hidden="true">
+                    <ExplorerRig pose={2} />
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDownloadTrigger(`${img.caption} (High-Res JPG)`)}
-                    aria-label={`Download ${img.caption}`}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#175883]/10 hover:bg-[#175883] text-[#175883] hover:text-white px-3 py-1.5 text-[12px] font-display font-semibold transition-colors shrink-0 cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    Save
-                  </button>
+                )}
+                  <div className={`group h-full ${styles.galleryCard} rounded-tl-[24px] rounded-br-[24px] rounded-tr-[10px] rounded-bl-[10px] overflow-hidden bg-white border-2 border-[#175883]/35 hover:border-[#8AC63C] shadow-[0_12px_28px_-6px_rgba(23,88,131,0.16)] hover:shadow-[0_22px_40px_-8px_rgba(23,88,131,0.26)] transition-all duration-500 ease-out flex flex-col ${
+                    gallerySec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                  }`}
+                  style={{ transitionDelay: `${idx * 80}ms` }}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#175883]/15">
+                    <Image
+                      src={img.src}
+                      alt={img.caption}
+                      fill
+                      loading="eager"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                    <span className={styles.credit}>Attribution: © GeoFroggy</span>
+                  </div>
+
+                  <div className="p-4 flex items-center justify-between gap-3 flex-1">
+                    <div>
+                      <h3 className="font-display font-semibold text-[14.5px] text-[#1F1F1F] leading-snug">
+                        {img.caption}
+                      </h3>
+                      <p className="font-prose text-[11.5px] text-[#6E6E6E] mt-0.5">
+                        Press Editorial · PNG
+                      </p>
+                    </div>
+                    <a
+                      href={img.src}
+                      download
+                      aria-label={`Download ${img.caption}`}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#175883]/10 hover:bg-[#175883] text-[#175883] hover:text-white px-3 py-1.5 text-[12px] font-display font-semibold transition-colors shrink-0 cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Save
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
@@ -577,12 +554,12 @@ export default function MediaContent() {
               ))}
             </div>
 
-            <Link
-              href="/submit-story"
-              className="btn-theme active:scale-95"
-            >
-              Become a Contributor
-            </Link>
+            <div className={styles.invitation}>
+              <span aria-hidden="true"><ExplorerRig pose={6} /></span>
+              <Link href="/submit-story" className="btn-theme active:scale-95">
+                Become a Contributor
+              </Link>
+            </div>
           </div>
         </div>
       </section>

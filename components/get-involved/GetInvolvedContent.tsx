@@ -1,7 +1,10 @@
 "use client";
 
 
-import React from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Check, Pin } from "lucide-react";
+import ExplorerRig from "@/components/ExplorerRig";
+import styles from "./GetInvolved.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeroBanner from "@/components/PageHeroBanner";
@@ -11,6 +14,9 @@ import SoftboardPin, { type PinColor } from "@/components/SoftboardPin";
 const pathways: Array<{
   id: string;
   step: string;
+  role: string;
+  tip: string;
+  pose: number;
   tag: string;
   heading: string;
   description: string;
@@ -28,6 +34,9 @@ const pathways: Array<{
   {
     id: "share-story",
     step: "01",
+    role: "Storyteller",
+    tip: "Start with a memory",
+    pose: 1,
     tag: "Submit Story",
     heading: "Share Your Story",
     description:
@@ -46,6 +55,9 @@ const pathways: Array<{
   {
     id: "ambassador",
     step: "02",
+    role: "Ambassador",
+    tip: "Open worldwide",
+    pose: 5,
     tag: "Become an Ambassador",
     heading: "Represent Your Region",
     description:
@@ -64,6 +76,9 @@ const pathways: Array<{
   {
     id: "collaborate",
     step: "03",
+    role: "Partner",
+    tip: "Share your skills",
+    pose: 7,
     tag: "Volunteer or Partner",
     heading: "Collaborate With Us",
     description:
@@ -82,6 +97,9 @@ const pathways: Array<{
   {
     id: "donate-mission",
     step: "04",
+    role: "Supporter",
+    tip: "Give once or monthly",
+    pose: 6,
     tag: "Donate",
     heading: "Support Global Storytelling",
     description:
@@ -100,6 +118,68 @@ const pathways: Array<{
 ];
 
 export default function GetInvolvedContent() {
+  const board = useRef<HTMLDivElement>(null);
+  const guide = useRef<HTMLSpanElement>(null);
+  const previousStep = useRef(0);
+  const [inView, setInView] = useState(0);
+  const [preview, setPreview] = useState<number | null>(null);
+  const [chosen, setChosen] = useState<number[]>([]);
+  const [visited, setVisited] = useState<number[]>([]);
+  const active = preview ?? inView;
+
+  function previewRole(index: number) {
+    setPreview(index);
+  }
+
+  function jumpTo(index: number) {
+    const step = document.getElementById(pathways[index].id);
+    if (!step) return;
+    previewRole(index);
+    setVisited(current => current.includes(index) ? current : [...current, index]);
+    setInView(index);
+    step.focus({ preventScroll: true });
+    step.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
+  useEffect(() => {
+    const rows = board.current!.querySelectorAll<HTMLElement>("[data-step]");
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.find(entry => entry.isIntersecting);
+      if (visible) {
+        const index = Number((visible.target as HTMLElement).dataset.step);
+        setInView(index);
+        setPreview(current => current === index ? null : current);
+      }
+    }, { rootMargin: "-35% 0px -45% 0px" });
+    rows.forEach(row => observer.observe(row));
+    return () => observer.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    const previous = previousStep.current;
+    previousStep.current = active;
+    const frog = guide.current;
+    if (!frog || previous === active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const oldNode = board.current?.querySelector<HTMLElement>(`[data-node="${previous}"]`);
+    if (!oldNode) return;
+    const distance = oldNode.getBoundingClientRect().top - frog.parentElement!.getBoundingClientRect().top;
+    const nearby = Math.abs(distance) < window.innerHeight && window.innerWidth >= 1024;
+    const flight = frog.animate(nearby ? [
+      { transform: `translateY(${distance}px)` },
+      { transform: `translate(24px, ${distance / 2 - 34}px) rotate(9deg)` },
+      { transform: "translateY(-9px)" },
+      { transform: "none" },
+    ] : [
+      { transform: "translateY(12px) scale(.85)", opacity: 0 },
+      { transform: "translateY(-8px)", opacity: 1 },
+      { transform: "none" },
+    ], { duration: nearby ? 560 : 360, easing: "ease-out" });
+    return () => flight.cancel();
+  }, [active]);
+
   return (
     <div className="overflow-hidden min-h-screen bg-white">
       {/* 1. Hero Banner matching Geofroggy Community Header */}
@@ -135,11 +215,46 @@ export default function GetInvolvedContent() {
           </p>
         </div>
 
-        <div className="mx-auto max-w-6xl rounded-[28px] softboard-surface px-5 py-10 sm:px-10 sm:py-14 lg:px-12 lg:py-16 relative">
+        <div ref={board} className="mx-auto max-w-6xl rounded-[28px] softboard-surface px-5 py-10 sm:px-10 sm:py-14 lg:px-12 lg:py-16 relative">
+          <fieldset className={styles.roles}>
+            <legend className="font-display font-semibold text-primary text-xl">Choose Your Explorer Role</legend>
+            <div className={styles.choices}>
+              {pathways.map((step, index) => (
+                <label key={step.id} className={styles.role} data-active={active === index}
+                  onPointerEnter={() => previewRole(index)}
+                  onPointerLeave={() => setPreview(null)}
+                >
+                  <input
+                    type="checkbox"
+                    checked={chosen.includes(index)}
+                    aria-controls={step.id}
+                    onFocus={() => previewRole(index)}
+                    onBlur={() => setPreview(null)}
+                    onChange={event => {
+                      if (event.target.checked) {
+                        setChosen(current => [...current, index]);
+                        jumpTo(index);
+                      } else {
+                        setChosen(current => current.filter(value => value !== index));
+                      }
+                    }}
+                  />
+                  <Pin size={16} aria-hidden="true" />
+                  {step.role}
+                  {visited.includes(index) && <Check size={15} aria-hidden="true" />}
+                </label>
+              ))}
+            </div>
+            <div className={styles.tracker}>
+              <progress value={visited.length} max={pathways.length} aria-label="Roles previewed" />
+              <span>{visited.length} / {pathways.length} previewed</span>
+              {visited.length > 0 && <span className={styles.stamp} key={visited.length}>Path Previewed</span>}
+            </div>
+          </fieldset>
           {/* Continuous Vertical Spiral Spine Connecting Steps 1 -> 4 (Desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block absolute top-24 bottom-24 left-1/2 -translate-x-1/2 w-8 z-0 opacity-50"
+            className="pointer-events-none hidden lg:block absolute top-[320px] bottom-24 left-1/2 -translate-x-1/2 w-8 z-0 opacity-50"
           >
             <svg className="w-full h-full" preserveAspectRatio="none">
               <defs>
@@ -164,18 +279,31 @@ export default function GetInvolvedContent() {
           </div>
 
           <div className="space-y-14 sm:space-y-16 lg:space-y-20 relative z-10">
-            {pathways.map((sec) => (
+            {pathways.map((sec, index) => (
               <div
                 key={sec.id}
                 id={sec.id}
-                className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-20 scroll-mt-24"
+                data-step={index}
+                data-active={active === index}
+                tabIndex={-1}
+                onPointerEnter={() => previewRole(index)}
+                onPointerLeave={() => setPreview(null)}
+                onFocus={() => previewRole(index)}
+                onBlur={() => setPreview(null)}
+                className={`${styles.row} relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-24 scroll-mt-24`}
               >
-                {/* Center Timeline Spiral Node (Desktop) */}
+                {/* The guide sits above the active step number. */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none hidden lg:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
+                  data-node={index}
+                  className={styles.node}
                 >
-                  <div className="w-10 h-10 rounded-full bg-white border-2 border-[#8AC63C] ring-4 ring-[#ebf2e5] shadow-[0_8px_20px_-4px_rgba(23,88,131,0.28)] flex items-center justify-center font-display font-bold text-[13px] text-[#175883]">
+                  {active === index && (
+                    <span ref={guide} className={`playing ${styles.guide}`}>
+                      <ExplorerRig pose={sec.pose} />
+                    </span>
+                  )}
+                  <div className={styles.number}>
                     {sec.step}
                   </div>
                 </div>
@@ -199,9 +327,6 @@ export default function GetInvolvedContent() {
                           {sec.tag}
                         </span>
                       </div>
-                      <span className="lg:hidden rounded-full bg-[#175883]/10 px-2.5 py-0.5 font-display text-[12px] font-bold text-[#175883]">
-                        Step {sec.step}
-                      </span>
                     </div>
 
                     <h2 className="font-display text-[30px] sm:text-[34px] font-semibold leading-tight text-[#383838]">
@@ -223,7 +348,7 @@ export default function GetInvolvedContent() {
 
                     <Link
                       href={sec.buttonHref}
-                      className="btn-theme animate-btn-shake active:scale-95"
+                      className="btn-theme active:scale-95"
                     >
                       {sec.buttonText}
                     </Link>
@@ -233,7 +358,7 @@ export default function GetInvolvedContent() {
                 {/* Pinned D-Curve Cutout Image Column */}
                 <div className={`lg:col-span-6 ${sec.imageOrder}`}>
                   <div
-                    className={`group relative mx-auto max-w-[460px] transition-transform duration-500 ease-out hover:rotate-0 hover:-translate-y-1 ${sec.photoTilt}`}
+                    className={`group ${styles.photo} relative mx-auto max-w-[460px] transition-transform duration-500 ease-out hover:rotate-0 hover:-translate-y-1 ${sec.photoTilt}`}
                   >
                     <div className="relative w-full">
                       <SoftboardPin
@@ -249,6 +374,7 @@ export default function GetInvolvedContent() {
                         loading="eager"
                         className="block w-full h-auto drop-shadow-[0_18px_30px_rgba(23,56,28,0.22)]"
                       />
+                      <span className={`font-script ${styles.tip}`}>{sec.tip}</span>
                     </div>
                   </div>
                 </div>
@@ -258,7 +384,8 @@ export default function GetInvolvedContent() {
         </div>
 
         {/* Clean Community Quote & Contact Note Below the Board */}
-        <div className="mx-auto max-w-3xl text-center mt-12 sm:mt-14 px-2">
+        <div className={`mx-auto max-w-3xl text-center mt-12 sm:mt-14 px-2 ${styles.closing}`}>
+          <span className={styles.greeter} aria-hidden="true"><ExplorerRig pose={0} /></span>
           <p className="font-quote text-[19px] sm:text-[21px] font-semibold leading-relaxed text-[#175883]">
             “Culture endures when everyday people take a moment to share where they come from and welcome others to listen.”
           </p>

@@ -7,15 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { paintLens, paintSuitcase } from "./paintSuitcase";
 import styles from "./StorySuitcase.module.css";
 
-const stops = [
-  ["Hội An", "Vietnam", "Lanterns on the river", "At dusk, the yellow shopfronts fade into the shadows. A lantern lights up, then another. Look down at the river and you’ll see a second town, its colours stretching and breaking with each stroke of a paddle.", "Can you find the boat passing under the bridge?"],
-  ["Kyoto", "Japan", "A window full of spring", "From a train window, a flowering cherry tree is a brief flash of pink. Beneath its branches, friends spread picnic blankets and settle in for hours. The same spring afternoon moves at two different speeds.", "Watch the petals drift across the tracks."],
-  ["Jaipur", "India", "A trail of little flames", "A cotton wick leans against the rim of a little clay lamp. As evening falls, a family lights the first diya and carries its flame to the next. Soon there’s a path of light from the doorstep to the street.", "Look for the kite above the market."],
-  ["Giza", "Egypt", "Shadows on the sand", "The desert changes colour by the minute. From the foot of the pyramids the stone looks pale, almost white. Walk around to the shaded side and the same blocks turn a cool brown. A line of footprints leads over the ridge.", "Follow the camel across the dunes."],
-  ["Venice", "Italy", "A street made of water", "A single oar dips into the canal. From a bridge you can watch the gondolier turn the blade at the end of each stroke to steer around a corner. For a moment the painted buildings seem to dance in the wake.", "Find the reflection beneath the gondola."],
-  ["Maasai Mara", "Kenya", "First light on the grass", "The first shapes to emerge at dawn are the flat tops of the acacias. Then one of the smaller silhouettes moves. A giraffe stretches its neck into the branches as sunlight spills across the grass.", "Watch the sun rise behind the trees."],
-];
-
+import { stops } from "@/lib/suitcaseStories";
+import { StoryActions } from "../StoryActions";
 export default function StorySuitcase() {
   const passport = usePassport();
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -141,6 +134,16 @@ export default function StorySuitcase() {
     if (paused || reduced) wake.current();
   }
 
+  useEffect(() => {
+    const destination = new URLSearchParams(window.location.search).get("place");
+    const stop = stops.findIndex(([city]) => city === destination);
+    if (stop < 0) return;
+    setIndex(stop);
+    passport.collect(stops[stop][0]);
+    dialog.current?.showModal();
+    setReading(true);
+  }, []);
+
   const change = (step: number) => setIndex(i => (i + step + stops.length) % stops.length);
   return (
     <section id="story-suitcase" aria-labelledby="suitcase-title" className={styles.section}>
@@ -206,6 +209,14 @@ export default function StorySuitcase() {
         <p>{text}</p>
         <p className={styles.hint}>{detail}</p>
         {reading && <StampReceipt passport={passport} name={place}/>}
+        <StoryActions title={title} place={country} href={`/?place=${encodeURIComponent(place)}#story-suitcase`}
+          related={index === 0 ? stops[2] : index === 2 ? stops[0] : undefined}
+          onRelated={() => {
+            const next = index === 0 ? 2 : 0;
+            setIndex(next);
+            passport.collect(stops[next][0]);
+            dialog.current?.scrollTo(0, 0);
+          }} />
       </dialog>
     </section>
   );

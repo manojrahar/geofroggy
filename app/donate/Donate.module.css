@@ -1,0 +1,243 @@
+.tile, .slip, .stat, .portrait {
+  position: relative;
+  outline-offset: 4px;
+}
+.tile { transition: border-color .25s, background .25s; }
+.tile:is(:hover,:focus) {
+  background: #e9f5ff;
+  border-color: #77a9ce;
+}
+.caption {
+  display: block;
+  color: #315f22;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .35s, opacity .3s, margin .35s;
+}
+:is(.tile,.slip):is(:hover,:focus) .caption {
+  margin-top: 7px;
+  max-height: 5em;
+  opacity: 1;
+}
+.slip:is(:hover,:focus) { rotate: 0deg !important; }
+.quote {
+  position: relative;
+  margin-top: 112px;
+}
+.heartFrog {
+  position: absolute;
+  width: 140px;
+  right: 6%;
+  bottom: calc(100% - 9px);
+  z-index: 1;
+  filter: drop-shadow(0 6px 5px #213f2228);
+}
+.heartFrog::before, .heartFrog::after {
+  content: "";
+  position: absolute;
+  width: 12%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffad6cbb, transparent 70%);
+  opacity: 0;
+  left: 32%;
+  top: 31%;
+}
+.heartFrog::after { left: 54%; top: 26%; }
+.eye {
+  position: absolute;
+  left: 33%;
+  top: 24%;
+  width: 8%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 67% 27%, white 8%, #231c0e 16%, #49371e 52%, #1a190d 68%);
+  opacity: 0;
+  transform: scaleY(0);
+}
+.eye + .eye { left: 53%; top: 18%; }
+.ink, .giftStamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px double currentColor;
+  color: #447823;
+  background: #f8ffed;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ink {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  border-radius: 5px;
+  padding: 5px 9px;
+  opacity: 0;
+  transform: rotate(5deg);
+  transition: opacity .25s;
+}
+:global(.group):is(:hover,:focus-visible) .ink { opacity: 1; }
+.chosen {
+  border: 3px double #477924;
+  color: #355d1b;
+  background: #f4ffdc;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transform: rotate(-4deg);
+}
+.planRipple {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.volunteer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 35%, #ffffff70 50%, transparent 65%);
+  transform: translateX(-115%);
+  pointer-events: none;
+}
+.ripples:has(.donateNow:is(:hover,:focus-visible)) .volunteer { rotate: 0deg; }
+.pond {
+  position: absolute;
+  bottom: 2%;
+  right: 3%;
+  width: 118px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+.pond svg { width: 80px; position: relative; }
+.water, .water::before, .water::after {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #c6ecfb 0%, #e5f7ff 58%, transparent 75%);
+}
+.water::before, .water::after {
+  content: "";
+  inset: 0;
+  height: 100%;
+  border: 2px solid #76c6ed;
+  opacity: 0;
+  background: transparent;
+}
+.mascot {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  right: -4px;
+  top: -46px;
+  border: 3px double #8bb349;
+  border-radius: 50%;
+  background: #f1f9e8 url('/explorer/about-banner-frog.png') center 2px / 76px auto no-repeat;
+  box-shadow: 0 4px 8px #193f5120;
+  transform: rotate(9deg);
+  pointer-events: none;
+}
+.unlock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #aad47e;
+  background: linear-gradient(100deg, #eff9df, #f7fbfe);
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: #385331;
+}
+.giftStamp {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+.portrait {
+  pointer-events: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #8ac63c77, 0 10px 24px -6px #1758834d;
+  transition: transform .3s;
+}
+.portrait:is(:hover,:focus) { transform: scale(1.18); z-index: 3; }
+.tooltip {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  background: #175883;
+  color: white;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.portrait:is(:hover,:focus) .tooltip { opacity: 1; }
+.stat:is(:hover,:focus) { border-color: #7fbc34; }
+.stat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #8ac63c;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .portrait { width: 80px; height: 80px; }
+  .quote { margin-top: 108px; }
+}
+@media (max-width: 639px) {
+  .pond { position: relative; margin: 0 auto 20px; right: auto; }
+  .portrait { width: 56px; height: 56px; }
+  .portrait:first-child .tooltip { left: 0; transform: none; }
+  .portrait:last-child .tooltip { right: 0; left: auto; transform: none; }
+  .tooltip { font-size: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quote:hover .heartFrog :global(.heart-beat) { animation: var(--gesture) 1.6s ease-in-out infinite; }
+  .quote:hover .heartFrog { animation: cuddle 1.6s ease-in-out infinite; }
+  .quote:hover .eye { animation: blink 3.2s ease-in-out infinite; }
+  .quote:hover .heartFrog::before, .quote:hover .heartFrog::after { animation: blush 1.6s ease-in-out infinite; }
+  :global(.group):is(:hover,:focus-visible) .ink, .giftStamp, .chosen { animation: stamp .45s ease-out; }
+  .planRipple, .stat:is(:hover,:focus)::after { animation: expand .7s ease-out; }
+  .stat:is(:hover,:focus) { animation: borderPulse .9s ease-out; }
+  .ripples:has(.donateNow:is(:hover,:focus-visible)) .water::before,
+  .ripples:has(.donateNow:is(:hover,:focus-visible)) .water::after { animation: ripple 1.5s ease-out infinite; }
+  .ripples:has(.donateNow:is(:hover,:focus-visible)) .water::after { animation-delay: .45s; }
+  .ripples:has(.donateNow:is(:hover,:focus-visible)) .volunteer::after { animation: gleam .95s ease-out; }
+  .ripples:has(.donateNow:is(:hover,:focus-visible)) .pond :global(.rig-wave) { animation: var(--gesture) 1.8s ease-in-out; }
+  .mascot { animation: bounce .55s ease-out; }
+}
+@keyframes cuddle { 30%, 60% { transform: rotate(-4deg) translateY(-3px); } }
+@keyframes blink {
+  0%, 23%, 45%, 100% { opacity: 0; transform: scaleY(0); }
+  29%, 38% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes blush { 35%, 60% { opacity: .9; } }
+@keyframes stamp { from { opacity: 0; transform: scale(1.5) rotate(-16deg); } }
+@keyframes expand { from { opacity: .65; box-shadow: 0 0 0 0 #8ac63c77; } to { opacity: 0; box-shadow: 0 0 0 14px #8ac63c00; } }
+@keyframes borderPulse { 50% { box-shadow: 0 0 0 4px #8ac63c40; } }
+@keyframes ripple { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+@keyframes gleam { to { transform: translateX(115%); } }
+@keyframes bounce { 35% { transform: translateY(-12px) rotate(-14deg) scale(1.12); } 65% { transform: rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tile, .caption, .portrait, .tooltip, .volunteer { transition: none; }
+  .portrait:is(:hover,:focus) { transform: none; }
+  .orbit :global(.animate-ellipse-x), .orbit :global(.animate-ellipse-y) { animation-play-state: paused; }
+}

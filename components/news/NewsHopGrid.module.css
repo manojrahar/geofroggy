@@ -90,24 +90,24 @@
   right: 7px;
 }
 
-.stage > a:is(:hover, :focus-visible) .grip {
+a:is(:hover, :focus-visible) .grip {
   opacity: 1;
   transform: translateY(0);
 }
 
-.stage > a:is(:hover, :focus-visible) .face { transform: translateY(0); }
+a:is(:hover, :focus-visible) .face { transform: translateY(0); }
 
 @media (prefers-reduced-motion: no-preference) {
   .grip { transition: opacity .12s .18s, transform .15s .18s; }
   .face { transition: transform .26s ease-in; }
-  .stage > a:is(:hover, :focus-visible) .grip {
+  a:is(:hover, :focus-visible) .grip {
     transition-delay: 0s;
     animation: grip .32s ease-out;
   }
-  .stage > a:is(:hover, :focus-visible) .face {
+  a:is(:hover, :focus-visible) .face {
     transition: transform .44s .1s cubic-bezier(.22,.8,.26,1.15);
   }
-  .stage > a:is(:hover, :focus-visible) .lid {
+  a:is(:hover, :focus-visible) .lid {
     animation: blink 3s .54s infinite;
   }
 }

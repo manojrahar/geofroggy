@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useState } from "react";
 import Image from "next/image";
+import styles from "./Atlas.module.css";
 import { ArrowDown, Compass } from "lucide-react";
 
 interface EyeSpec {
@@ -77,9 +78,10 @@ function BlinkingFrog({
     side === "right" && hovered ? Math.max(idleBlink, pulse(hoverT, 180, 175)) : Math.max(idleBlink, hoverBlink),
   );
 
-  const gentleBob = Math.sin((time + (side === "left" ? 0 : 900)) * 0.0032) * 2.5;
-  const hoverLift = hovered ? -7 : 0;
-  const tilt = hovered ? (side === "left" ? 3.2 : -3.2) : 0;
+  const pull = pulse(time % 4400, 250, 1500);
+  const lean = hovered ? 1 : pull;
+  const tilt = (side === "left" ? -1 : 1) * lean * 9;
+  const lift = -8 * lean;
 
   const renderLid = (eye: EyeSpec, clipId: string, blink: number) => {
     if (blink <= 0.02) return null;
@@ -108,9 +110,10 @@ function BlinkingFrog({
 
   return (
     <div
-      className="relative transition-transform duration-300 ease-out select-none pointer-events-none"
+      className="relative transition-transform duration-150 ease-out select-none pointer-events-none"
       style={{
-        transform: `translateY(${(gentleBob + hoverLift).toFixed(1)}px) rotate(${tilt}deg)`,
+        transformOrigin: side === "left" ? "85% 43%" : "15% 43%",
+        transform: `translateY(${lift}px) rotate(${tilt}deg)`,
       }}
     >
       {/* Soft ground shadow */}
@@ -183,27 +186,40 @@ export default function LoadMoreBanner({
   onLoadMore: () => void;
 }) {
   const [hovered, setHovered] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [time, setTime] = useState(0);
+  const banner = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let start = 0;
+    let lastFrame = 0;
     const tick = (now: number) => {
-      setTime(now - start);
+      if (now - lastFrame >= 32) {
+        setTime(now - start);
+        lastFrame = now;
+      }
       frame = requestAnimationFrame(tick);
     };
+    let visible = false;
     const sync = () => {
       cancelAnimationFrame(frame);
       start = performance.now();
-      if (!reduce.matches && !document.hidden) {
+      if (visible && !reduce.matches && !document.hidden) {
         frame = requestAnimationFrame(tick);
       }
     };
-    sync();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      setVisible(visible);
+      sync();
+    });
+    observer.observe(banner.current!);
     reduce.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
       reduce.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
@@ -211,11 +227,15 @@ export default function LoadMoreBanner({
   }, []);
 
   return (
-    <div className="mt-12 flex justify-center">
+    <div className="mt-12 pt-4 flex justify-center">
       <div
+        ref={banner}
+        data-show={visible}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="group/banner relative inline-flex items-center justify-center max-w-full"
+        className="group/banner relative inline-flex items-center justify-center max-w-full motion-reduce:[&_*]:transition-none"
       >
         {/* Left Frog Buddy gripping left wooden banner rod */}
         <div className="relative z-20 -mr-3.5 sm:-mr-6 w-[58px] sm:w-[110px] shrink-0">
@@ -226,7 +246,7 @@ export default function LoadMoreBanner({
         <button
           type="button"
           onClick={onLoadMore}
-          className="relative z-10 flex items-center cursor-pointer active:scale-95 transition-transform duration-200 focus:outline-none"
+          className="relative z-10 flex min-w-0 items-center cursor-pointer active:scale-95 transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#175883]"
         >
           {/* Left turned wooden scroll handle */}
           <span
@@ -242,31 +262,31 @@ export default function LoadMoreBanner({
           <span
             className={`relative overflow-hidden flex items-center gap-1.5 sm:gap-3 px-2.5 sm:px-7 py-2.5 sm:py-4 rounded-2xl border-2 font-display font-bold text-[12.5px] sm:text-[17px] transition-all duration-300 shadow-[0_14px_30px_-8px_rgba(23,88,131,0.34)] ${
               hovered
-                ? "border-[#8AC63C] text-white -translate-y-1 shadow-[0_20px_38px_-8px_rgba(23,88,131,0.45)]"
+                ? "border-[#b98c3f] text-[#65441d] -translate-y-1 shadow-[0_20px_38px_-8px_rgba(23,88,131,0.45)]"
                 : "border-[#175883] text-[#175883]"
             }`}
             style={{
               background: hovered
-                ? "linear-gradient(135deg, #175883 0%, #2478B0 100%)"
+                ? "linear-gradient(135deg, #fff5d6 0%, #f4d393 100%)"
                 : "linear-gradient(180deg, #FFFDF7 0%, #F7EFDB 100%)",
             }}
           >
             {/* Subtle warm gloss sweep on hover */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[-20deg] transition-transform duration-700 ${
-                hovered ? "translate-x-[420%]" : "-translate-x-full"
+              className={`${styles.gloss} pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent skew-x-[-20deg] transition-transform duration-700 ${
+                hovered ? "opacity-100" : "opacity-75"
               }`}
             />
 
             <Compass
-              className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-500 ${
-                hovered ? "rotate-90 text-[#BCEB7A]" : "text-[#8AC63C]"
+              className={`${styles.needle} w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-500 ${
+                hovered ? "text-[#855021]" : "text-[#8AC63C]"
               }`}
             />
-            <span className="whitespace-nowrap">Load More Countries</span>
+            <span className="text-center leading-tight sm:whitespace-nowrap">Load More Countries</span>
             <span
-              className={`hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11.5px] font-semibold transition-colors ${
+              className={`inline-flex items-center px-1 sm:px-2 py-0.5 rounded-full text-[11.5px] font-semibold transition-colors ${
                 hovered
                   ? "bg-[#8AC63C] text-[#0E2F45]"
                   : "bg-[#175883]/10 text-[#175883]"
@@ -275,8 +295,8 @@ export default function LoadMoreBanner({
               +{remainingCount}
             </span>
             <ArrowDown
-              className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                hovered ? "translate-y-0.5 text-[#BCEB7A]" : "text-[#175883]"
+              className={`hidden sm:block w-4 h-4 shrink-0 transition-transform duration-300 ${
+                hovered ? "translate-y-0.5 text-[#855021]" : "text-[#175883]"
               }`}
             />
           </span>

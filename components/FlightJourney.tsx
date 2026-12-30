@@ -463,6 +463,17 @@ export default function FlightJourney() {
 
       ctx.clearRect(0, 0, width, height);
 
+      // Finish the flight before the reading area and resume on the way back up.
+      const firstStory = document.getElementById("story-suitcase");
+      const remaining = firstStory ? firstStory.getBoundingClientRect().top : height;
+      if (remaining < height * .28) {
+        puffs.length = 0;
+        lastPlanePos = null;
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      ctx.globalAlpha = clamp((remaining - height * .28) / (height * .34));
+
       if (isHome && storyScroll < flightTakeoffEnd) {
         // --- HOMEPAGE OPENING STORY: Wave (No Bag) -> Pick Up Bag -> Walk Down -> Sit -> Takeoff ---
         const walkingHeight = mobile ? 96 : tablet ? 128 : clamp(width * 0.11, 138, 168);

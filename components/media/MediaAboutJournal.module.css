@@ -13,7 +13,7 @@
 }
 
 .frogRigWrap :global(.turn-earth) {
-  animation: gentle-earth-drift 28s ease-in-out infinite alternate;
+  transition: transform 2.2s ease-in-out;
 }
 
 .frogRigWrap {
@@ -24,13 +24,17 @@
   transform: translateY(-3px);
 }
 
-@keyframes gentle-earth-drift {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-64px);
-  }
+.frogRigWrap:hover :global(.turn-earth) {
+  transform: translateX(-105px);
+}
+
+.brush path {
+  transition: stroke-width .3s, stroke .3s;
+}
+
+:global(.group:hover) .brush path {
+  stroke: #79bc13;
+  stroke-width: 4;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -39,8 +43,8 @@
     transition: none;
   }
 
-  .frogRigWrap :global(.turn-earth) {
-    animation: none;
+  .frogRigWrap:hover :global(.turn-earth) {
+    transform: none;
   }
 
   .frogRigWrap:hover {

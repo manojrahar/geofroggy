@@ -2,6 +2,9 @@
 
 
 import React, { useState } from "react";
+import ExplorerRig from "@/components/ExplorerRig";
+import { PaperPlane, Postage } from "./Postcard";
+import styles from "./Contact.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,13 +15,12 @@ import {
   FolderOpen,
   Handshake,
   Mail,
-  Minus,
   Plus,
 } from "lucide-react";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ParallaxAccent from "@/components/ParallaxAccent";
 import { useSectionReveal } from "@/lib/useSectionReveal";
-import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
+
 
 interface InputFieldProps {
   label: string;
@@ -152,25 +154,31 @@ function ContactEnvelopeCard({
   item,
   revealed,
   delayMs,
+  selected,
+  onSelect,
 }: {
   item: (typeof contactChannels)[number];
   revealed: boolean;
   delayMs: number;
+  selected: boolean;
+  onSelect: () => void;
 }) {
-  const inner = (
+  return (
     <div
-      className={`group relative h-full pt-8 select-none transition-all duration-700 ease-out ${
+      className={`group ${styles.desk} relative h-full pt-8 select-none transition-all duration-700 ease-out ${
         revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       }`}
+      data-selected={selected}
       style={{ transitionDelay: `${delayMs}ms` }}
     >
       <div className="relative h-full flex flex-col justify-end rounded-[20px]">
+        <span className={styles.postman} aria-hidden="true"><ExplorerRig pose={6} /></span>
         {/* Open Envelope Top Triangular Back Flap */}
         <svg
           aria-hidden="true"
           viewBox="0 0 340 58"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute -top-6 inset-x-0 w-full h-[56px] z-0 transition-transform duration-300 group-hover:-translate-y-0.5"
+          className={`${styles.flap} pointer-events-none absolute -top-6 inset-x-0 w-full h-[56px] z-0 transition-transform duration-300 group-hover:-translate-y-0.5`}
         >
           <path
             d="M 1.5 57 L 154 7 C 164 3.5 176 3.5 186 7 L 338.5 57 Z"
@@ -189,7 +197,8 @@ function ContactEnvelopeCard({
         />
 
         {/* Peeking Stationery Letter Sheet (Slides up gently on hover while staying readable) */}
-        <div className="relative z-10 mx-3.5 mt-1 mb-2.5 flex-1 rounded-t-[16px] rounded-b-[12px] bg-white border border-[#175883]/22 shadow-[0_8px_20px_-6px_rgba(23,88,131,0.16)] px-5 pt-4 pb-[90px] flex flex-col items-center text-center transition-all duration-300 ease-out group-hover:-translate-y-3 group-hover:shadow-[0_16px_28px_-8px_rgba(23,88,131,0.22)]">
+        <div className={`${styles.letter} relative z-10 mx-3.5 mt-1 mb-2.5 flex-1 rounded-t-[16px] rounded-b-[12px] bg-white border border-[#175883]/22 shadow-[0_8px_20px_-6px_rgba(23,88,131,0.16)] px-5 pt-4 pb-[90px] flex flex-col items-center text-center transition-all duration-300 ease-out group-hover:shadow-[0_16px_28px_-8px_rgba(23,88,131,0.22)]`}>
+          <span className={styles.dispatch} aria-hidden="true">Dispatch Ready</span>
           {/* Top Airmail Accent Ribbon inside Letter */}
           <div
             aria-hidden="true"
@@ -208,10 +217,10 @@ function ContactEnvelopeCard({
           <h3 className="font-display font-semibold text-[18.5px] text-[#222222] group-hover:text-[#175883] transition-colors">
             {item.title}
           </h3>
-          <span className="font-display font-semibold text-[14px] text-[#175883] mt-1 mb-2 inline-flex items-center gap-1">
+          <a href={item.href} className="relative z-40 font-display font-semibold text-[14px] text-[#175883] mt-1 mb-2 inline-flex items-center gap-1 hover:underline">
             {item.detail}
             <ArrowUpRight className="w-3.5 h-3.5 opacity-75 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+          </a>
           <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-relaxed">
             {item.desc}
           </p>
@@ -249,47 +258,28 @@ function ContactEnvelopeCard({
         {/* Centered Embossed Stamp Seal sitting on Envelope V-Point */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 bottom-[18px] -translate-x-1/2 z-30 w-9 h-9 rounded-full border-2 border-white shadow-[0_4px_12px_rgba(19,67,99,0.28)] flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110"
+          className={`${styles.seal} pointer-events-none absolute left-1/2 bottom-[18px] -translate-x-1/2 z-30 w-9 h-9 rounded-full border-2 border-white shadow-[0_4px_12px_rgba(19,67,99,0.28)] flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110`}
           style={{ backgroundColor: item.sealBg }}
         >
           <Mail className="w-4 h-4" />
         </div>
+        <button
+          type="button"
+          aria-label={`Message ${item.tag}`}
+          aria-pressed={selected}
+          className={styles.selectDesk}
+          onClick={onSelect}
+        />
       </div>
     </div>
-  );
-
-  const linkClassName =
-    "block h-full outline-none focus:outline-none focus-visible:outline-none select-none";
-
-  if (item.href.startsWith("/")) {
-    return (
-      <Link
-        href={item.href}
-        onMouseDown={(e) => e.preventDefault()}
-        className={linkClassName}
-        style={{ outline: "none", WebkitTapHighlightColor: "transparent" }}
-      >
-        {inner}
-      </Link>
-    );
-  }
-
-  return (
-    <a
-      href={item.href}
-      onMouseDown={(e) => e.preventDefault()}
-      className={linkClassName}
-      style={{ outline: "none", WebkitTapHighlightColor: "transparent" }}
-    >
-      {inner}
-    </a>
   );
 }
 
 export default function ContactPage() {
   const [formData, setFormData] = useState(initialForm);
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [desk, setDesk] = useState("");
+  const [draft, setDraft] = useState("");
+  const [dispatch, setDispatch] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [spreadHovered, setSpreadHovered] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -299,30 +289,43 @@ export default function ContactPage() {
   const routesSec = useSectionReveal(0.12);
   const faqSec = useSectionReveal(0.12);
 
-  const updateField = (field: string, val: string) => {
-    setFormData((prev) => ({ ...prev, [field]: val }));
-  };
+  const selected = contactChannels.find(channel => channel.tag === desk);
+  const fields = [
+    Boolean(formData.name.trim()),
+    Boolean(formData.email.trim()),
+    Boolean(formData.message.trim()),
+  ];
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+  function selectDesk(tag: string) {
+    setDesk(tag);
+    setDraft("");
+    const topic = document.getElementById("topic")!;
+    topic.focus({ preventScroll: true });
+    document.getElementById("message-journal")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
+  const updateField = (field: keyof typeof initialForm, val: string) => {
+    setFormData(prev => ({ ...prev, [field]: val }));
+    setDraft("");
     setError(null);
-
-    try {
-      await new Promise((r) => setTimeout(r, 600));
-      unlockAudio();
-      playSuccessChime();
-      setSuccess(true);
-      setFormData(initialForm);
-      setTimeout(() => setSuccess(false), 6000);
-    } catch (err: unknown) {
-      console.error("Contact form error:", err);
-      const msg = err instanceof Error ? err.message : "Please try again.";
-      setError(`Couldn't send your message: ${msg}`);
-    } finally {
-      setLoading(false);
-    }
   };
+
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!fields.every(Boolean)) {
+      setError("Please enter your name, email address, and message.");
+      return;
+    }
+    const recipient = selected?.href.startsWith("mailto:") ? selected.href : contactChannels[0].href;
+    const subject = selected ? `Message ${selected.tag}` : "Geofroggy inquiry";
+    const body = [
+      formData.message.trim(), "", formData.name.trim(), formData.email.trim(), formData.phone.trim(),
+    ].join("\n");
+    setDraft(`${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    setDispatch(value => value + 1);
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -363,11 +366,13 @@ export default function ContactPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-7 gap-y-28 items-stretch pt-16">
             {contactChannels.map((item, idx) => (
               <ContactEnvelopeCard
                 key={item.title}
                 item={item}
+                selected={desk === item.tag}
+                onSelect={() => selectDesk(item.tag)}
                 revealed={cardsSec.revealed}
                 delayMs={idx * 110}
               />
@@ -377,7 +382,7 @@ export default function ContactPage() {
       </section>
 
       {/* 3. Contact Form Spiral Journal Spread on Rectangle-19 backdrop */}
-      <section ref={formSec.ref} className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+      <section id="message-journal" ref={formSec.ref} className="scroll-mt-16 relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -452,7 +457,7 @@ export default function ContactPage() {
 
             {/* Dual-Page Journal Spread Container */}
             <div
-              className="relative z-10 grid grid-cols-1 lg:grid-cols-2 rounded-[24px] bg-white overflow-hidden transition-all duration-300"
+              className={`${styles.spread} relative z-10 grid grid-cols-1 lg:grid-cols-2 rounded-[24px] bg-white overflow-hidden transition-all duration-300`}
               style={{
                 borderWidth: "2px",
                 borderStyle: "solid",
@@ -475,6 +480,7 @@ export default function ContactPage() {
                   }}
                 />
 
+                <Postage fields={fields} />
                 <div className="text-center mb-5">
                   <div className="flex items-center justify-center gap-1.5 mb-1">
                     <Image src="/website-images/globeicon.png" alt="" width={18} height={18} />
@@ -496,6 +502,22 @@ export default function ContactPage() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                  <div>
+                    <label htmlFor="topic" className="font-display text-[13.5px] font-semibold">Topic</label>
+                    <select
+                      id="topic"
+                      value={desk}
+                      onChange={event => {
+                        setDesk(event.target.value);
+                        setDraft("");
+                      }}
+                      className="mt-1.5 w-full rounded-xl border-2 border-[#175883]/20 px-4 py-2.5 bg-white text-sm text-primary">
+                      <option value="">General inquiry</option>
+                      {contactChannels.map(channel => (
+                        <option key={channel.tag} value={channel.tag}>Message {channel.tag}</option>
+                      ))}
+                    </select>
+                  </div>
                   <FormInput
                     label="Name"
                     name="name"
@@ -548,16 +570,15 @@ export default function ContactPage() {
                   <div className="pt-1">
                     <button
                       type="submit"
-                      disabled={loading}
-                      className="btn-theme animate-btn-shake w-full sm:w-auto disabled:opacity-60 active:scale-95 cursor-pointer"
+                      className={`btn-theme w-full sm:w-auto active:scale-95 cursor-pointer ${styles.submit}`}
                     >
-                      {loading ? "Sending…" : "Submit Message"}
+                      Submit Message
                     </button>
                   </div>
 
-                  {success && (
-                    <p className="font-prose text-[14px] text-[#5B8E14] font-semibold bg-secondary/15 px-4 py-2.5 rounded-xl border border-secondary/30">
-                      Thanks! We’ve received your note and will reply soon.
+                  {draft && (
+                    <p role="status" className="font-prose text-[14px] text-[#365d17] bg-secondary/15 px-4 py-2.5 rounded-xl">
+                      Your draft is ready. <a href={draft} className="font-semibold underline">Open your email app</a> to send it.
                     </p>
                   )}
 
@@ -570,14 +591,19 @@ export default function ContactPage() {
               </div>
 
               {/* Image Column */}
-              <div className="relative min-h-[340px] lg:min-h-full overflow-hidden">
+              <div className={`relative min-h-[340px] lg:min-h-full overflow-hidden ${styles.photo}`}>
                 <Image
                   src="/website-images/contact_image.png"
                   alt="Contact Geofroggy"
                   fill
                   className="object-cover"
                 />
+                <span className={styles.messenger} aria-hidden="true">
+                  <ExplorerRig pose={8} />
+                </span>
+                <span className={styles.postmark} data-postmark data-ready={Boolean(draft)}>Global Editorial Desk • Worldwide</span>
               </div>
+              <PaperPlane dispatch={dispatch} />
             </div>
           </div>
         </div>
@@ -612,12 +638,11 @@ export default function ContactPage() {
               <Link
                 key={title}
                 href={href}
-                onMouseDown={(e) => e.preventDefault()}
-                className="group flex flex-col justify-between rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] border border-[#175883]/18 bg-[#F9FCFF] p-5 shadow-[0_8px_20px_-8px_rgba(23,88,131,0.14)] hover:-translate-y-1 hover:border-[#8AC63C] hover:bg-white transition-all duration-300 outline-none focus:outline-none focus-visible:outline-none select-none"
-                style={{ outline: "none", WebkitTapHighlightColor: "transparent" }}
+                className={`group ${styles.route} flex flex-col justify-between rounded-tl-[20px] rounded-br-[20px] rounded-tr-[8px] rounded-bl-[8px] border border-[#175883]/18 bg-[#F9FCFF] p-5 shadow-[0_8px_20px_-8px_rgba(23,88,131,0.14)] hover:-translate-y-1 hover:border-[#8AC63C] hover:bg-white transition-all duration-300 focus-visible:outline-2 focus-visible:outline-primary select-none`}
               >
+                <span className={styles.fastTrack} aria-hidden="true">Fast Track →</span>
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#175883]/10 text-[#175883] group-hover:bg-[#175883] group-hover:text-white flex items-center justify-center transition-colors duration-300 mb-3.5">
+                  <div className={`${styles.icon} w-10 h-10 rounded-xl bg-[#175883]/10 text-[#175883] group-hover:bg-[#175883] group-hover:text-white flex items-center justify-center transition-colors duration-300 mb-3.5`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-display font-semibold text-[17px] text-[#1F1F1F] mb-1.5">
@@ -659,13 +684,17 @@ export default function ContactPage() {
                 Quick answers about reply times, story submissions, classroom use, and technical support.
               </p>
 
-              <div className="relative mx-auto lg:mx-0 mt-6 w-full max-w-[320px] aspect-[4/2.6]">
+              <div className={`relative mx-auto lg:mx-0 mt-6 w-full max-w-[320px] aspect-[4/2.6] ${styles.illustration}`}>
                 <Image
                   src="/website-images/pana_faq.png"
                   alt="Frequently asked questions illustration"
                   fill
                   className="object-contain"
                 />
+                <span className={styles.curious} key={openFaqIdx} aria-hidden="true">
+                  <ExplorerRig pose={8} />
+                  <span /><span />
+                </span>
               </div>
 
               <div className="mt-5">
@@ -685,7 +714,7 @@ export default function ContactPage() {
                 return (
                   <div
                     key={faq.q}
-                    className={`rounded-2xl border transition-all duration-300 ${
+                    className={`${styles.question} rounded-2xl border transition-all duration-300 ${
                       isOpen
                         ? "bg-white border-[#8AC63C] shadow-[0_12px_26px_-10px_rgba(23,88,131,0.18)]"
                         : "bg-white/90 border-[#175883]/18 hover:border-[#175883]/35"
@@ -693,11 +722,11 @@ export default function ContactPage() {
                   >
                     <button
                       type="button"
-                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setOpenFaqIdx(isOpen ? null : idx);
+                      }}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left outline-none focus:outline-none focus-visible:outline-none select-none cursor-pointer"
-                      style={{ outline: "none", WebkitTapHighlightColor: "transparent" }}
+                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-primary select-none cursor-pointer"
                     >
                       <span className="font-display font-semibold text-[15.5px] sm:text-[16.5px] text-[#1F1F1F]">
                         {faq.q}
@@ -709,7 +738,7 @@ export default function ContactPage() {
                             : "bg-[#175883]/10 text-[#175883]"
                         }`}
                       >
-                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                        <Plus aria-hidden="true" className={styles.plus} />
                       </span>
                     </button>
                     {isOpen && (

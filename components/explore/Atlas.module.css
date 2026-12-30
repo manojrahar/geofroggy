@@ -1,0 +1,352 @@
+.atlas { isolation: isolate; }
+.scout, .reader {
+  position: absolute;
+  bottom: 100%;
+  overflow: hidden;
+  --size: 184px;
+  width: var(--size);
+  height: calc(var(--size) * .64);
+}
+.scout {
+  right: 4px;
+  pointer-events: none;
+}
+.binoculars {
+  position: relative;
+  transform-origin: center 60%;
+  filter: drop-shadow(0 3px 3px #142a3338);
+}
+.binoculars > span:first-child { width: 100%; }
+.glint {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  left: 57%;
+  top: 14%;
+  background: radial-gradient(white 0%, #fffaad 9%, transparent 65%);
+  opacity: 0;
+}
+.glint::before, .glint::after {
+  content: "";
+  position: absolute;
+  inset: 47% 0;
+  background: linear-gradient(90deg, transparent, white, transparent);
+}
+.glint::after { transform: rotate(90deg); }
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #edce85;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: .001 .021;
+  opacity: 1;
+}
+.trail path { opacity: 0; }
+.reader {
+  --size: 198px;
+  height: calc(var(--size) * .73);
+  bottom: calc(100% - 4px);
+  right: 8%;
+  z-index: 1;
+}
+.reader::before, .head, .map {
+  position: absolute;
+  inset: 0;
+  background: url('/explorer/poses.png') left calc(-1 * var(--size)) / 300% auto no-repeat;
+}
+.reader::before {
+  content: "";
+  clip-path: polygon(37% 48%, 65% 48%, 70% 63%, 37% 64%);
+}
+.head {
+  transform-origin: 50% 54%;
+  clip-path: polygon(
+    0 0, 100% 0, 100% 47%, 79% 47%, 68% 51%, 60% 54%,
+    52% 57%, 42% 55%, 32% 52%, 30% 56%, 0 56%
+  );
+}
+.map {
+  clip-path: polygon(
+    0 48%, 30% 48%, 32% 54%, 39% 56%, 44% 57%,
+    55% 59%, 60% 57%, 68% 53%, 76% 51%, 82% 48%,
+    100% 48%, 100% 100%, 0 100%
+  );
+  transform-origin: 50% 95%;
+}
+.reader span {
+  position: absolute;
+  left: 39%;
+  top: 30%;
+  width: 6%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 28%, white 9%, #171607 19%);
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform .12s;
+}
+.reader span + span { left: 55%; top: 24%; }
+.reader span::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: #99bf39;
+  transform: scaleY(0);
+}
+.compass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #4c3416;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 0 14px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff3c4, #e7b65c);
+  border: 1px solid #f7d891;
+  cursor: pointer;
+}
+.compass:disabled { opacity: .6; cursor: default; }
+.compass svg { transition: transform .65s ease; }
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  color: white;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.stamp, .seal, .passportButton {
+  border: 3px double currentColor;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  transform: rotate(-7deg);
+}
+.stamp {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  z-index: 2;
+  color: #175883;
+  background: #fffdf3ed;
+}
+.stamp[data-status="stamped"] { color: #426c28; }
+.passportButton {
+  color: #175883;
+  background: #f6f9ff;
+  cursor: pointer;
+  transform: rotate(-3deg);
+  margin-left: auto;
+}
+.passportButton:disabled {
+  color: #426c28;
+  background: #f3f9e7;
+  cursor: default;
+}
+.flag {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: white;
+  flex-shrink: 0;
+  transition: transform .4s;
+}
+.hint, .postmark, .note .seal {
+  opacity: 0;
+  transition: opacity .25s, transform .3s;
+}
+.hint {
+  position: absolute;
+  bottom: 55px;
+  left: 12px;
+  padding: 4px 9px;
+  background: #fffcf0;
+  color: #175883;
+  border-radius: 16px;
+  font-size: 12px;
+  transform: translateY(7px);
+}
+.postmark {
+  color: #175883;
+  border: 2px dashed currentColor;
+  padding: 3px 7px;
+  border-radius: 50%;
+  transform: translateY(6px) rotate(-8deg);
+}
+.country:is(:hover,:focus-visible) .flag { transform: rotate(-15deg) scale(1.08); }
+.country:is(:hover,:focus-visible) .hint,
+.country:is(:hover,:focus-visible) .postmark,
+.note:is(:hover,:focus-visible) .seal { opacity: 1; translate: 0; }
+.country:is(:hover,:focus-visible) .hint { transform: none; }
+.country:is(:hover,:focus-visible) .postmark { transform: rotate(-8deg); }
+.country:is(:hover,:focus-visible) .count { opacity: 0; }
+.postmark {
+  position: absolute;
+  right: 82px;
+  bottom: -3px;
+  background: #fff;
+  font-size: 11px;
+}
+.count { transition: opacity .25s; }
+.metric { display: block; width: 100%; text-align: left; cursor: pointer; }
+.marker {
+  position: absolute;
+  right: -5px;
+  top: -3px;
+  height: 14px;
+  width: 14px;
+  background: #95c941;
+  border-radius: 50%;
+  opacity: 0;
+}
+.metric:is(:hover,:focus-visible) .marker { opacity: 1; }
+.note { transition: filter .25s; }
+.related { filter: drop-shadow(0 0 7px #94bd49); }
+.note .seal {
+  position: absolute;
+  right: 14px;
+  top: 7px;
+  color: #4c7628;
+  font-size: 9px;
+  transform: rotate(6deg) translateY(5px);
+}
+.note:is(:hover,:focus-visible) .seal { transform: rotate(6deg); }
+.fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #fffef6, #ded5b9 49%, transparent 50%);
+  transform-origin: bottom right;
+  transform: scale(0);
+  transition: transform .3s;
+  filter: drop-shadow(-2px -2px 2px #63452035);
+}
+.note:is(:hover,:focus-visible) .fold { transform: scale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .scout[data-visible="true"] .binoculars { animation: scan 4s ease-in-out infinite; }
+  .atlas:is(:hover,:focus-within) .scout[data-visible="true"] .binoculars {
+    animation-name: inspect;
+  }
+  .scout[data-visible="true"] .glint { animation: glint 4s ease-in-out infinite; }
+  .scout[data-visible="true"] ~ .trail path { animation: trace 4s ease-in-out infinite; }
+  .scout:not([data-visible="true"]) * { animation-play-state: paused !important; }
+  .atlas:is(:hover,:focus-within) .binoculars { translate: -7px 0; }
+  .binoculars { transition: translate .35s; }
+  .reader[data-visible="true"] .head { animation: lookUp 4.5s ease-in-out infinite; }
+  .reader[data-visible="true"] .map { animation: unfold 4.5s ease-in-out infinite; }
+  .reader[data-visible="true"] span::after { animation: blink 4.5s infinite; }
+  .reader:hover .head { translate: 0 -1px; }
+  .reader:hover .map { translate: 0 1px; }
+  .head, .map { transition: translate .3s; }
+  .reader:hover span::after { animation: wink .55s ease-in-out; }
+  .compass:enabled:is(:hover,:focus-visible) svg { transform: rotate(360deg); }
+  .atlas:has(.scout[data-visible="true"]) .compass:enabled {
+    animation: brassShine 4s ease-in-out infinite;
+  }
+  .country:is(:hover,:focus-visible) .flag { animation: flagTurn .7s ease-out; }
+  .country:is(:hover,:focus-visible) .postmark { animation: press .45s ease-out; }
+  .country:is(:hover,:focus-visible) .hint { animation: revealHint .45s ease-out; }
+  .passportButton:disabled { animation: press .45s ease-out; }
+  .note:is(:hover,:focus-visible) .seal { animation: press .42s ease-out; }
+  .metric:is(:hover,:focus-visible) .marker { animation: pulse .85s infinite alternate; }
+  .preview .seal { animation: press .35s ease-out; }
+}
+@keyframes brassShine {
+  0%, 55%, 85%, 100% { box-shadow: none; }
+  68% { box-shadow: 0 0 0 5px #ffd87f33, 0 0 18px #ffcf715c; }
+}
+@keyframes flagTurn {
+  0% { transform: rotate(0); }
+  55% { transform: rotate(22deg) scale(1.25); }
+  80% { transform: rotate(-20deg) scale(1.12); }
+}
+@keyframes revealHint {
+  from { transform: translateY(25px); opacity: 0; }
+}
+@keyframes scan {
+  0%, 12%, 100% { transform: translateY(16%) rotate(5deg); }
+  33% { transform: translateY(5%) rotate(-5deg); }
+  53% { transform: translate(-6%, 6%) rotate(-15deg); }
+  70% { transform: translateY(4%) rotate(7deg); }
+}
+@keyframes inspect {
+  0%, 100% { transform: translateY(14%) rotate(4deg); }
+  27%, 48% { transform: translate(-7%, 5%) rotate(-15deg); }
+  70% { transform: translate(2%, 4%) rotate(8deg); }
+}
+@keyframes lookUp {
+  0%, 15%, 100% { transform: translateY(6%) rotate(6deg); }
+  39%, 55% { transform: translateY(1%) rotate(-5deg); }
+  75% { transform: translateY(1%) rotate(1deg); }
+}
+@keyframes unfold {
+  0%, 15%, 100% { transform: none; }
+  39%, 55% { transform: translateY(1%) rotate(1deg); }
+  75% { transform: translateY(1%) rotate(-2deg); }
+}
+@keyframes blink {
+  0%, 18%, 23%, 65%, 70%, 100% { transform: scaleY(0); }
+  20%, 67% { transform: scaleY(1); }
+}
+@keyframes wink {
+  0%, 45%, 100% { transform: scaleY(0); }
+  22%, 70% { transform: scaleY(1); }
+}
+@keyframes glint {
+  0%, 31%, 50%, 100% { opacity: 0; transform: scale(.4); }
+  40% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes trace {
+  0%, 29% { stroke-dashoffset: 1; opacity: 0; }
+  40%, 65% { opacity: .93; }
+  65%, 100% { stroke-dashoffset: 0; }
+  80%, 100% { opacity: 0; }
+}
+@keyframes press { from { transform: scale(1.5) rotate(-12deg); opacity: 0; } }
+@keyframes pulse { to { box-shadow: 0 0 0 6px #a7cf5144; } }
+@media (max-width: 639px) {
+  .scout { --size: 128px; }
+
+  .compass { width: 100%; }
+  .preview { font-size: 13px; gap: 6px; }
+  .reader { --size: 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country *, .note *, .compass svg, .reader span {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-show="true"] .gloss { animation: sweep 4.4s ease-in-out infinite; }
+  [data-show="true"] .needle { animation: spin 4.4s ease-in-out infinite; }
+  [data-show="true"]:is(:hover,:focus-within) .gloss,
+  [data-show="true"]:is(:hover,:focus-within) .needle { animation-duration: 1.8s; }
+}
+@keyframes sweep {
+  0%, 10% { translate: 0; }
+  45%, 100% { translate: 500%; }
+}
+@keyframes spin {
+  0%, 10% { rotate: 0deg; }
+  38%, 100% { rotate: 360deg; }
+}

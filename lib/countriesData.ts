@@ -19,7 +19,7 @@ export interface CountryEntry {
   population: number;
   climate: "Tropical" | "Desert" | "Temperate" | "Mediterranean" | "Polar" | "Mountain";
   image: string;
-  culturalBreakdown: { label: string; pct: number }[];
+  culturalBreakdown: { label: string; pct: number; topic: CountryHighlightStory["topic"] }[];
   quickFacts: { title: string; detail: string }[];
   featuredStories: CountryHighlightStory[];
 }
@@ -42,10 +42,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Tropical",
     image: "/website-images/hero/diwali_india.png",
     culturalBreakdown: [
-      { label: "Festivals & Rituals", pct: 92 },
-      { label: "Regional Cuisine", pct: 88 },
-      { label: "Handloom & Craft", pct: 84 },
-      { label: "Music & Folk Arts", pct: 79 },
+      { label: "Festivals & Rituals", pct: 92, topic: "Traditions" },
+      { label: "Regional Cuisine", pct: 88, topic: "Cuisine" },
+      { label: "Handloom & Craft", pct: 84, topic: "Heritage" },
+      { label: "Music & Folk Arts", pct: 79, topic: "Traditions" },
     ],
     quickFacts: [
       {
@@ -99,10 +99,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Tropical",
     image: "/website-images/hero/mardi_gras.png",
     culturalBreakdown: [
-      { label: "Oral History & Song", pct: 90 },
-      { label: "Ocean & Island Ecology", pct: 86 },
-      { label: "Tatau & Siapo Crafts", pct: 82 },
-      { label: "Community Feasts", pct: 78 },
+      { label: "Oral History & Song", pct: 90, topic: "Traditions" },
+      { label: "Ocean & Island Ecology", pct: 86, topic: "Traditions" },
+      { label: "Tatau & Siapo Crafts", pct: 82, topic: "Heritage" },
+      { label: "Community Feasts", pct: 78, topic: "Cuisine" },
     ],
     quickFacts: [
       {
@@ -156,10 +156,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Tropical",
     image: "/website-images/contributor1.png",
     culturalBreakdown: [
-      { label: "Music & Afrobeat", pct: 94 },
-      { label: "Textile & Dye Craft", pct: 85 },
-      { label: "Literary & Film", pct: 89 },
-      { label: "Street Food Culture", pct: 83 },
+      { label: "Music & Afrobeat", pct: 94, topic: "Traditions" },
+      { label: "Textile & Dye Craft", pct: 85, topic: "Heritage" },
+      { label: "Literary & Film", pct: 89, topic: "Traditions" },
+      { label: "Street Food Culture", pct: 83, topic: "Cuisine" },
     ],
     quickFacts: [
       {
@@ -213,10 +213,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Temperate",
     image: "/website-images/gallery6.png",
     culturalBreakdown: [
-      { label: "Craft & Joinery", pct: 91 },
-      { label: "Seasonal Festivals", pct: 87 },
-      { label: "Culinary Craft", pct: 93 },
-      { label: "Architecture & Shrines", pct: 85 },
+      { label: "Craft & Joinery", pct: 91, topic: "Heritage" },
+      { label: "Seasonal Festivals", pct: 87, topic: "Traditions" },
+      { label: "Culinary Craft", pct: 93, topic: "Cuisine" },
+      { label: "Architecture & Shrines", pct: 85, topic: "Heritage" },
     ],
     quickFacts: [
       {
@@ -270,10 +270,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Tropical",
     image: "/website-images/around-the-world-2.jpg",
     culturalBreakdown: [
-      { label: "Rhythm & Carnival", pct: 95 },
-      { label: "Amazon Heritage", pct: 84 },
-      { label: "Community Sports", pct: 88 },
-      { label: "Afro-Brazilian Cuisine", pct: 86 },
+      { label: "Rhythm & Carnival", pct: 95, topic: "Traditions" },
+      { label: "Amazon Heritage", pct: 84, topic: "Heritage" },
+      { label: "Community Sports", pct: 88, topic: "Traditions" },
+      { label: "Afro-Brazilian Cuisine", pct: 86, topic: "Cuisine" },
     ],
     quickFacts: [
       {
@@ -327,10 +327,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Mediterranean",
     image: "/website-images/contributor2.png",
     culturalBreakdown: [
-      { label: "Regional Gastronomy", pct: 94 },
-      { label: "Piazza Life", pct: 89 },
-      { label: "Historic Art & Craft", pct: 91 },
-      { label: "Local Harvests", pct: 82 },
+      { label: "Regional Gastronomy", pct: 94, topic: "Cuisine" },
+      { label: "Piazza Life", pct: 89, topic: "Traditions" },
+      { label: "Historic Art & Craft", pct: 91, topic: "Heritage" },
+      { label: "Local Harvests", pct: 82, topic: "Cuisine" },
     ],
     quickFacts: [
       {
@@ -384,10 +384,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Tropical",
     image: "/website-images/slide1.jpg",
     culturalBreakdown: [
-      { label: "Swahili Coastal Heritage", pct: 87 },
-      { label: "Beadwork & Ornament", pct: 90 },
-      { label: "Highland Athletics", pct: 85 },
-      { label: "Community Markets", pct: 81 },
+      { label: "Swahili Coastal Heritage", pct: 87, topic: "Heritage" },
+      { label: "Beadwork & Ornament", pct: 90, topic: "Heritage" },
+      { label: "Highland Athletics", pct: 85, topic: "Traditions" },
+      { label: "Community Markets", pct: 81, topic: "Cuisine" },
     ],
     quickFacts: [
       {
@@ -441,10 +441,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Tropical",
     image: "/website-images/hero/dia_de_los_muertos_mexico.png",
     culturalBreakdown: [
-      { label: "Festivals & Ofrendas", pct: 95 },
-      { label: "Culinary Heritage", pct: 92 },
-      { label: "Indigenous Looms", pct: 88 },
-      { label: "Murals & Folk Art", pct: 86 },
+      { label: "Festivals & Ofrendas", pct: 95, topic: "Traditions" },
+      { label: "Culinary Heritage", pct: 92, topic: "Cuisine" },
+      { label: "Indigenous Looms", pct: 88, topic: "Heritage" },
+      { label: "Murals & Folk Art", pct: 86, topic: "Heritage" },
     ],
     quickFacts: [
       {
@@ -498,10 +498,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Polar",
     image: "/website-images/slide3-20260213.jpg",
     culturalBreakdown: [
-      { label: "Sauna & Lake Rituals", pct: 93 },
-      { label: "Arctic & Sami Stories", pct: 84 },
-      { label: "Nordic Design & Craft", pct: 86 },
-      { label: "Foraging & Rye Baking", pct: 80 },
+      { label: "Sauna & Lake Rituals", pct: 93, topic: "Traditions" },
+      { label: "Arctic & Sami Stories", pct: 84, topic: "Heritage" },
+      { label: "Nordic Design & Craft", pct: 86, topic: "Heritage" },
+      { label: "Foraging & Rye Baking", pct: 80, topic: "Cuisine" },
     ],
     quickFacts: [
       {
@@ -555,10 +555,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Mediterranean",
     image: "/website-images/Rectangle-86-1.jpg",
     culturalBreakdown: [
-      { label: "Zellige & Architecture", pct: 91 },
-      { label: "Culinary & Mint Tea", pct: 90 },
-      { label: "Amazigh Mountain Rugs", pct: 85 },
-      { label: "Storyteller Squares", pct: 82 },
+      { label: "Zellige & Architecture", pct: 91, topic: "Heritage" },
+      { label: "Culinary & Mint Tea", pct: 90, topic: "Cuisine" },
+      { label: "Amazigh Mountain Rugs", pct: 85, topic: "Heritage" },
+      { label: "Storyteller Squares", pct: 82, topic: "Traditions" },
     ],
     quickFacts: [
       {
@@ -612,10 +612,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Mountain",
     image: "/website-images/hero/timkat_ethiopia.png",
     culturalBreakdown: [
-      { label: "Coffee Ceremonies", pct: 94 },
-      { label: "Ancient Ge'ez Heritage", pct: 88 },
-      { label: "Timkat & Music", pct: 87 },
-      { label: "Shared Injera Tables", pct: 89 },
+      { label: "Coffee Ceremonies", pct: 94, topic: "Traditions" },
+      { label: "Ancient Ge'ez Heritage", pct: 88, topic: "Heritage" },
+      { label: "Timkat & Music", pct: 87, topic: "Cuisine" },
+      { label: "Shared Injera Tables", pct: 89, topic: "Traditions" },
     ],
     quickFacts: [
       {
@@ -669,10 +669,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Temperate",
     image: "/website-images/around-the-world-1.jpg",
     culturalBreakdown: [
-      { label: "First Nations Songlines", pct: 91 },
-      { label: "Coastal & Reef Care", pct: 87 },
-      { label: "Outdoor Lifestyle", pct: 84 },
-      { label: "Multicultural Food", pct: 86 },
+      { label: "First Nations Songlines", pct: 91, topic: "Heritage" },
+      { label: "Coastal & Reef Care", pct: 87, topic: "Traditions" },
+      { label: "Outdoor Lifestyle", pct: 84, topic: "Traditions" },
+      { label: "Multicultural Food", pct: 86, topic: "Cuisine" },
     ],
     quickFacts: [
       {
@@ -726,10 +726,10 @@ export const countriesData: CountryEntry[] = [
     climate: "Mountain",
     image: "/website-images/Rectangle-86.jpg",
     culturalBreakdown: [
-      { label: "Andean Weaving", pct: 91 },
-      { label: "Incan Stone & Terraces", pct: 90 },
-      { label: "Biodiverse Cuisine", pct: 93 },
-      { label: "Highland Festivals", pct: 84 },
+      { label: "Andean Weaving", pct: 91, topic: "Heritage" },
+      { label: "Incan Stone & Terraces", pct: 90, topic: "Heritage" },
+      { label: "Biodiverse Cuisine", pct: 93, topic: "Cuisine" },
+      { label: "Highland Festivals", pct: 84, topic: "Traditions" },
     ],
     quickFacts: [
       {

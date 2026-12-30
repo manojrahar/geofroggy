@@ -1,5 +1,8 @@
 "use client";
 
+import { MapReader } from "@/components/explore/AtlasFrogs";
+import { useCountryPassport } from "@/components/explore/useCountryPassport";
+import styles from "@/components/explore/Atlas.module.css";
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,6 +35,9 @@ export default function CountryDetailPage() {
   const country: CountryEntry | undefined = getCountryBySlug(slug);
 
   const [activeTopic, setActiveTopic] = useState<(typeof topicFilters)[number]>("All");
+  const { passport, stamp } = useCountryPassport(country?.slug);
+  const [highlight, setHighlight] = useState<string>();
+  const [selectedHighlight, setSelectedHighlight] = useState<string>();
   const overviewSec = useSectionReveal(0.1);
   const storiesSec = useSectionReveal(0.1);
   const nearbySec = useSectionReveal(0.1);
@@ -65,6 +71,7 @@ export default function CountryDetailPage() {
     );
   }
 
+  const stamped = passport[country.slug] === "stamped";
   const filteredStories =
     activeTopic === "All"
       ? country.featuredStories
@@ -133,7 +140,7 @@ export default function CountryDetailPage() {
       </section>
 
       {/* 2. Country Overview Spiral Card + Animated Cultural Pulse Bars (White bg -> frog on top-left) */}
-      <section ref={overviewSec.ref} className="relative bg-white py-16 sm:py-20 overflow-hidden">
+      <section ref={overviewSec.ref} className="relative bg-white pt-32 pb-16 sm:pt-40 sm:pb-20 overflow-hidden">
         <ParallaxAccent
           speed={-0.06}
           className="hidden lg:block absolute -top-10 -left-4 pointer-events-none"
@@ -154,9 +161,20 @@ export default function CountryDetailPage() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left: Spiral Field Journal Card */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 relative">
+              <MapReader />
               <SpiralDiaryCard ringCount={11} bodyClassName="pt-10 pb-8 px-7 sm:px-9 h-full flex flex-col justify-between">
                 <div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <button
+                      type="button"
+                      className={styles.passportButton}
+                      onClick={() => stamp(country.slug)}
+                      disabled={stamped}
+                    >
+                      {stamped ? `${country.name} stamped ✓` : `Stamp ${country.name} in Passport`}
+                    </button>
+                  </div>
                   <div className="flex items-center gap-2 mb-2">
                     <Image src="/website-images/globeicon.png" alt="" width={20} height={20} />
                     <span className="font-display font-medium text-[20px] text-secondary">
@@ -218,22 +236,38 @@ export default function CountryDetailPage() {
 
                     <div className="mt-6 space-y-4">
                       {country.culturalBreakdown.map((metric, idx) => (
-                        <div key={metric.label}>
+                        <button
+                          key={metric.label}
+                          type="button"
+                          className={styles.metric}
+                          onPointerEnter={() => setHighlight(metric.topic)}
+                          onPointerLeave={() => setHighlight(undefined)}
+                          onFocus={() => setHighlight(metric.topic)}
+                          onBlur={() => setHighlight(undefined)}
+                          onClick={() => {
+                            setActiveTopic("All");
+                            setSelectedHighlight(metric.topic);
+                            document.getElementById("country-stories")?.scrollIntoView({ block: "start" });
+                          }}
+                          aria-label={`${metric.label}, ${metric.pct}%. Show related ${metric.topic} stories`}
+                        >
                           <div className="flex items-center justify-between text-[13.5px] font-display font-semibold text-[#175883] mb-1.5">
                             <span>{metric.label}</span>
                             <span>{metric.pct}%</span>
                           </div>
-                          <div className="w-full h-2.5 rounded-full bg-white/90 border border-[#175883]/15 overflow-hidden">
+                          <div className="w-full h-2.5 rounded-full bg-white/90 border border-[#175883]/15">
                             <div
-                              className="h-full rounded-full transition-all duration-1000 ease-out"
+                              className="relative h-full rounded-full transition-all duration-1000 ease-out"
                               style={{
                                 width: overviewSec.revealed ? `${metric.pct}%` : "0%",
                                 transitionDelay: `${200 + idx * 120}ms`,
                                 background: "linear-gradient(90deg, #175883 0%, #8AC63C 100%)",
                               }}
-                            />
+                            >
+                              <span className={styles.marker} />
+                            </div>
                           </div>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -273,7 +307,7 @@ export default function CountryDetailPage() {
       </section>
 
       {/* 3. Stories & Local Traditions on Soft Pattern Backdrop */}
-      <section ref={storiesSec.ref} className="relative py-16 sm:py-20 bg-white overflow-hidden">
+      <section id="country-stories" ref={storiesSec.ref} className="scroll-mt-20 relative py-16 sm:py-20 bg-white overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/website-images/Rectangle-19.png"
@@ -308,7 +342,7 @@ export default function CountryDetailPage() {
                 <button
                   key={topic}
                   type="button"
-                  onClick={() => setActiveTopic(topic)}
+                  onClick={() => { setSelectedHighlight(undefined); setActiveTopic(topic); }}
                   className={`px-3.5 py-1.5 rounded-full font-display text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     activeTopic === topic
                       ? "bg-[#175883] text-white shadow-sm"
@@ -325,7 +359,8 @@ export default function CountryDetailPage() {
             {filteredStories.map((story, idx) => (
               <div
                 key={story.title}
-                className={`relative pt-3 transition-all duration-700 ease-out ${
+                tabIndex={0}
+                className={`relative pt-3 ${styles.note} ${(highlight ?? selectedHighlight) === story.topic ? styles.related : ""} transition-all duration-700 ease-out ${
                   storiesSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                 }`}
                 style={{ transitionDelay: `${idx * 100}ms` }}
@@ -339,6 +374,10 @@ export default function CountryDetailPage() {
                     className="-top-5"
                   />
                   <div className="p-5 pt-6 flex flex-col h-full">
+                    <span className={styles.seal} aria-hidden="true">
+                      Field Note #{String(country.featuredStories.indexOf(story) + 1).padStart(2, "0")}
+                    </span>
+                    <span className={styles.fold} aria-hidden="true" />
                     <span className="font-display text-[11.5px] font-bold uppercase tracking-wider text-[#175883]">
                       {story.topic}
                     </span>
