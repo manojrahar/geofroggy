@@ -409,10 +409,12 @@ export default function PartnerPage() {
                   <Handshake className="w-8 h-8" />
                 </div>
                 <h3 className="font-display text-[26px] font-semibold text-[#175883] mb-2">
-                  Inquiry Received
+                  Inquiry ready
                 </h3>
                 <p className="font-prose text-[15.5px] text-[#4B4B4B]">
-                  Thank you, <span className="font-semibold text-[#1F1F1F]">{formData.name}</span>. We look forward to connecting with {formData.org || "your organization"}.
+                  Open your email app to send your details to the GeoFroggy team.
+                  <a className="block mt-4 text-primary font-semibold underline" href={`mailto:hello@geofroggy.com?subject=Partnership%20inquiry&body=${encodeURIComponent([formData.name, formData.org, formData.email, formData.tier, formData.message].join("\n"))}`}>Open email draft</a>
+                  <button type="button" className="mt-4 text-primary underline" onClick={() => setSubmitted(false)}>Edit details</button>
                 </p>
               </div>
             ) : (

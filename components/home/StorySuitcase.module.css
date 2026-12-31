@@ -28,11 +28,11 @@
 .explore { border-radius: 999px; padding: .9em 1.5em; gap: 1em; color: white; font-size: 18px; font-weight: 600; background: linear-gradient(#107636,#054821); box-shadow: 0 5px 10px #14382218; }
 .explore:hover { background: #175883; }
 .controls { display: flex; align-items: center; gap: clamp(12px,1.6vw,22px); margin-top: 2em; font-weight: 600; font-variant-numeric: tabular-nums; }
-.controls button, .story button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #658a6d; color: #104c2a; }
-.controls button:hover, .story button:hover { background: #104c2a; color: white; }
-.story { color: inherit; margin: auto; background: #fffbf3; border-radius: 24px; padding: clamp(24px,5vw,56px); max-width: min(92vw,560px); line-height: 1.7; font-size: 18px; }
+.controls button, .story > button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #658a6d; color: #104c2a; }
+.controls button:hover, .story > button:hover { background: #104c2a; color: white; }
+.story { max-height: 88dvh; color: inherit; margin: auto; background: #fffbf3; border-radius: 24px; padding: clamp(24px,5vw,56px); max-width: min(92vw,560px); line-height: 1.7; font-size: 18px; }
 .story::backdrop { background: #062134a8; }
-.story button { position: absolute; top: 12px; right: 12px; }
+.story > button { position: absolute; top: 12px; right: 12px; }
 .story .eyebrow { font-size: 18px; }
 .story h3 { font-size: 1.7em; font-weight: 700; line-height: 1.16; margin: .7em 0; }
 .hint { margin-top: 1em; color: #146239; font-weight: 600; }

@@ -1,89 +1,76 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Compass, Link2 } from "lucide-react";
-import { countriesData } from "@/lib/countriesData";
-import styles from "./StoryActions.module.css";
+import { Bookmark, Check } from "lucide-react";
 
-interface StoryActionsProps {
+export type Memory = { title: string; place: string; href: string; note: string };
+const storageKey = "geofroggy.memories";
+
+export function readMemories(): Memory[] {
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(data) ? data.filter(item => item && typeof item.title === "string" &&
+      typeof item.note === "string" && typeof item.place === "string" &&
+      typeof item.href === "string" && /^\/(?:\?place=|explore\/)/.test(item.href)) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function StoryActions({ title, place, href, related, onRelated }: {
   title: string;
   place: string;
   href: string;
-  related?: readonly string[];
+  related?: string[];
   onRelated?: () => void;
-}
-
-export function StoryActions({
-  title,
-  place,
-  href,
-  related,
-  onRelated,
-}: StoryActionsProps) {
-  const [copiedHref, setCopiedHref] = useState<string | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const copied = copiedHref === href;
+}) {
+  const [note, setNote] = useState("");
+  const [saved, setSaved] = useState("");
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
+    const existing = readMemories().find(item => item.href === href)?.note ?? "";
+    setNote(existing);
+    setSaved(existing);
+    setError(false);
+  }, [href]);
 
-  const matchedCountry = countriesData.find(
-    (entry) => entry.name.toLowerCase() === place.trim().toLowerCase()
-  );
-  const exploreHref = matchedCountry ? `/explore/${matchedCountry.slug}` : "/explore";
-  const exploreLabel = matchedCountry ? `Explore ${place}` : "Explore Atlas";
-
-  async function handleCopyLink() {
-    const shareUrl =
-      typeof window !== "undefined" ? new URL(href, window.location.origin).href : href;
+  function save(value: string) {
+    const entries = readMemories().filter(item => item.href !== href);
+    if (value) entries.unshift({ title, place, href, note: value });
     try {
-      await navigator.clipboard?.writeText(shareUrl);
+      localStorage.setItem(storageKey, JSON.stringify(entries));
+      setSaved(value);
+      setNote(value);
+      setError(false);
     } catch {
-      // Fallback gracefully when clipboard permissions are restricted.
+      setError(true);
     }
-    setCopiedHref(href);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setCopiedHref(null), 2400);
   }
 
+  const prompt = href.endsWith("#timkat") ? "Where does your community gather for a celebration?" : related ? "How does your community celebrate with light?" : "What tradition would you share from your community?";
   return (
-    <div className={styles.actions}>
-      <div className={styles.row}>
-        <button
-          type="button"
-          onClick={handleCopyLink}
-          aria-label={`Copy link to ${title}`}
-          className={`${styles.actionButton} ${copied ? styles.copiedButton : ""}`}
-        >
-          {copied ? <Check size={15} aria-hidden="true" /> : <Link2 size={15} aria-hidden="true" />}
-          <span>{copied ? "Story link copied" : "Copy story link"}</span>
+    <div className="mt-6 border-t border-[#175883]/20 pt-5 text-base">
+      <label className="block font-semibold text-primary">
+        What will you remember?
+        <textarea className="mt-2 block w-full rounded-xl border border-[#175883]/30 bg-white p-3 font-normal text-sm"
+          rows={2} maxLength={320} placeholder="A phrase, a detail, or a tradition…" value={note}
+          onChange={event => setNote(event.target.value)} />
+      </label>
+      <div className="mt-3 flex flex-wrap gap-4">
+        <button type="button" className="inline-flex gap-2 text-primary font-semibold disabled:opacity-60"
+          disabled={!note.trim() || note.trim() === saved} onClick={() => save(note.trim())}>
+          {saved && saved === note.trim() ? <><Check size={18}/> Saved to passport</> : <><Bookmark size={18}/> Save memory</>}
         </button>
-
-        <Link href={exploreHref} className={styles.actionLink}>
-          <Compass size={15} aria-hidden="true" />
-          <span>{exploreLabel}</span>
-        </Link>
+        {saved && <button type="button" className="text-sm underline" onClick={() => save("")}>Remove</button>}
       </div>
-
-      {related && onRelated && (
-        <button
-          type="button"
-          onClick={onRelated}
-          className={`${styles.actionButton} ${styles.relatedButton}`}
-        >
-          <span className={styles.relatedText}>
-            <span className={styles.relatedLabel}>
-              Connected stop · {related[0]}, {related[1]}
-            </span>
-            <span className={styles.relatedTitle}>{related[2]}</span>
-          </span>
-          <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
-        </button>
-      )}
+      {error && <p role="alert">This browser couldn’t save your memory.</p>}
+      {related && <button type="button" className="mt-5 font-semibold text-primary underline" onClick={onRelated}>
+        Continue to {related[0]} · {related[2]} →
+      </button>}
+      <p className="mt-4">{prompt}</p>
+      <Link href={`/submit-story?prompt=${encodeURIComponent(prompt)}`} className="font-semibold text-primary underline">Share your story →</Link>
     </div>
   );
 }

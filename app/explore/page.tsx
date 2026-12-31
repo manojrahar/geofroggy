@@ -1,9 +1,10 @@
 "use client";
 
 import { Scout } from "@/components/explore/AtlasFrogs";
-import LoadMoreBanner from "@/components/explore/LoadMoreBanner";
 import { useCountryPassport } from "@/components/explore/useCountryPassport";
 import styles from "@/components/explore/Atlas.module.css";
+import { ExplorerPassport, usePassport } from "@/components/ExplorerPassport";
+import { FeaturedStory } from "@/components/explore/TrailStory";
 import CountryPhoto from "@/components/explore/CountryPhoto";
 
 import React, { useState, useMemo } from "react";
@@ -13,6 +14,7 @@ import { ArrowRight, ChevronDown, Compass, RotateCcw, Search, X } from "lucide-r
 import PageHeroBanner from "@/components/PageHeroBanner";
 import InteractiveTiltCard from "@/components/InteractiveTiltCard";
 import TwemojiFlag from "@/components/TwemojiFlag";
+import { searchCountry } from "@/lib/storyTrail";
 import { countriesData } from "@/lib/countriesData";
 import { useSectionReveal } from "@/lib/useSectionReveal";
 
@@ -37,8 +39,9 @@ export default function ExplorePage() {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
   const { passport } = useCountryPassport();
+  const storyPassport = usePassport();
   const [surprise, setSurprise] = useState<{ slug: string; roll: number }>();
-  const explored = countriesData.filter(country => passport[country.slug]).length;
+
 
   const gridSec = useSectionReveal(0.1);
 
@@ -52,19 +55,26 @@ export default function ExplorePage() {
     populationOptions.find((p) => p.value === selectedPopulation)?.test || (() => true);
 
   const filteredCountries = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return countriesData.filter((c) => {
+
+    return countriesData.flatMap((c) => {
       const matchRegion = selectedRegion === "All" || c.region === selectedRegion;
-      const matchSearch =
-        !q || c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q);
+      const matchSearch = searchCountry(c, searchQuery);
       const matchLanguage = selectedLanguage === "All" || c.languages.includes(selectedLanguage);
       const matchPop = popTest(c.population);
       const matchClimate = selectedClimate === "All" || c.climate === selectedClimate;
-      return matchRegion && matchSearch && matchLanguage && matchPop && matchClimate;
+      return matchRegion && matchSearch && matchLanguage && matchPop && matchClimate
+        ? [{ ...c, match: matchSearch }]
+        : [];
     });
   }, [selectedRegion, searchQuery, selectedLanguage, selectedPopulation, selectedClimate, popTest]);
 
   const displayed = filteredCountries.slice(0, visibleCount);
+  const remaining = filteredCountries.length - displayed.length;
+  const firstNewCard = React.useRef<HTMLAnchorElement>(null);
+
+  React.useEffect(() => {
+    if (visibleCount > INITIAL_VISIBLE_COUNT) firstNewCard.current?.focus();
+  }, [visibleCount]);
 
   const nextStop = filteredCountries.find(country => country.slug === surprise?.slug);
   function chooseDestination() {
@@ -90,7 +100,8 @@ export default function ExplorePage() {
     selectedLanguage !== "All" ||
     selectedPopulation !== "all" ||
     selectedClimate !== "All" ||
-    Boolean(searchQuery);
+    Boolean(searchQuery.trim());
+  const singleStory = filteredCountries.length === 1 && displayed[0].match.story;
 
   const filterSelects = [
     {
@@ -136,7 +147,7 @@ export default function ExplorePage() {
         imageAlt="Explore the World"
         badge="World Showcase"
         title="Explore Stories & Cultures Around the Globe"
-        description="Search by country, language, or region to discover lived traditions and local perspectives."
+        description="Search for a country, tradition, or story. Try Timkat, weaving, or rangoli."
       />
 
       {/* 2. Prominent Blue Header Card for Search, Region Chips & Filters */}
@@ -162,41 +173,53 @@ export default function ExplorePage() {
                 </h2>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 lg:w-[480px] shrink-0">
-                <div className="relative flex-1 min-w-0">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#175883]" />
-                  <input
-                    type="text"
-                    aria-label="Search a country or tradition"
-                    placeholder="Search a country or tradition..."
-                    value={searchQuery}
-                    onChange={(e) => {
-                      setSurprise(undefined);
-                      setSearchQuery(e.target.value);
-                      setVisibleCount(INITIAL_VISIBLE_COUNT);
-                    }}
-                    className="w-full h-11 pl-10 pr-9 rounded-xl bg-white border-2 border-white text-[14.5px] font-prose text-[#111827] placeholder:text-[#4B5563] shadow-[0_4px_14px_rgba(9,39,60,0.22)] focus:outline-none focus:border-[#8AC63C] focus:ring-2 focus:ring-[#8AC63C]/45 transition-all"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => { setSearchQuery(""); setSurprise(undefined); }}
-                      aria-label="Clear search"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4B5563] hover:text-[#175883] cursor-pointer"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
+              <div className="lg:w-[480px] shrink-0">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="relative flex-1 min-w-0">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#175883]" />
+                    <input
+                      type="text"
+                      aria-label="Search a country or tradition"
+                      placeholder="Search a country or tradition…"
+                      value={searchQuery}
+                      onChange={(e) => {
+                        setSurprise(undefined);
+                        setSearchQuery(e.target.value);
+                        setVisibleCount(INITIAL_VISIBLE_COUNT);
+                      }}
+                      className="w-full h-11 pl-10 pr-9 rounded-xl bg-white border-2 border-white text-[14.5px] font-prose text-[#111827] placeholder:text-[#4B5563] shadow-[0_4px_14px_rgba(9,39,60,0.22)] focus:outline-none focus:border-[#8AC63C] focus:ring-2 focus:ring-[#8AC63C]/45 transition-all"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => { setSearchQuery(""); setSurprise(undefined); }}
+                        aria-label="Clear search"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4B5563] hover:text-[#175883] cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.compass}
+                    disabled={!filteredCountries.length}
+                    onClick={chooseDestination}
+                  >
+                    <Compass size={21} />
+                    Mystery Destination
+                  </button>
+                </div>
+                <div role="status">
+                  {!filteredCountries.length && (
+                    <div className="mt-3 flex flex-wrap gap-2 items-center text-sm text-white">
+                      No matching destinations.
+                      <button type="button" className="font-semibold underline underline-offset-4" onClick={resetFilters}>
+                        Reset filters
+                      </button>
+                    </div>
                   )}
                 </div>
-                <button
-                  type="button"
-                  className={styles.compass}
-                  disabled={!filteredCountries.length}
-                  onClick={chooseDestination}
-                >
-                  <Compass size={21} />
-                  Mystery Destination
-                </button>
               </div>
             </div>
 
@@ -275,6 +298,9 @@ export default function ExplorePage() {
         </div>
       </section>
 
+      {!hasActiveFilters && <FeaturedStory />}
+      {singleStory && <FeaturedStory country={displayed[0]} href={displayed[0].match.href} />}
+
       {/* 3. Country Cards Grid with Rectangle-19 backdrop */}
       <section ref={gridSec.ref} className="pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-10 lg:pb-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -287,15 +313,16 @@ export default function ExplorePage() {
         </div>
 
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-prose text-[14.5px] text-[#4B5563]">
-              Showing <span className="font-semibold text-[#175883]">{displayed.length}</span> of{" "}
-              {filteredCountries.length} countries
-            </p>
-            <span className="rounded-full border border-[#8ab85e] bg-[#f2f9e8] text-[#365d20] px-3 py-1 text-sm font-semibold">
-              Countries Explored: {explored} / {countriesData.length}
-            </span>
-            {hasActiveFilters && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 [&>button]:mt-0">
+            {!singleStory && displayed.length > 0 && (
+              <p aria-live="polite" className="font-prose text-[14.5px] text-[#4B5563]">
+                {displayed.length < filteredCountries.length
+                  ? `Showing ${displayed.length} of ${filteredCountries.length} countries`
+                  : `${displayed.length} ${displayed.length === 1 ? "country" : "countries"}`}
+              </p>
+            )}
+            <ExplorerPassport passport={storyPassport} home />
+            {hasActiveFilters && displayed.length > 0 && (
               <button
                 type="button"
                 onClick={resetFilters}
@@ -307,35 +334,17 @@ export default function ExplorePage() {
             )}
           </div>
 
-          {displayed.length === 0 ? (
-            <div className="max-w-md mx-auto my-10 rounded-3xl bg-white/95 border-2 border-[#175883]/20 p-8 text-center shadow-[0_18px_40px_-12px_rgba(23,88,131,0.18)]">
-              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#8AC63C]/20 text-[#175883] flex items-center justify-center animate-float-gentle">
-                <Compass className="w-7 h-7" />
-              </div>
-              <h3 className="font-display text-[20px] font-semibold text-[#1F1F1F]">
-                No destinations match those filters
-              </h3>
-              <p className="font-prose text-[14px] text-[#5E5E5E] mt-1.5">
-                Try clearing one of your region, climate, or search filters to view the full map again.
-              </p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="btn-theme mt-5 inline-flex items-center gap-2 cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" />
-                Reset All Filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {displayed.map((country, idx) => (
+          {!singleStory && displayed.length > 0 && (
+            <div className={styles.countryGrid}>
+              {displayed.map((country, idx) => {
+                const { match } = country;
+                return (
                 <InteractiveTiltCard
                   key={country.code}
                   revealed={gridSec.revealed}
                   delayMs={(idx % 4) * 90}
                 >
-                  <Link href={`/explore/${country.slug}`} className={`flex flex-col h-full cursor-pointer ${styles.country}`}>
+                  <Link ref={idx === visibleCount - INITIAL_VISIBLE_COUNT ? firstNewCard : undefined} href={match.href} className={`flex flex-col h-full cursor-pointer ${styles.country}`}>
                     <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-[#175883]/20">
                       <CountryPhoto country={country} />
                       {passport[country.slug] && (
@@ -361,30 +370,40 @@ export default function ExplorePage() {
                         {country.region}
                       </span>
 
-                      <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-relaxed mb-4 flex-1 line-clamp-3">
-                        {country.description}
+                      <p className="font-prose text-[13.5px] text-[#4B4B4B] leading-relaxed mb-4 flex-1">
+                        {match.label || country.cardDescription}
                       </p>
 
                       <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs relative text-[#6E6E6E]">
                         <span className={styles.count}>{country.posts_count} stories</span>
                         <span className={styles.postmark} aria-hidden="true">{country.posts_count} stories</span>
                         <span className="text-[#72B01D] group-hover:text-[#5B8E14] font-display font-semibold text-[13.5px] transition-colors inline-flex items-center gap-1">
-                          Explore
+                          {match.story ? "Read" : "Explore"}
                           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 group-focus-within:translate-x-1 transition-transform" />
                         </span>
                       </div>
                     </div>
                   </Link>
                 </InteractiveTiltCard>
-              ))}
+                );
+              })}
             </div>
           )}
 
-          {displayed.length < filteredCountries.length && (
-            <LoadMoreBanner
-              remainingCount={filteredCountries.length - displayed.length}
-              onLoadMore={() => setVisibleCount(prev => prev + INITIAL_VISIBLE_COUNT)}
-            />
+          {remaining > 0 && (
+            <div className="mt-9 flex items-center justify-center gap-5">
+              <span aria-hidden="true" className="hidden sm:block w-24 border-t-2 border-dashed border-[#adc9b0]" />
+              <button
+                type="button"
+                onClick={() => setVisibleCount(prev => prev + INITIAL_VISIBLE_COUNT)}
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#175883] px-6 py-3.5 font-display text-[15px] font-semibold text-white shadow-md transition-colors hover:bg-[#104568] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#175883]"
+              >
+                <Compass aria-hidden="true" className="size-5 shrink-0 text-[#b9e67b] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-45" />
+                Show {remaining} more {remaining === 1 ? "country" : "countries"}
+                <ChevronDown aria-hidden="true" className="size-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
+              </button>
+              <span aria-hidden="true" className="hidden sm:block w-24 border-t-2 border-dashed border-[#adc9b0]" />
+            </div>
           )}
         </div>
       </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import KaiMaBadge from "./KaiMaBadge";
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -275,6 +276,7 @@ export default function Footer() {
           </div>
         </div>
 
+        <KaiMaBadge />
         {/* Bottom Copyright Bar */}
         <div className="bg-[#114263]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center text-[12.5px] md:text-[13px] text-white/95 font-prose">

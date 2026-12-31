@@ -10,6 +10,7 @@
 /.next/
 /.next-dev/
 /.next-check/
+/.next-auth-check/
 /out/
 
 # production
@@ -37,3 +38,6 @@ next-env.d.ts
 # visual comparison screenshots
 screenshots/
 
+
+# Private story submissions
+/.editorial-inbox/

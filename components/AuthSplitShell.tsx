@@ -33,7 +33,7 @@ export default function AuthSplitShell({
   }, []);
 
   return (
-    <main className="relative min-h-screen bg-[#F7FBF3] overflow-hidden flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+    <section className="relative min-h-screen bg-[#F7FBF3] overflow-hidden flex items-center justify-center py-5 sm:py-8 px-4 sm:px-6 lg:px-8">
       {/* Subtle GeoFroggy pattern backdrop */}
       <div className="absolute inset-0 pointer-events-none">
         <Image
@@ -55,26 +55,26 @@ export default function AuthSplitShell({
       </div>
 
       <div
-        className={`relative z-10 w-full max-w-5xl transition-all duration-700 ease-out ${
+        className={`relative z-10 w-full max-w-5xl motion-safe:transition-all duration-700 ease-out ${
           mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
         }`}
       >
         <div className="mb-5 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-[#175883]/20 px-4 py-2 font-display text-[13.5px] font-semibold text-[#175883] shadow-2xs hover:border-[#8AC63C] hover:-translate-x-0.5 transition-all"
+            className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-[#175883]/20 px-3 sm:px-4 py-2 font-display text-[13.5px] font-semibold text-[#175883] shadow-2xs hover:border-[#8AC63C] hover:-translate-x-0.5 transition-all"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>
 
-          <Link href="/" className="hidden sm:inline-flex items-center gap-2">
+          <Link href="/" className="inline-flex items-center gap-2">
             <Image
               src="/website-images/main-logo.png"
               alt="Geofroggy"
               width={132}
               height={38}
-              className="h-9 w-auto object-contain"
+              className="h-7 sm:h-9 w-auto object-contain"
             />
           </Link>
         </div>
@@ -116,10 +116,10 @@ export default function AuthSplitShell({
             <SpiralDiaryCard
               ringCount={10}
               showTearLine={false}
-              bodyClassName="pt-9 pb-8 px-6 sm:px-10"
+              bodyClassName="pt-8 pb-6 px-4 sm:px-9"
             >
               {/* Mode Switcher */}
-              <div className="flex justify-center mb-6">
+              <div className="flex justify-center mb-4">
                 <div className="inline-flex rounded-full bg-[#EFF6E6] p-1 border border-[#8AC63C]/40">
                   <Link
                     href="/login"
@@ -149,6 +149,6 @@ export default function AuthSplitShell({
           </div>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

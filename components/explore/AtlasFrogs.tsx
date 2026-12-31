@@ -32,6 +32,10 @@ export function Scout({ region }: { region: string }) {
       const x = target.left - bounds.left + target.width / 2;
       const y = target.top - bounds.top - 4;
       const start = scout.current!.getBoundingClientRect().left - bounds.left + scout.current!.offsetWidth / 2;
+      if (bounds.width < 900) {
+        setPath(`M${start} 0 Q${start - 18} 20 ${start - 52} 15`);
+        return;
+      }
       setPath(`M${start} 0 Q${start - 25} ${y + 18} ${x} ${y}`);
     };
     const resize = new ResizeObserver(update);

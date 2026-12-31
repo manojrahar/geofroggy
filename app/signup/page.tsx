@@ -2,9 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import AuthSplitShell from "@/components/AuthSplitShell";
-import { playSuccessChime, unlockAudio } from "@/lib/soundEffects";
+import AuthGuide from "@/components/AuthGuide";
 
 function getStrengthScore(pw: string): number {
   let score = 0;
@@ -16,38 +16,32 @@ function getStrengthScore(pw: string): number {
 }
 
 export default function SignUpPage() {
+  const result = React.useRef<HTMLDivElement>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
   const strength = useMemo(() => getStrengthScore(password), [password]);
   const strengthLabels = ["", "Weak", "Fair", "Good", "Strong"];
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
-    setLoading(true);
-    setError(null);
+  const steps = [
+    { label: "Name", done: !!name.trim() },
+    { label: "Email", done: /^[^\s@]+@[^\s@]+$/.test(email) },
+    { label: "Password", done: !!password },
+    { label: "Match", done: !!password && password === confirmPassword },
+  ];
 
-    try {
-      await new Promise((r) => setTimeout(r, 700));
-      unlockAudio();
-      playSuccessChime();
-      setSuccess(true);
-    } catch {
-      setError("Failed to create account. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!steps.every(step => step.done)) return;
+    setPassword("");
+    setConfirmPassword("");
+    setSuccess(true);
+    requestAnimationFrame(() => result.current?.querySelector("h1")?.focus());
+  }
 
   return (
     <AuthSplitShell
@@ -57,17 +51,8 @@ export default function SignUpPage() {
       tagline="Create your storyteller profile to explore countries, follow local voices, and share your corner of the world."
     >
       {success ? (
-        <div className="text-center py-6">
-          <div className="w-16 h-16 rounded-full bg-[#8AC63C]/20 text-[#5B8E14] flex items-center justify-center mx-auto mb-4 animate-bounce">
-            <Check className="w-8 h-8 stroke-[2.5]" />
-          </div>
-          <h1 className="font-display font-semibold text-[30px] text-[#175883] mb-2">
-            Check Your Email
-          </h1>
-          <p className="font-prose text-[15.5px] text-[#4B4B4B] mb-7 max-w-md mx-auto">
-            We&apos;ve sent a confirmation link to{" "}
-            <span className="font-semibold text-[#1F1F1F]">{email}</span>. Verify your address to begin sharing stories.
-          </p>
+        <div ref={result} className="py-6">
+          <AuthGuide pose={6} title="Your checklist is complete" description="This preview cannot create an account or send a confirmation email yet." />
           <div className="flex flex-col sm:flex-row justify-center gap-3">
             <Link href="/login" className="btn-theme">
               Continue to Log In
@@ -79,28 +64,21 @@ export default function SignUpPage() {
         </div>
       ) : (
         <>
-          <div className="text-center mb-6">
-            <h1 className="font-display font-semibold text-[30px] sm:text-[34px] text-[#1F1F1F] leading-tight">
-              Create Your Account
-            </h1>
-            <p className="font-prose text-[14.5px] text-[#5E5E5E] mt-1">
-              Join our global storytelling community in less than a minute.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {error && (
-              <div className="bg-red-50 text-red-700 font-prose text-[13.5px] p-3 rounded-xl border border-red-200">
-                {error}
-              </div>
-            )}
-
+          <AuthGuide
+            pose={steps.every(step => step.done) ? 4 : 1}
+            title="Create your account"
+            description="Sign-up preview. Try the checklist with sample details."
+            steps={steps}
+          />
+          <form onSubmit={handleSubmit} className="space-y-3">
             <div className="relative">
               <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#175883]/60 pointer-events-none" />
               <input
                 type="text"
                 value={name}
+                pattern=".*\S.*"
                 onChange={(e) => setName(e.target.value)}
+                aria-label="Full Name"
                 placeholder="Full Name"
                 required
                 autoComplete="name"
@@ -114,6 +92,7 @@ export default function SignUpPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                aria-label="Email Address"
                 placeholder="Email Address"
                 required
                 autoComplete="email"
@@ -128,6 +107,7 @@ export default function SignUpPage() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  aria-label="Password"
                   placeholder="Password"
                   required
                   autoComplete="new-password"
@@ -174,6 +154,9 @@ export default function SignUpPage() {
                 type={showPassword ? "text" : "password"}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
+                aria-invalid={!!confirmPassword && password !== confirmPassword}
+                aria-describedby="password-match"
+                aria-label="Confirm Password"
                 placeholder="Confirm Password"
                 required
                 autoComplete="new-password"
@@ -181,16 +164,21 @@ export default function SignUpPage() {
               />
             </div>
 
+            <p id="password-match" role="status" className="text-sm">
+              {confirmPassword && (password === confirmPassword
+                ? <span className="text-[#38631c]">Passwords match.</span>
+                : <span className="text-red-700">Passwords do not match.</span>)}
+            </p>
             <button
               type="submit"
-              disabled={loading}
-              className="btn-theme animate-btn-shake w-full h-12 mt-2 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 cursor-pointer"
+              disabled={!!confirmPassword && password !== confirmPassword}
+              className="btn-theme w-full h-12 mt-2 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 cursor-pointer"
             >
-              {loading ? "Creating account…" : "Join Geofroggy"}
+              Join Geofroggy
             </button>
           </form>
 
-          <p className="font-prose text-[14px] text-center mt-6 text-[#5E5E5E]">
+          <p className="font-prose text-[14px] text-center mt-4 text-[#5E5E5E]">
             Already have an account?{" "}
             <Link
               href="/login"

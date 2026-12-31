@@ -3,7 +3,6 @@ import { Poppins, Inter, Roboto, Philosopher, Yellowtail, Averia_Serif_Libre } f
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import KaiMaBadge from "@/components/KaiMaBadge";
 import SoundManager from "@/components/SoundManager";
 
 const poppins = Poppins({
@@ -91,7 +90,6 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-grow w-full min-w-0">{children}</main>
         <Footer />
-        <KaiMaBadge />
       </body>
     </html>
   );

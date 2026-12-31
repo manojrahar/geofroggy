@@ -47,6 +47,9 @@
   opacity: 1;
 }
 .trail path { opacity: 0; }
+@media (max-width: 1023px) {
+  .trail { stroke-dasharray: .001 .14; }
+}
 .reader {
   --size: 198px;
   height: calc(var(--size) * .73);
@@ -349,4 +352,30 @@
 @keyframes spin {
   0%, 10% { rotate: 0deg; }
   38%, 100% { rotate: 360deg; }
+}
+
+.countryGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  --columns: 1;
+}
+
+.countryGrid > div {
+  flex: 0 0 calc((100% + 1.5rem) / var(--columns) - 1.5rem);
+  height: auto;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .countryGrid { --columns: 2; }
+}
+
+@media (min-width: 1024px) {
+  .countryGrid { --columns: 3; }
+}
+
+@media (min-width: 1280px) {
+  .countryGrid { --columns: 4; }
 }

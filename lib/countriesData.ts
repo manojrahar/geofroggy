@@ -13,12 +13,14 @@ export interface CountryEntry {
   capital: string;
   currency: string;
   description: string;
+  cardDescription: string;
   overview: string;
   posts_count: number;
   languages: string[];
   population: number;
   climate: "Tropical" | "Desert" | "Temperate" | "Mediterranean" | "Polar" | "Mountain";
   image: string;
+  photo: { caption: string; author: string; source: string; license: string; licenseUrl?: string };
   culturalBreakdown: { label: string; pct: number; topic: CountryHighlightStory["topic"] }[];
   quickFacts: { title: string; detail: string }[];
   featuredStories: CountryHighlightStory[];
@@ -32,6 +34,7 @@ export const countriesData: CountryEntry[] = [
     region: "Asia",
     capital: "New Delhi",
     currency: "Indian Rupee (INR)",
+    cardDescription: "Diwali lamps light the doorways of Indian homes.",
     description:
       "Subcontinent of ancient philosophical roots, dazzling festivals like Diwali, and vibrant cultural diversity.",
     overview:
@@ -40,7 +43,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Hindi", "English", "Bengali"],
     population: 1417000000,
     climate: "Tropical",
-    image: "/website-images/hero/diwali_india.png",
+    image: "/website-images/atlas/india.jpg",
+    photo: {
+      caption: "A rangoli surrounded by oil lamps for Diwali in India",
+      author: "Subharnab Majumdar",
+      source: "https://commons.wikimedia.org/wiki/File:The_Rangoli_of_Lights.jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
     culturalBreakdown: [
       { label: "Festivals & Rituals", pct: 92, topic: "Traditions" },
       { label: "Regional Cuisine", pct: 88, topic: "Cuisine" },
@@ -89,6 +99,7 @@ export const countriesData: CountryEntry[] = [
     region: "Oceania",
     capital: "Pago Pago",
     currency: "US Dollar (USD)",
+    cardDescription: "Village life follows the traditions of Fa‘a Samoa.",
     description:
       "Polynesian archipelago shaped by Fa'a Samoa, coastal village life, sacred reef stewardship, and oral traditions.",
     overview:
@@ -97,7 +108,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Samoan", "English"],
     population: 44000,
     climate: "Tropical",
-    image: "/website-images/hero/mardi_gras.png",
+    image: "/website-images/atlas/american-samoa.jpg",
+    photo: {
+      caption: "Pago Pago Harbor and the green mountains of Tutuila, American Samoa",
+      author: "Iseulaolemoana",
+      source: "https://commons.wikimedia.org/wiki/File:Pagopago_amerika_s%C4%81moa.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
     culturalBreakdown: [
       { label: "Oral History & Song", pct: 90, topic: "Traditions" },
       { label: "Ocean & Island Ecology", pct: 86, topic: "Traditions" },
@@ -146,6 +164,7 @@ export const countriesData: CountryEntry[] = [
     region: "Africa",
     capital: "Abuja",
     currency: "Nigerian Naira (NGN)",
+    cardDescription: "Kano’s dye pits keep a tradition of indigo alive.",
     description:
       "Vibrant home to Nollywood, Afrobeat rhythms, Kano dye pits, and over 250 diverse ethnic traditions.",
     overview:
@@ -154,7 +173,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["English", "Yoruba", "Hausa", "Igbo"],
     population: 218541000,
     climate: "Tropical",
-    image: "/website-images/contributor1.png",
+    image: "/website-images/atlas/nigeria.jpg",
+    photo: {
+      caption: "A dyer working at the Kofar Mata dye pits in Kano, Nigeria",
+      author: "Shots by abdul",
+      source: "https://commons.wikimedia.org/wiki/File:Kofar_mata_dye_pit_2.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
     culturalBreakdown: [
       { label: "Music & Afrobeat", pct: 94, topic: "Traditions" },
       { label: "Textile & Dye Craft", pct: 85, topic: "Heritage" },
@@ -203,6 +229,7 @@ export const countriesData: CountryEntry[] = [
     region: "Asia",
     capital: "Tokyo",
     currency: "Japanese Yen (JPY)",
+    cardDescription: "Tea ceremonies bring attention to each gesture.",
     description:
       "Harmonious balance of ancient Shinto shrines, Zen gardens, tea ceremonies, and futuristic innovation.",
     overview:
@@ -211,7 +238,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Japanese"],
     population: 125120000,
     climate: "Temperate",
-    image: "/website-images/gallery6.png",
+    image: "/website-images/atlas/japan.jpg",
+    photo: {
+      caption: "Kinkaku-ji, the Golden Pavilion, reflected in its pond in Kyoto, Japan",
+      author: "Ray in Manila",
+      source: "https://commons.wikimedia.org/wiki/File:Kinkakuji_%28Golden_Pavilion%29%2C_Kyoto%2C_Japan_-_34036736784.jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
     culturalBreakdown: [
       { label: "Craft & Joinery", pct: 91, topic: "Heritage" },
       { label: "Seasonal Festivals", pct: 87, topic: "Traditions" },
@@ -260,6 +294,7 @@ export const countriesData: CountryEntry[] = [
     region: "Americas",
     capital: "Brasilia",
     currency: "Brazilian Real (BRL)",
+    cardDescription: "Samba fills the streets during Rio’s Carnival.",
     description:
       "Land of samba, Amazonian biodiversity, world-famous Rio Carnival, and rich regional culinary heritage.",
     overview:
@@ -268,7 +303,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Portuguese"],
     population: 214300000,
     climate: "Tropical",
-    image: "/website-images/around-the-world-2.jpg",
+    image: "/website-images/atlas/brazil.jpg",
+    photo: {
+      caption: "Portela’s samba school parade at Rio Carnival, Brazil",
+      author: "Fernando Frazão/Agência Brasil",
+      source: "https://commons.wikimedia.org/wiki/File:Desfile_Portela_2014_%28906185%29.jpg",
+      license: "CC BY 3.0 br",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+    },
     culturalBreakdown: [
       { label: "Rhythm & Carnival", pct: 95, topic: "Traditions" },
       { label: "Amazon Heritage", pct: 84, topic: "Heritage" },
@@ -317,6 +359,7 @@ export const countriesData: CountryEntry[] = [
     region: "Europe",
     capital: "Rome",
     currency: "Euro (EUR)",
+    cardDescription: "Rome’s ruins stand beside busy modern streets.",
     description:
       "Cradle of Renaissance art, timeless Roman ruins, coastal culinary traditions, and passionate local heritage.",
     overview:
@@ -325,7 +368,13 @@ export const countriesData: CountryEntry[] = [
     languages: ["Italian"],
     population: 58850000,
     climate: "Mediterranean",
-    image: "/website-images/contributor2.png",
+    image: "/website-images/atlas/italy.jpg",
+    photo: {
+      caption: "Gondolas and boats on the Grand Canal near Rialto in Venice, Italy",
+      author: "Abxbay",
+      source: "https://commons.wikimedia.org/wiki/File:Rialto_vista_dietra-camerlenghi.JPG",
+      license: "Public domain",
+    },
     culturalBreakdown: [
       { label: "Regional Gastronomy", pct: 94, topic: "Cuisine" },
       { label: "Piazza Life", pct: 89, topic: "Traditions" },
@@ -374,6 +423,7 @@ export const countriesData: CountryEntry[] = [
     region: "Africa",
     capital: "Nairobi",
     currency: "Kenyan Shilling (KES)",
+    cardDescription: "Maasai beadwork tells stories through colour.",
     description:
       "Majestic Great Rift Valley, Swahili coastal poetry, Maasai beadwork, and world-class athletic heritage.",
     overview:
@@ -382,7 +432,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Swahili", "English"],
     population: 54030000,
     climate: "Tropical",
-    image: "/website-images/slide1.jpg",
+    image: "/website-images/atlas/kenya.jpg",
+    photo: {
+      caption: "A carved Swahili door in a coral-stone wall in Lamu, Kenya",
+      author: "Elena.laps",
+      source: "https://commons.wikimedia.org/wiki/File:Swahili_door_and_traditional_coral_walls_in_Lamu%2C_Kenya.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
     culturalBreakdown: [
       { label: "Swahili Coastal Heritage", pct: 87, topic: "Heritage" },
       { label: "Beadwork & Ornament", pct: 90, topic: "Heritage" },
@@ -431,6 +488,7 @@ export const countriesData: CountryEntry[] = [
     region: "Americas",
     capital: "Mexico City",
     currency: "Mexican Peso (MXN)",
+    cardDescription: "Families honour loved ones on Día de los Muertos.",
     description:
       "Color-drenched Dia de los Muertos, ancient Mayan pyramids, artisanal textiles, and UNESCO gastronomy.",
     overview:
@@ -439,7 +497,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Spanish", "Nahuatl"],
     population: 128500000,
     climate: "Tropical",
-    image: "/website-images/hero/dia_de_los_muertos_mexico.png",
+    image: "/website-images/atlas/mexico.jpg",
+    photo: {
+      caption: "A family Day of the Dead altar decorated with marigolds in Oaxaca, Mexico",
+      author: "Thayne Tuason",
+      source: "https://commons.wikimedia.org/wiki/File:Oaxaca_Mexico-_personal_family_shrine_for_Day_of_the_Dead.jpg",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    },
     culturalBreakdown: [
       { label: "Festivals & Ofrendas", pct: 95, topic: "Traditions" },
       { label: "Culinary Heritage", pct: 92, topic: "Cuisine" },
@@ -488,6 +553,7 @@ export const countriesData: CountryEntry[] = [
     region: "Europe",
     capital: "Helsinki",
     currency: "Euro (EUR)",
+    cardDescription: "Saunas are part of everyday life in Finland.",
     description:
       "Lapland aurora borealis, sauna culture, serene thousand lakes, and innovative sustainable Nordic living.",
     overview:
@@ -496,7 +562,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Finnish", "Swedish"],
     population: 5541000,
     climate: "Polar",
-    image: "/website-images/slide3-20260213.jpg",
+    image: "/website-images/atlas/finland.jpg",
+    photo: {
+      caption: "The sea fortress of Suomenlinna off Helsinki, Finland",
+      author: "Michal Pise, Michal.Pise",
+      source: "https://commons.wikimedia.org/wiki/File:Suomenlinna_%28cropped%29.jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
     culturalBreakdown: [
       { label: "Sauna & Lake Rituals", pct: 93, topic: "Traditions" },
       { label: "Arctic & Sami Stories", pct: 84, topic: "Heritage" },
@@ -545,6 +618,7 @@ export const countriesData: CountryEntry[] = [
     region: "Africa",
     capital: "Rabat",
     currency: "Moroccan Dirham (MAD)",
+    cardDescription: "Zellige tiles form patterns in Morocco’s medinas.",
     description:
       "Intricate mosaic zellige tilework, bustling historic medinas, aromatic tagines, and Atlas mountain valleys.",
     overview:
@@ -553,7 +627,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Arabic", "Berber", "French"],
     population: 37460000,
     climate: "Mediterranean",
-    image: "/website-images/Rectangle-86-1.jpg",
+    image: "/website-images/atlas/morocco.jpg",
+    photo: {
+      caption: "The tiled Bab Bou Jeloud gate in Fez, Morocco",
+      author: "Bjørn Christian Tørrissen",
+      source: "https://commons.wikimedia.org/wiki/File:Fes_Bab_Bou_Jeloud_2011.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    },
     culturalBreakdown: [
       { label: "Zellige & Architecture", pct: 91, topic: "Heritage" },
       { label: "Culinary & Mint Tea", pct: 90, topic: "Cuisine" },
@@ -602,6 +683,7 @@ export const countriesData: CountryEntry[] = [
     region: "Africa",
     capital: "Addis Ababa",
     currency: "Ethiopian Birr (ETB)",
+    cardDescription: "Timkat brings worshippers to the water.",
     description:
       "Birthplace of coffee, rock-hewn churches of Lalibela, vibrant Timkat celebrations, and ancient script.",
     overview:
@@ -610,7 +692,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Amharic", "Oromo"],
     population: 123400000,
     climate: "Mountain",
-    image: "/website-images/hero/timkat_ethiopia.png",
+    image: "/website-images/atlas/ethiopia.jpg",
+    photo: {
+      caption: "Priests in white robes and colorful sashes during Timkat in Ethiopia",
+      author: "Jean Rebiffé",
+      source: "https://commons.wikimedia.org/wiki/File:Timkat_priests.jpg",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    },
     culturalBreakdown: [
       { label: "Coffee Ceremonies", pct: 94, topic: "Traditions" },
       { label: "Ancient Ge'ez Heritage", pct: 88, topic: "Heritage" },
@@ -659,6 +748,7 @@ export const countriesData: CountryEntry[] = [
     region: "Oceania",
     capital: "Canberra",
     currency: "Australian Dollar (AUD)",
+    cardDescription: "First Nations songlines connect stories to land.",
     description:
       "65,000 years of Indigenous First Nations songlines, red desert outback, and the Great Barrier Reef.",
     overview:
@@ -667,7 +757,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["English"],
     population: 26000000,
     climate: "Temperate",
-    image: "/website-images/around-the-world-1.jpg",
+    image: "/website-images/atlas/australia.jpg",
+    photo: {
+      caption: "Sydney Opera House and Harbour Bridge at dusk, Australia",
+      author: "Benh LIEU SONG ( Flickr )",
+      source: "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
     culturalBreakdown: [
       { label: "First Nations Songlines", pct: 91, topic: "Heritage" },
       { label: "Coastal & Reef Care", pct: 87, topic: "Traditions" },
@@ -716,6 +813,7 @@ export const countriesData: CountryEntry[] = [
     region: "Americas",
     capital: "Lima",
     currency: "Peruvian Sol (PEN)",
+    cardDescription: "Andean weavers pass patterns down through families.",
     description:
       "Ancient Incan citadel of Machu Picchu, vibrant Andean weaving, ceviche gastronomy, and Amazon rainforest.",
     overview:
@@ -724,7 +822,14 @@ export const countriesData: CountryEntry[] = [
     languages: ["Spanish", "Quechua", "Aymara"],
     population: 34000000,
     climate: "Mountain",
-    image: "/website-images/Rectangle-86.jpg",
+    image: "/website-images/atlas/peru.jpg",
+    photo: {
+      caption: "Machu Picchu and the surrounding Andes in Peru",
+      author: "Draceane",
+      source: "https://commons.wikimedia.org/wiki/File:Machu_Picchu%2C_2023_%28012%29.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
     culturalBreakdown: [
       { label: "Andean Weaving", pct: 91, topic: "Heritage" },
       { label: "Incan Stone & Terraces", pct: 90, topic: "Heritage" },

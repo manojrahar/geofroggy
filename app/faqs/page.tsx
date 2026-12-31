@@ -58,11 +58,11 @@ const faqCategories: FAQCategory[] = [
     items: [
       {
         q: "How do I create an account?",
-        a: "Click Sign Up at the top of any page, enter your name, email, and a password, then verify your email address to activate your account.",
+        a: "Select Sign Up to preview the explorer checklist. Account registration is currently unavailable.",
       },
       {
         q: "How do I reset my password?",
-        a: "On the login screen, select Forgot password and follow the instructions sent to your registered email address.",
+        a: "On the login screen, select Forgot password to contact support from your registered email address.",
       },
       {
         q: "How do I update my profile or email address?",

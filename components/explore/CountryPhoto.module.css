@@ -1,135 +1,65 @@
-.photo, .effects, .effects span {
+.photo, .effects {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.photo {
-  transition: transform .5s ease;
-}
+.photo { transition: transform .5s ease; }
 .effects { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .photo[data-visible="true"] .effects { display: block; }
   :global(.group:hover) .photo { transform: scale(1.05); }
 }
-
-/* Each moving patch uses the same centered 4:3 crop as the original image. */
-.effects span {
-  animation-duration: var(--duration, 4s);
+.effects {
+  animation-duration: 4s;
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
 }
-.banner, .lion, .hair, .toast, .umbrella, .parasol, .bunting, .pendant {
+.water, .pond, .canal, .harbor, .dye, .parade, .sashes {
   background: var(--photo) center / cover;
 }
-.banner {
-  mask: radial-gradient(ellipse 16% 16% at 88% 55%, black 57%, transparent 100%);
-  transform-origin: 99% 57%;
-  animation-name: wave;
-  --duration: 2.8s;
+.water, .pond, .canal, .harbor, .dye {
+  mask: linear-gradient(transparent 55%, black 85%);
 }
-.lion {
-  mask: radial-gradient(ellipse 36% 47% at 59% 49%, black 77%, transparent 99%);
-  transform-origin: 53% 89%;
-  animation-name: dance;
-  --duration: 3.6s;
+.water { animation-name: tide; }
+.pond {
+  mask: radial-gradient(ellipse 27% 18% at 32% 71%, black 48%, transparent);
+  animation-name: reflection;
 }
-.hair {
-  mask: radial-gradient(ellipse 15% 27% at 77% 63%, black 45%, transparent 95%);
-  transform-origin: 70% 38%;
-  animation-name: breeze;
+.canal { animation-name: current; }
+.harbor { mask: linear-gradient(transparent 73%, black 89%); animation-name: swell; }
+.dye { mask: radial-gradient(ellipse 24% 9% at 49% 88%, black, transparent); animation-name: indigo; }
+.parade { mask: radial-gradient(ellipse 32% 33% at 51% 55%, black 53%, transparent); animation-name: feathers; }
+.sashes { mask: radial-gradient(ellipse 33% 22% at 48% 45%, black 45%, transparent); animation-name: fabric; }
+.lamps {
+  background: radial-gradient(circle at 20% 53%, #ffc853aa, transparent 9%),
+              radial-gradient(circle at 73% 58%, #ffce5a99, transparent 9%),
+              radial-gradient(circle at 46% 84%, #fff19bbb, transparent 10%);
+  animation-name: flicker;
+  animation-duration: 1.8s;
 }
-.pendant {
-  mask: radial-gradient(ellipse 8% 14% at 80% 5%, black 55%, transparent 95%);
-  transform-origin: 80% -20%;
-  animation-name: swing;
+.door, .tiles, .altar {
+  background: linear-gradient(120deg, transparent 42%, #fffbd78f 50%, transparent 58%) 100% 0 / 220% 100%;
+  mask: radial-gradient(ellipse 26% 35% at 50% 49%, black, transparent);
+  animation-name: brass;
 }
-.bunting {
-  mask: radial-gradient(ellipse 49% 14% at 50% 17%, black 52%, transparent);
-  transform-origin: 51% 6%;
-  animation-name: flutter;
-  --duration: 2.6s;
+.tiles { mask: radial-gradient(ellipse 44% 28% at 50% 33%, black, transparent); animation-name: mosaic; }
+.altar { mask: radial-gradient(ellipse 36% 34% at 49% 52%, black, transparent); animation-name: marigolds; }
+.clouds, .mist {
+  background: radial-gradient(ellipse at 40% 10%, #fff8, transparent 32%);
+  animation-name: sky;
+  animation-duration: 7s;
 }
-.toast {
-  mask: radial-gradient(ellipse 19% 23% at 50% 13%, black 55%, transparent);
-  transform-origin: 57% 47%;
-  animation-name: clink;
-}
-.umbrella, .parasol {
-  mask: radial-gradient(ellipse 12% 11% at 46% 27%, black 70%, transparent);
-  animation-name: procession;
-  --duration: 3.2s;
-}
-.parasol { mask: radial-gradient(ellipse 13% 11% at 32% 22%, black 70%, transparent); }
-
-.lanterns {
-  background: radial-gradient(circle at 91% 6%, #ffb64799, transparent 7%),
-              radial-gradient(circle at 77% 22%, #ffc15b66, transparent 16%);
-  animation-name: glow;
-  --duration: 2.4s;
-}
-.jewels {
-  background: linear-gradient(120deg, transparent 42%, #fffbd8aa 50%, transparent 58%);
-  mask: radial-gradient(ellipse 27% 18% at 42% 88%, black 40%, transparent);
-  background-size: 200% 100%;
-  animation-name: shine;
-}
-.glasses {
-  background: linear-gradient(120deg, transparent 44%, #fff9 50%, transparent 56%);
-  mask: radial-gradient(ellipse 8% 10% at 39% 36%, black 75%, transparent),
-        radial-gradient(ellipse 8% 10% at 60% 36%, black 75%, transparent);
-  background-size: 200% 100%;
-  animation-name: shine;
-  --duration: 5.2s;
-}
-.effects .steam, .effects .incense {
-  inset: auto;
-  bottom: 39%;
-  left: 40%;
-  height: 19%;
-  width: 5%;
-  background: radial-gradient(ellipse, #fff9, transparent 65%);
-  filter: blur(2px);
-  animation-name: steam;
-  --duration: 2.7s;
-}
-.effects .steam + .steam { left: 74%; }
-.effects .incense {
-  bottom: 28%;
-  left: 51%;
-  height: 32%;
-  width: 12%;
-  background: radial-gradient(ellipse, #f2d9ff80, transparent 68%);
-  animation-name: smoke;
-  --duration: 4.8s;
-}
-.camera {
-  background: radial-gradient(circle at 21% 33%, #fff 0%, #fffbda99 3%, transparent 14%);
-  animation-name: shutter;
-  --duration: 5s;
-}
-.effects .bokeh {
-  inset: 44% auto auto 18%;
-  width: 10%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #8ae4ff99, transparent 70%);
-  filter: blur(2px);
-  animation-name: float;
-  --duration: 5.3s;
-}
-.effects .bokeh:nth-child(2) { left: 81%; top: 51%; background: radial-gradient(circle, #ffdc7eaa, transparent 72%); }
-.effects .bokeh:nth-child(3) { left: 44%; top: 64%; background: radial-gradient(circle, #fff9, transparent 72%); }
-
-@keyframes wave { 45% { transform: rotate(7deg) translateY(-2%); } 70% { transform: rotate(-3deg); } }
-@keyframes dance { 35% { transform: rotate(-2deg) translateY(-1%); } 65% { transform: rotate(1.5deg); } }
-@keyframes breeze { 50% { transform: rotate(-3deg); } }
-@keyframes swing { 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
-@keyframes flutter { 35% { transform: translateY(-1.5%) skewX(2deg); } 65% { transform: translateY(1%) skewX(-1deg); } }
-@keyframes clink { 38%, 47% { transform: rotate(-3deg) translateY(-1%); } 55% { transform: rotate(-2deg); } }
-@keyframes procession { 45% { transform: translateY(-1.5%) rotate(.5deg); } }
-@keyframes glow { 0%, 100% { opacity: .1; } 50% { opacity: 1; } }
-@keyframes shine { 0%, 20% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
-@keyframes steam { 0%, 100% { opacity: 0; } 30% { opacity: .75; } 100% { transform: translate(45%, -85%) scale(1.6); } }
-@keyframes smoke { 0%, 100% { opacity: 0; } 40% { opacity: .7; } 100% { transform: translate(-75%, -70%) skewX(15deg); } }
-@keyframes shutter { 0%, 18%, 100% { opacity: 0; } 10% { opacity: 1; } }
-@keyframes float { 0%, 100% { opacity: 0; } 40% { opacity: .85; } 100% { transform: translate(80%, -130%) scale(1.4); } }
+.mist { background: radial-gradient(ellipse at 32% 30%, #fffa, transparent 22%); animation-name: mountain; }
+@keyframes tide { 50% { transform: translateY(-1.5%) scaleX(1.02); } }
+@keyframes reflection { 50% { transform: skewX(-1deg) translateY(1%); } }
+@keyframes current { 50% { transform: translateX(-1.5%) scale(1.04); } }
+@keyframes swell { 45% { transform: translateY(-2%) scaleX(.98); } }
+@keyframes indigo { 50% { transform: translateX(2%) skewX(-1deg); } }
+@keyframes feathers { 40% { transform: rotate(2deg) translateY(-1%); } 70% { transform: rotate(-1deg); } }
+@keyframes fabric { 50% { transform: skewX(1deg) translateX(-.5%); } }
+@keyframes flicker { 0%, 100% { opacity: .3; } 32% { opacity: .9; } 55% { opacity: .4; } 74% { opacity: 1; } }
+@keyframes brass { 55%, 100% { background-position: 0 0; } }
+@keyframes mosaic { 45% { background-position: 0 0; } }
+@keyframes marigolds { 50% { background-position: 50% 0; opacity: .65; } }
+@keyframes sky { 0%, 100% { opacity: 0; } 50% { opacity: .7; } 100% { transform: translateX(35%); } }
+@keyframes mountain { 0%, 100% { opacity: 0; } 40% { opacity: .6; } 100% { transform: translate(20%, -10%); } }

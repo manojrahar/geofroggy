@@ -619,17 +619,18 @@ export default function DonatePage() {
                   <Check className="w-7 h-7" />
                 </div>
                 <h3 className="font-display text-[22px] font-semibold text-[#1F1F1F] mb-2">
-                  Thank You for Your Generosity!
+                  Your pledge is ready
                 </h3>
                 <p className="font-prose text-[14.5px] text-[#4B4B4B] max-w-md mx-auto">
-                  Your pledge of ${finalAmount} ({frequency}) helps preserve living cultural voices around the globe. A receipt has been sent to {email}.
+                  Your pledge of ${finalAmount} ({frequency}) helps preserve living cultural voices around the globe. Contact the team to arrange payment.
+                  <a className="block mt-4 text-primary font-semibold underline" href={`mailto:hello@geofroggy.com?subject=Donation%20pledge&body=${encodeURIComponent([finalAmount, frequency, paymentMethod, country, email, note].join("\n"))}`}>Open pledge email</a>
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
                   className="btn-theme animate-btn-shake mt-6 active:scale-95 cursor-pointer"
                 >
-                  Make another contribution
+                  Edit pledge
                 </button>
               </div>
             ) : (
@@ -752,7 +753,7 @@ export default function DonatePage() {
 
                   <div>
                     <label className="block font-display text-[13.5px] font-semibold text-[#1F1F1F] mb-1.5">
-                      Email (tax receipt)
+                      Email address
                     </label>
                     <input
                       type="email"
@@ -798,7 +799,7 @@ export default function DonatePage() {
                   className="btn-theme w-full !py-3.5 !text-[15.5px] disabled:opacity-50 gap-2 active:scale-95 cursor-pointer"
                 >
                   <Heart className="w-5 h-5 fill-current" />
-                  Give ${finalAmount} {frequency === "One - Time" ? "Now" : `(${frequency})`}
+                  Pledge ${finalAmount} {frequency === "One - Time" ? "Now" : `(${frequency})`}
                 </button>
               </form>
             )}

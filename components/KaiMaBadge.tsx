@@ -3,16 +3,7 @@ import Image from "next/image";
 
 export default function KaiMaBadge() {
   return (
-    <div
-      style={{
-        position: "fixed",
-        bottom: 24,
-        right: 76,
-        zIndex: 40,
-        pointerEvents: "none",
-      }}
-      aria-hidden="false"
-    >
+    <div className="flex justify-center py-5">
       <a
         href="https://kaimafoundry.com"
         target="_blank"

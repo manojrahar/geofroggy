@@ -1,5 +1,11 @@
 "use client";
 
+import { StoryActions } from "@/components/StoryActions";
+import { ExplorerPassport, usePassport } from "@/components/ExplorerPassport";
+import { contributorsData } from "@/lib/contributorsData";
+import { X } from "lucide-react";
+import { trail } from "@/lib/storyTrail";
+import { PhotoCredit, TrailStory } from "@/components/explore/TrailStory";
 import { MapReader } from "@/components/explore/AtlasFrogs";
 import { useCountryPassport } from "@/components/explore/useCountryPassport";
 import styles from "@/components/explore/Atlas.module.css";
@@ -33,6 +39,22 @@ export default function CountryDetailPage() {
   const params = useParams<{ slug: string }>();
   const slug = typeof params?.slug === "string" ? params.slug : "";
   const country: CountryEntry | undefined = getCountryBySlug(slug);
+
+  const storyPassport = usePassport();
+  const reader = React.useRef<HTMLDialogElement>(null);
+  const [storyIndex, setStoryIndex] = useState<number>();
+  const story = country?.featuredStories[storyIndex ?? -1];
+  const author = contributorsData.find(person => person.name === story?.author);
+  React.useEffect(() => {
+    const title = new URLSearchParams(window.location.search).get("story");
+    const index = country?.featuredStories.findIndex(entry => entry.title === title) ?? -1;
+    if (index < 0) {
+      setStoryIndex(undefined);
+      return;
+    }
+    setStoryIndex(index);
+    reader.current?.showModal();
+  }, [country]);
 
   const [activeTopic, setActiveTopic] = useState<(typeof topicFilters)[number]>("All");
   const { passport, stamp } = useCountryPassport(country?.slug);
@@ -95,7 +117,7 @@ export default function CountryDetailPage() {
       <section className="relative w-full h-[310px] sm:h-[360px] lg:h-[400px] overflow-hidden group">
         <Image
           src={country.image}
-          alt={country.name}
+          alt={country.photo.caption}
           fill
           priority
           className="object-cover transition-transform duration-[2500ms] ease-out group-hover:scale-105"
@@ -138,6 +160,12 @@ export default function CountryDetailPage() {
           <div />
         </div>
       </section>
+
+      {trail.some(stop => stop.slug === country.slug) ? <TrailStory country={country} /> : (
+        <figure className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+          <PhotoCredit country={country} />
+        </figure>
+      )}
 
       {/* 2. Country Overview Spiral Card + Animated Cultural Pulse Bars (White bg -> frog on top-left) */}
       <section ref={overviewSec.ref} className="relative bg-white pt-32 pb-16 sm:pt-40 sm:pb-20 overflow-hidden">
@@ -223,7 +251,7 @@ export default function CountryDetailPage() {
             </div>
 
             {/* Right: Animated Cultural Pulse & Languages Card */}
-            <div className="lg:col-span-6">
+            <div id="culture-profile" className="scroll-mt-24 lg:col-span-6">
               <InteractiveTiltCard variant="green-gradient" revealed={overviewSec.revealed} delayMs={120}>
                 <div className="p-7 sm:p-9 h-full flex flex-col justify-between">
                   <div>
@@ -288,7 +316,7 @@ export default function CountryDetailPage() {
           </div>
 
           {/* 3 Concise Quick Facts Cards */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div id="country-facts" className="scroll-mt-24 mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
             {country.quickFacts.map((fact) => (
               <div
                 key={fact.title}
@@ -359,7 +387,6 @@ export default function CountryDetailPage() {
             {filteredStories.map((story, idx) => (
               <div
                 key={story.title}
-                tabIndex={0}
                 className={`relative pt-3 ${styles.note} ${(highlight ?? selectedHighlight) === story.topic ? styles.related : ""} transition-all duration-700 ease-out ${
                   storiesSec.revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                 }`}
@@ -389,6 +416,13 @@ export default function CountryDetailPage() {
                     </p>
                     <div className="mt-4 pt-3 border-t border-[#175883]/15 font-display text-[12.5px] font-medium text-[#175883]">
                       Shared by {story.author}
+                      <button type="button" className="mt-3 block font-semibold underline underline-offset-4"
+                        onClick={() => {
+                          setStoryIndex(country.featuredStories.indexOf(story));
+                          reader.current?.showModal();
+                        }}>
+                        Open field note →
+                      </button>
                     </div>
                   </div>
                 </PinnedPaperCard>
@@ -396,7 +430,22 @@ export default function CountryDetailPage() {
             ))}
           </div>
 
-          <div className="mt-10 text-center">
+          <dialog ref={reader} aria-labelledby="field-note-title"
+            className="m-auto w-[92%] max-w-xl max-h-[88dvh] rounded-3xl bg-[#fffdf6] p-6 sm:p-9 backdrop:bg-[#082d4966]">
+            {story && <>
+              <button type="button" aria-label="Close field note" className="absolute right-4 top-4 p-2 text-primary"
+                onClick={() => reader.current?.close()}><X /></button>
+              <p className="text-sm font-semibold text-primary">{country.name} · {story.topic}</p>
+              <h2 id="field-note-title" className="mt-3 text-3xl font-display font-semibold">{story.title}</h2>
+              <p className="mt-2 text-primary">Shared by {story.author}</p>
+              {author && <p className="mt-3 text-sm text-[#4B4B4B]">{author.bio}</p>}
+              <p className="mt-5 font-prose text-lg leading-8">{story.summary}</p>
+              <StoryActions title={story.title} place={country.name}
+                href={`/explore/${country.slug}?story=${encodeURIComponent(story.title)}#country-stories`} />
+            </>}
+          </dialog>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-5">
+            <ExplorerPassport passport={storyPassport} home />
             <Link
               href={`/submit-story?country=${encodeURIComponent(country.name)}`}
               className="btn-theme animate-btn-shake inline-flex items-center gap-2"
@@ -434,7 +483,7 @@ export default function CountryDetailPage() {
                   <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-[#175883]/20">
                     <Image
                       src={other.image}
-                      alt={other.name}
+                      alt={other.photo.caption}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
